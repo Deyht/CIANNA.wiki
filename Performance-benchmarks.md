@@ -4,7 +4,7 @@ In construction ...
 
 ### Heavy compute cluster node performance:
 
-**Node configuration:** bi-Xeon Silver 4214 CPU (2.2GHz) (total 24C/48T), 192 Go RAM, 3 x Tesla V100 (PCIe-32GB).
+**Node configuration:** bi-Xeon Silver 4214 CPU (2.2GHz) (total 24C/48T), 192 Go RAM, 3 x Tesla V100 (PCIe-32GB).  
 **Warning:** CIANNA presently supports solely mono-GPU acceleration.
 
 The following benchmark where made using one V100, with a batch size of 256 using the following network architectures:
