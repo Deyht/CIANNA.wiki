@@ -29,7 +29,7 @@ From these data, properly formatted C tables can be created by the CIANNA framew
 ```
 cnn.create_dataset("TRAIN", size=60000, input=data_train, target=target_train, flat=0)
 ```
-The NumPy arrays can be deleted after this point if they are not required anymore in order to save some RAM. 
+The NumPy arrays can be deleted after this point if they are not required anymore in order to save some RAM.  
 **Warning:** the CIANNA framework must have been initialized before any call to create_dataset!
 
 
@@ -43,7 +43,7 @@ Only the input and out dimensions are mandatory for this function.
 However, many parameters of the network are tuned using this early function since it impact the construction of the datasets and layers.
 The two most useful parameters are:
 - *b_size* that simply defines the batch size.
-- *comp_meth* that states the compute method to use.
+- *comp_meth* that states the compute method to use.  
 Even if these two have default value (*b_size=10* and *comp_meth="C_CUDA"*), you are likely to want to change them. In the case you do not have a CUDA compatible GPU, change *comp_meth* value to *C_BLAS* (or *C_NAIV* if you have no other choice).
 Detailed information about the other parameters are accessible in the appropriate Wiki page.
 
