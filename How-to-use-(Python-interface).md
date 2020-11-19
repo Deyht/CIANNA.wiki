@@ -7,7 +7,7 @@ Depending of your installation, CIANNA can be imported directly with:
 import CIANNA as cnn
 ```
 of after a path statement:
-```
+```Python
 import sys
 sys.path.insert(0,'/path/to/CIANNA/src/build/lib.linux-x86_64-X.X')
 import CIANNA as cnn
@@ -20,13 +20,13 @@ These arrays must be 2D and can be formatted in two different ways.
 - The first dimension is the number of objects times the first dimension of an input, and the second dimension is the second dimension of the input (type *flat=0*). In the case of several channels in the input they must be stacked along the first dimension.
 
 Example using our reformatted MNIST (an example image is 28 lines of 28 columns) provided in the CIANNA repo, using the second format:
-```
+```Python
 data_train = np.loadtxt("mnist_dat/mnist.dat", skiprows=1,max_rows=60000*28,dtype="float32")
 ...
 target_train = np.loadtxt("mnist_dat/mnist.dat", skiprows=(80000*28)+4,max_rows=60000,dtype="float32")
 ```
 From these data, properly formatted C tables can be created by the CIANNA framework using:
-```
+```Python
 cnn.create_dataset("TRAIN", size=60000, input=data_train, target=target_train, flat=0)
 ```
 The NumPy arrays can be deleted after this point if they are not required anymore in order to save some RAM.  
@@ -36,7 +36,7 @@ The NumPy arrays can be deleted after this point if they are not required anymor
 ### Initializing CIANNA
 
 The first step before calling any other interface function is to call
-```
+```Python
 cnn.init_network(dims=np.array([28,28,1]), out_dim=10)
 ```
 Only the input and out dimensions are mandatory for this function. 
@@ -54,7 +54,7 @@ The appropriate input layer is automatically constructed from the dataset creati
 All layer types follow the same construction and share the maximum number of parameters for simplicity.
 Details for each layer parameters are given in the appropriate Wiki page.
 The following code example constructs an enhanced version of an LeNet-5, and it should be self explanatory:
-```
+```Python
 cnn.conv_create(f_size=5, nb_filters=8, stride=1, padding=2, activation="RELU")
 cnn.pool_create(pool_size=2)
 cnn.conv_create(f_size=5, nb_filters=16, stride=1, padding=2, activation="RELU")
@@ -69,7 +69,7 @@ cnn.dense_create(nb_neurons=10, activation="SOFTMAX")
 ### Training the network
 
 While it is possible to construct advanced training schemes with CIANNA, most of the time a simple call to the train function should be enough:
-```
+```Python
 cnn.train_network(nb_epoch=10, learning_rate=0.0002, momentum=0.9, confmat=1, save_each=5)
 ```
 The only mandatory parameters are the number of epochs and the learning rate.  
@@ -79,7 +79,7 @@ Still in this example we added the *momentum* parameter since it make a signific
 ### Performing prediction
 
 Once the network is trained, a forward function can be called to perform prediction on a Test dataset or on any unlabelled dataset.
-```
+```Python
 cnn.forward_network()
 ```
 Usually this function does not require any parameter as it uses what was constructed as the "TEST" dataset. Note that if you want to perform predictions on unlabelled data, you still have to provide a target numpy array (that can be only zeros) when creating the "TEST".
