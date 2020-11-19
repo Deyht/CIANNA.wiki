@@ -45,7 +45,7 @@ The two most useful parameters are:
 - *b_size* that simply defines the batch size.
 - *comp_meth* that states the compute method to use.
 
-Even if these two have default value (*b_size=10* and *comp_meth="C_CUDA"*), you are likely to want to change them. In the case you do not have a CUDA compatible GPU, change *comp_meth* value to *C_BLAS* (or *C_NAIV* if you have no other choice).
+Even if these two have default values (*b_size=10* and *comp_meth="C_CUDA"*), you are likely to want to change them. In the case you do not have a CUDA compatible GPU, change *comp_meth* value to *C_BLAS* (or *C_NAIV* if you have no other choice).
 Detailed information about the other parameters are accessible in the appropriate Wiki page.
 
 
