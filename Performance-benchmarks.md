@@ -18,7 +18,7 @@ The following benchmark where made using one V100, with a batch size of 256 usin
 
 <img src="images/minerva_bench_vgg16.png" width="420">
 
-<img src="images/minerva_bench_lenet5.png" width="420">
+<img src="images/minerva_bench_dense_mlp.png" width="420">
 
 
 
