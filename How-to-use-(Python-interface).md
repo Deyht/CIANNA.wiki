@@ -19,7 +19,7 @@ These arrays must be 2D and can be formatted in two different ways.
 - The first dimension is the number of objects, and the second one correspond to the size of the flattened input (type *flat=1*)
 - The first dimension is the number of objects times the first dimension of an input, and the second dimension is the second dimension of the input (type *flat=0*). In the case of several channels in the input they must be stacked along the first dimension.
 
-Example on our reformatted MNIST (an example image is 28 lines of 28 columns) using the second format:
+Example using our reformatted MNIST (an example image is 28 lines of 28 columns) provided in the CIANNA repo, using the second format:
 ```
 data_train = np.loadtxt("mnist_dat/mnist.dat", skiprows=1,max_rows=60000*28,dtype="float32")
 ...
@@ -84,6 +84,8 @@ cnn.forward_network()
 Usually this function does not require any parameter as it uses what was constructed as the "TEST" dataset. Note that if you want to perform predictions on unlabelled data, you still have to provide a target numpy array (that can be only zeros) when creating the "TEST".
 The forward function save its prediction in the fwd_res/ directory (must be manually created before CIANNA execution).
 
+### Full example code
+Right here => [ex_script.py](https://github.com/Deyht/CIANNA/blob/master/ex_script.py)
 
 ### What is missing here ?
 
