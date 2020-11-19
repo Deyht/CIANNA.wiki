@@ -8,8 +8,8 @@ In construction ...
 **Warning:** CIANNA presently supports solely mono-GPU acceleration.
 
 The following benchmark where made using one V100, with a batch size of 256 using the following network architectures:
-- **LeNet-5+:** [I-28.28, C-8.5, C-16.5, P-2, D-1024d0.5, D-256d0.2, D10]
-- **VGG16 light:** [I-28.28, C-64.5, C-128.3, P-2, C-128.1, C-256.3, C-256.1, C-512.3, P-2, 3x[C-256.1, C-512.3], C-256.1, D-4096d0.5, D10]
+- **LeNet-5+:** [I-28.28, C-8.5, C-16.5, P-2, D-1024d0.5, D-256d0.2, D-10]
+- **VGG16 light:** [I-28.28, C-64.5, C-128.3, P-2, C-128.1, C-256.3, C-256.1, C-512.3, P-2, 3x[C-256.1, C-512.3], C-256.1, D-4096d0.5, D-10]
 - **Dense MLP:** [I-28.28, 3x[4096d0.4], D-10]
 *Note:* every convolutional layer is used with a padding that conserve input dimensions.
 
