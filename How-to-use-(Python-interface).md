@@ -30,7 +30,7 @@ From these data, properly formatted C tables can be created by the CIANNA framew
 cnn.create_dataset("TRAIN", size=60000, input=data_train, target=target_train, flat=0)
 ```
 The NumPy arrays can be deleted after this point if they are not required anymore in order to save some RAM.  
-**Warning:** the CIANNA framework must have been initialized before any call to create_dataset!
+**Warning:** the CIANNA framework must have been initialized before any call to *create_dataset*!
 
 
 ### Initializing CIANNA
