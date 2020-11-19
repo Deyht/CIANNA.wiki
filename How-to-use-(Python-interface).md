@@ -1,4 +1,5 @@
-This page aims at giving instructions on the use of the CIANNA's Python interface for a very simple example. 
+This page aims at giving instructions on the use of the CIANNA's Python interface for a very simple example.
+ 
 _Please note that this does not represent the full capabilities of CIANNA._
 
 ### Import CIANNA
