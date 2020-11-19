@@ -3,7 +3,7 @@ _Please note that this does not represent the full capabilities of CIANNA._
 
 ### Import CIANNA
 Depending of your installation, CIANNA can be imported directly with:
-```
+```Python
 import CIANNA as cnn
 ```
 of after a path statement:
