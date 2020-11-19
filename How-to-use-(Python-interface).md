@@ -1,1 +1,74 @@
-In construction ...
+This page aims at giving instructions on the use of the CIANNA's Python interface for a very simple example. 
+_Please note that this does not represent the full capabilities of CIANNA._
+
+### Import CIANNA
+Depending of your installation, CIANNA can be import directly with:
+```
+import CIANNA as cnn
+```
+of after a path statement:
+```
+import sys
+sys.path.insert(0,'/path/to/CIANNA/src/build/lib.linux-x86_64-X.X')
+import CIANNA as cnn
+```
+
+### Data format
+The python interface make use of NumPy arrays. To be interpreted properly they need to be explicitly defined as dtype="float32".
+These arrays must be 2D and can be formatted in two different ways.
+- The first dimension is the number of objects, and the second one correspond to the size of the flattened input (type *flat=1*)
+- The first dimension is the number of objects times the first dimension of an input, and the second dimension is the second dimension of the input (type *flat=0*). In the case of several channels in the input they must be stacked along the first dimension.
+
+Example on our reformatted MNIST (an example image is 28 lines of 28 columns) using the second format:
+```
+data_train = np.loadtxt("mnist_dat/mnist.dat", skiprows=1,max_rows=60000*28,dtype="float32")
+...
+target_train = np.loadtxt("mnist_dat/mnist.dat", skiprows=(80000*28)+4,max_rows=60000,dtype="float32")
+```
+From these data, properly formatted C tables can be created by the CIANNA framework using:
+```
+cnn.create_dataset("TRAIN", size=60000, input=data_train, target=target_train, flat=0)
+```
+The NumPy arrays can be deleted after this point if they are not required anymore in order to save some RAM. 
+**Warning:** the CIANNA framework must have been initialized before any call to create_dataset!
+
+
+### Initializing CIANNA
+
+The first step before calling any other interface function is to call
+```
+cnn.init_network(dims=np.array([28,28,1]), out_dim=10)
+```
+Only the input and out dimensions are mandatory for this function. 
+However, many parameters of the network are tuned using this early function since it impact the construction of the datasets and layers.
+The two most useful parameters are:
+- *b_size* that simply defines the batch size.
+- *comp_meth* that states the compute method to use.
+Even if these two have default value (*b_size=10* and *comp_meth="C_CUDA"*), you are likely to want to change them. In the case you do not have a CUDA compatible GPU, change *comp_meth* to C_BLAS (or C_NAIV if you have no other choice).
+Detail information about the other parameters is accessible in the appropriate Wiki page.
+
+
+### Constructing the network
+The appropriate input layer is automatically constructed from the dataset creation using the parameters provided in the *init_network* function. Successive layers can then be added in a sequential way (identical layers can be added in a loop).
+All layer types follow the same construction and share the maximum number of parameters for simplicity.
+Details for each layer parameters are given in the appropriate Wiki section.
+The following code example constructs an enhanced version of an LeNet-5, and it should be self explanatory:
+```
+cnn.conv_create(f_size=5, nb_filters=8, stride=1, padding=2, activation="RELU")
+cnn.pool_create(pool_size=2)
+cnn.conv_create(f_size=5, nb_filters=16, stride=1, padding=2, activation="RELU")
+cnn.pool_create(pool_size=2)
+cnn.dense_create(nb_neurons=1024, activation="RELU", drop_rate=0.5)
+cnn.dense_create(nb_neurons=256, activation="RELU", drop_rate=0.2)
+cnn.dense_create(nb_neurons=10, activation="SOFTMAX")
+```
+**Warning**: This network can already be quite long to train on light systems whithout a GPU. In such case, it can be lightened by using half the convolutional filters and half the number of neurons on each layer, still achieving ~98.5% accuracy in 10 epochs.
+
+
+### Training the network
+
+```
+cnn.train_network(nb_epoch=10, learning_rate=0.0002, control_interv=1, momentum=0.9, confmat=1, save_each=20)
+```
+
+
