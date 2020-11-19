@@ -1,1 +1,3 @@
 In construction ...
+
+![](images/minerva_bench_lenet5.png)
