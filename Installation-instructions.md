@@ -27,7 +27,7 @@ The following arguments can be associated can be used to specify compute methods
    ```
    NB: These parameters ***allow*** the use of specific features, they do not ***enable*** it. For example you can compile with all the parameters and choose to use CUDA or BLAS at execution time.
 
-3. The previous script create a *main* executable which is by default a simple example performing MNIST classification.
+3. The previous script creates a *main* executable which is by default a simple example performing MNIST classification.
 If you choose to work using the C interface you must edit *src/main.c* and recompile using *compile.cp*. (A more convenient C interface is at work.)
 
 #### Optional step
