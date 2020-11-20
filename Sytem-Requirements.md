@@ -14,7 +14,7 @@ Rely on the OpenBLAS library, hence share the same requirements (check it [here]
 
 ### C_CUDA
 Presently, CIANNA only supports Nvidia GPUs. A longer discussion on the rational behind this choice will be covered here (under construction).  
-First, the minimum CUDA version is set to 10.0 since this is the first version to support Tensor Cores operations (which are present in CIANNA in the form of Mixed Precision). The two main ressons are:
+First, the minimum CUDA version is set to 10.0 since this is the first version to support Tensor Cores operations (which are present in CIANNA in the form of Mixed Precision). The two main reasons are:
 - Supporting both Tensor Cores AND older CUDA version would require version aware programming.
 - Versions >=10.0 have been strongly optimized for Deep Learning (CIANNA compiled with CUDA 9.2 is half the speed of 10.1 on a V100 GPU).  
 
@@ -28,7 +28,7 @@ If needed, be aware that several versions of CUDA can be installed on the same s
 
 Mixed precision is an approach to Neural Network training where most of the data of the network are stored in FP16 format (with the exception of master weights still stored in FP32) and all computations are made in FP16 with FP32 accumulators. This allows to strongly improve the memory bandwidth and to speed up computations. There is three cases here:
 - **Old GPUs:** (Maxwell, Kepler and older) does not support FP16 Compute at all. They are certainly still compatible with CIANNA, but without mixed precision.
-- **Middle age GPUs:** (Mainly Pascal and some Maxwell Pro grade): does support FP16 Compute but with very low compute power (Most of the time 1:64 of FP32 performance). However, depending on what is limiting for your neural network architecture it might be possible that the gain in memory bandwidth is stronger, and that CIANNA Mixed Precision is faster anyway (Most of the time the case on my P2000 Mobile). Also, since it uses *roughly* half the GPU memory, some problems become easyer to solve on light systems.
+- **Middle age GPUs:** (Mainly Pascal and some Maxwell Pro grade): does support FP16 Compute but with very low compute power (Most of the time 1:64 of FP32 performance). However, depending on what is limiting for your neural network architecture it might be possible that the gain in memory bandwidth is stronger, and that CIANNA Mixed Precision is faster anyway (Most of the time the case on my P2000 Mobile). Also, since it uses *roughly* half the GPU memory, some problems become easier to solve on light systems.
 - **Recent GPUs:** (Volta, Turing, Ampere) Those have been specialized for Deep Learning and Mixed precision, even with the addition of dedicated **Tensor Cores**. The gain of using CIANNA Mixed Precision with them will often be huge, but it will depend on the GPU Generation (very sensitive to the CUDA version).
 
 **Last thoughts**
