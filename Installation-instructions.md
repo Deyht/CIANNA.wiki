@@ -16,10 +16,10 @@ CIANNA is codded in C99 and requires at least a C compiler to be used. Additiona
 
 3. Execute *compile.cp* to compile the source code.
 The following arguments can be associated can be used to specify compute methods to compile
-   * CUDA 	  : compile additional cuda files
-   * OPEN_MP   : add multi-thread for some operations (for C_NAIV and C_BLAS)
-   * BLAS 	  : add OpenBLAS gemm (mutli-threaded) operations
-   * PY_INTERF : build the Python interface at the end
+   - CUDA 	  : compile additional cuda files
+   - OPEN_MP   : add multi-thread for some operations (for C_NAIV and C_BLAS)
+   - BLAS 	  : add OpenBLAS gemm (mutli-threaded) operations
+   - PY_INTERF : build the Python interface at the end
 
    Multiple parameters can be used at the same time:
    ```
