@@ -5,7 +5,7 @@ Should work on any system compatible with a C compiler. Worked on every system i
 Despite the high portability of this method it is very slow and should only be used for very light network architecture, or for pedagogical purposes.
 
 ###  C_BLAS
-Rely on the OpenBLAS library, hence share the same requirements (check it [here](https://github.com/xianyi/OpenBLAS/)). Recent version of OpenBLAS should support both most recent Intel and AMD (Support for Zen) CPUs and also has a support for ARM based CPUs. Work flawlessly on every system i tried.
+Rely on the OpenBLAS library, hence share the same requirements (check it [here](https://github.com/xianyi/OpenBLAS/)). Recent version of OpenBLAS should support both most recent Intel and AMD (Support for Zen) CPUs and also has a support for ARM based CPUs. Worked flawlessly on every system i tried.
 - Consumer grade: i7-3770k,i5-8500, ... several dual and quad core light Intel desktop CPUs 
 - Laptop consumer and pro: i7-4700HQ, Xeon E-2176m, ...
 - Workstation and server Grade (Mono and Bi-socket): Xeon-E-2620V2, Xeon 4116, Xeon 4214, Xeon 6130, ...
