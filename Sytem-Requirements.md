@@ -15,7 +15,7 @@ Rely on the OpenBLAS library, hence share the same requirements (check it [here]
 ### C_CUDA
 Presently, CIANNA only supports Nvidia GPUs. A longer discussion on the rational behind this choice will be covered here (under construction). It is also use only a single-GPU at a time, mutli-GPU support will come (Stay tuned !). 
 
-First, the minimum CUDA version is set to 10.0 since this is the first version to support Tensor Cores operations (which are present in CIANNA in the form of Mixed Precision). The two main reasons are:
+The minimum CUDA version is set to 10.0 since this is the first version to support Tensor Cores operations (which are present in CIANNA in the form of Mixed Precision). The two main reasons are:
 - Supporting both Tensor Cores AND older CUDA version would require version aware programming.
 - Versions >=10.0 have been strongly optimized for Deep Learning (CIANNA compiled with CUDA 9.2 is half the speed of 10.1 on a V100 GPU).  
 
