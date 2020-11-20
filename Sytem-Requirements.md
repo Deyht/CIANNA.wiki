@@ -19,7 +19,7 @@ First, the minimum CUDA version is set to 10.0 since this is the first version t
 - Versions >=10.0 have been strongly optimized for Deep Learning (CIANNA compiled with CUDA 9.2 is half the speed of 10.1 on a V100 GPU).  
 
 We emphasize that this is solely a software version requirement and that CIANNA can run on a broad variety of Nvidia GPUs.  
-I successfully run CIANNA on: GeForce GTX780, Qadro M1200, Quadro P2000 mobile, Quadro RTX5000, Tesla V100, ...
+I successfully used CIANNA on: GeForce GTX780, Qadro M1200, Quadro P2000 mobile, Quadro RTX5000, Tesla V100, ...
 
 We also observed that CIANNA can be strongly sensitive on the version of CUDA on more recent GPUs. See the example of CUDA 10.1 vs 11.1 on a Tesla V100 [here](https://github.com/Deyht/CIANNA/wiki/Performance-benchmarks). 
 If needed, be aware that several versions of CUDA can be installed on the same system as long as the most recent Nvidia driver is installed, recommended for experienced users only (e.g Driver 455.38 can support CUDA 10.0 to 11.1 Update 1).
