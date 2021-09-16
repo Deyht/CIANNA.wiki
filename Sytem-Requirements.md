@@ -1,4 +1,4 @@
-System Requirements depend on the compute method in use:
+[Updated for CIANNA_dev branch] System Requirements depend on the compute method in use:
 
 ### C_NAIV
 Should work on any system compatible with a C compiler. Worked on every system we tried.  
