@@ -113,4 +113,5 @@ This simple "How to use" example do not cover many of the capabilities of CIANNA
 - Prediction probability distribution with dropout
 - Mixed Precision / Tensor Core usage
 - ...
+
 Most of these aspects are (or will be covered) in the different pages of the Wiki.
