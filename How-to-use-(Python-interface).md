@@ -4,7 +4,7 @@ This page provides instructions on the use of the CIANNA Python interface for a 
 _Please note that this does not represent the full capabilities of CIANNA._
 
 ### Import CIANNA
-Depending of your installation, CIANNA can be imported directly with:
+Depending on the [installation](https://github.com/Deyht/CIANNA/wiki/Installation-instructions), CIANNA can be imported directly with:
 ```Python
 import CIANNA as cnn
 ```
@@ -57,8 +57,8 @@ CUDA Only:
    - *mixed_precision*: Specify the kind of mixed precision to use:
       - [off, on, FP32C_FP32A, FP16C_FP32A, FP16C_FP16A, BF16C_FP32A, TF32C_FP32A] (see [gpu compatibility](https://github.com/Deyht/CIANNA/wiki/Sytem-Requirements))
 
-Even if all parameters have default values (*b_size=10*, *comp_meth="C_CUDA", ...*), you are likely to want to change them. In the case you do not have a CUDA compatible GPU, change *comp_meth* value to *C_BLAS* (or *C_NAIV* if you have no other choice).
-Detailed information about the other parameters are accessible in the appropriate Wiki pages ([installation](https://github.com/Deyht/CIANNA/wiki/Installation-instructions), [requirements](https://github.com/Deyht/CIANNA/wiki/System-Requirements)).
+All parameters have default values (*b_size=10*, *comp_meth="C_CUDA", ...*), but they should be changed for optimal training and performance regarding the use case and the available hardware. If no CUDA compatible GPU is availbale, change *comp_meth* value to *C_BLAS* (or *C_NAIV*).
+Detailed information about the other parameters are accessible in the appropriate Wiki pages (...,[installation](https://github.com/Deyht/CIANNA/wiki/Installation-instructions), [requirements](https://github.com/Deyht/CIANNA/wiki/System-Requirements)).
 
 
 ### Constructing the network
@@ -96,7 +96,7 @@ Once the network is trained, a forward function can be called to perform predict
 ```Python
 cnn.forward_network()
 ```
-Usually this function does not require any parameter as it uses what was constructed as the "TEST" dataset. Note that if you want to perform predictions on unlabelled data, you still have to provide a target numpy array (that can be only zeros) when creating the "TEST".
+Usually this function does not require any parameter as it uses what was constructed as the "TEST" dataset. Note that in order to perform predictions on unlabelled data, it is still required to provide a target numpy array (that can be only zeros) when creating the "TEST" dataset.
 The forward function save its prediction in the *fwd_res/* directory (**must be manually created before CIANNA execution**).
 
 ### Full example code
