@@ -14,6 +14,7 @@ import sys
 sys.path.insert(0,'/path/to/CIANNA/src/build/lib.linux-x86_64-X.X')
 import CIANNA as cnn
 ```
+&nbsp;
 
 ### Data format
 
@@ -39,6 +40,7 @@ cnn.create_dataset("TEST", size=10000, input=data_test, target=target_test)
 The NumPy arrays can be deleted after this point if they are not required anymore in order to save some RAM.  
 **Warning:** the CIANNA framework must have been initialized before any call to *create_dataset*!
 
+&nbsp;
 
 ### Initializing CIANNA
 
@@ -60,6 +62,7 @@ CUDA Only:
 All parameters have default values (*b_size=10*, *comp_meth="C_CUDA", ...*), but they should be changed for optimal training and performance regarding the use case and the available hardware. If no CUDA compatible GPU is availbale, change *comp_meth* value to *C_BLAS* (or *C_NAIV*).
 Detailed information about the other parameters are accessible in the appropriate Wiki pages (...,[installation](https://github.com/Deyht/CIANNA/wiki/Installation-instructions), [requirements](https://github.com/Deyht/CIANNA/wiki/System-Requirements)).
 
+&nbsp;
 
 ### Constructing the network
 
@@ -78,6 +81,7 @@ cnn.dense_create(nb_neurons=10, activation="SOFTMAX")
 ```
 **Warning**: This network can already be quite long to train on light systems whithout a GPU. In such case, it can be lightened by using half the convolutional filters and half the number of neurons on each layer, still achieving ~98.5% accuracy in 10 epochs.
 
+&nbsp;
 
 ### Training the network
 
@@ -90,6 +94,8 @@ Still in this example we added the *momentum* parameter since it make a signific
   
 **Warning**: _In its present state, CIANNA sums the batch gradient contributions instead of averaging them. The consequence is that the weight updates scale with the batch size and the overall training dataset size. This is a deliberate design choice that does not have any consequence on training since it only correspond to a linear scaling compared to an averaging. Still users must be informed that they might have to adapt their learning rate if coming from other frameworks._
 
+&nbsp;
+
 ### Performing prediction
 
 Once the network is trained, a forward function can be called to perform prediction on a Test dataset or on any unlabelled dataset.
@@ -99,8 +105,12 @@ cnn.forward_network()
 Usually this function does not require any parameter as it uses what was constructed as the "TEST" dataset. Note that in order to perform predictions on unlabelled data, it is still required to provide a target numpy array (that can be only zeros) when creating the "TEST" dataset.
 The forward function save its prediction in the *fwd_res/* directory (**must be manually created before CIANNA execution**).
 
+&nbsp;
+
 ### Full example code
 Right here => [ex_script.py](https://github.com/Deyht/CIANNA/blob/CIANNA_dev/ex_script.py)
+
+&nbsp;
 
 ### What is missing here ?
 
