@@ -30,7 +30,7 @@ The minimum CUDA version is set to 9.0 (Strongly recommend 10+ and latest 11.4 i
 We emphasize that this is solely a software version requirement and that CIANNA can run on a broad variety of Nvidia GPUs (Maxwell, Volta, Pascal, Turing, Ampere).  
 We successfully used CIANNA on: Quadro M1200, Quadro P2000 mobile, Quadro P40, Quadro RTX5000, Tesla V100, RTX 3090 ...
 
-We also observed that CIANNA can be strongly sensitive to the used CUDA verion on more recent GPUs. See the example of CUDA 10.1 vs 11.1 on a Tesla V100 [here](https://github.com/Deyht/CIANNA/wiki/Performance-benchmarks). 
+We also observed that CIANNA can be strongly sensitive to the used CUDA verion on more recent GPUs. See the example of CUDA 10.1 vs 11.1 on a Tesla V100 [here](https://github.com/Deyht/CIANNA/wiki/4\)-Performance-benchmarks). 
 If needed, be aware that several versions of CUDA can be installed on the same system as long as the most recent Nvidia driver is installed, recommended for experienced users only (e.g Driver 450.80 [Linux] can support up to CUDA 11.4 Update 2).
 
 
