@@ -1,7 +1,5 @@
 [Updated for CIANNA_dev branch] 
 
-## Installation
-
 #### Dependencies
 
 CIANNA is codded in C99 and requires at least a C compiler to be used. Additionally, it supports several compute methods:
