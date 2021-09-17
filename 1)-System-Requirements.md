@@ -5,7 +5,7 @@ Should work on any system compatible with a C compiler. Worked on every system w
 Despite the high portability of this method it is very slow and should only be used for very light network architecture, or for pedagogical purposes. Most of the NAIV functions are support multi-threading using OpenMP.
 
 
-\
+&nbsp;
 
 
 ###  C_BLAS
@@ -17,7 +17,7 @@ Recent versions of OpenBLAS should support both most recent Intel and AMD (inclu
 - Workstation and server grade (Mono and Bi-socket): Xeon-E-2620V2, Xeon 4116, Xeon 4214, Xeon 6130, ...
 
 
-\
+&nbsp;
 
 
 ### C_CUDA
@@ -34,7 +34,7 @@ We also observed that CIANNA can be strongly sensitive to the used CUDA verion o
 If needed, be aware that several versions of CUDA can be installed on the same system as long as the most recent Nvidia driver is installed, recommended for experienced users only (e.g Driver 450.80 [Linux] can support up to CUDA 11.4 Update 2).
 
 
-\
+&nbsp;
 
 
 **Mixed Precision / Tensor core support**
@@ -54,7 +54,7 @@ In depth CIANNA data type support per generation:
    - Turing  (TC-v2): FP32, FP16 with FP16 or FP32 acc.
    - Ampere  (TC-v3): FP32, FP16 with FP16 or FP32 acc, BF16 with FP32 acc, TF32 with FP32 acc.
 
-\
+&nbsp;
 
 *Note 1: Depending on what is limiting your neural network throughput, it might be possible that the gain in memory bandwidth is stronger, and that CIANNA FP16 Mixed Precision is faster (Most of the time the case on a P2000 Mobile for exemple). Also, since it uses *roughly* half the GPU memory, some problems become easier to solve on light systems.*
 
@@ -62,7 +62,7 @@ In depth CIANNA data type support per generation:
 
 *Note 3: Turing generation introduce quantized data types (int8, int4, ...) for TC acceleration, but none of them is supported by CIANNA.*
 
-\
+&nbsp;
 
 
 **Last thoughts**
