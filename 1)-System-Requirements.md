@@ -40,7 +40,7 @@ If needed, be aware that several versions of CUDA can be installed on the same s
 **Mixed Precision / Tensor core support**
 [will be moved to a dedicated Wiki page]
 
-Mixed precision is an approach to Neural Network training where most of the network data are stored in a low bit count data format [TF32 (19-bit), FP16 (16-bit), BF16 (16-bit)] with all computations made in this format but with a higher bit count [usually FP32 (32-bit)] accumulators. Master weights are usually kept as high precision, but a smaller precision version is used for computation. 
+Mixed precision is an approach to Neural Network training where most of the network data are stored in a low bit count data format [TF32 (19-bit), FP16 (16-bit), BF16 (16-bit)] with all computations made in this format but with a higher bit count [usually FP32 (32-bit)] accumulators. Master weights are usually kept as high precision, but a smaller precision version is used for computatio (detailed informations on [Nvidia website]{https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html}). 
 
 This allows to strongly **improve the memory bandwidth**, **reduce/halve VRAM usage**, **speed up computations** and to use dedicated hardware **Tensor-cores (TC)** for low precision matrix multiplications. There is presently three types of Mixed-precision support depending on the GPU architecture generation:
 - **Old GPUs:** (Maxwell, and older) does not support anything other than FP32 compute. Maxwell is still compatible with CIANNA, but without mixed precision.
@@ -53,6 +53,9 @@ In depth CIANNA data type support per generation:
    - Volta   (TC-v1): FP32, FP16 with FP16 or FP32 acc.
    - Turing  (TC-v2): FP32, FP16 with FP16 or FP32 acc.
    - Ampere  (TC-v3): FP32, FP16 with FP16 or FP32 acc, BF16 with FP32 acc, TF32 with FP32 acc.
+
+CIANNA syntax detail in function *init_network* for argument *mixed_precision*: "*StoreComputeType*C_*AccumulatorType*A"  
+Example: "FP16C_FP32A" to store data in FP16 format and perform FP16 computation with FP32 accumulator.
 
 &nbsp;
 
