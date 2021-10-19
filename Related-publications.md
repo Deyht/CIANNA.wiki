@@ -1,5 +1,5 @@
 List of (known) papers that make use or directly refer to the CIANNA framework:  
-(for suggestion regarding this list, contact me directly at david.cornu@observatoiredeparis.psl.eu)
+(for suggestions regarding this list, contact me directly at david.cornu@observatoiredeparis.psl.eu)
 
 &nbsp;
 
