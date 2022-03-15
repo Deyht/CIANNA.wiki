@@ -19,8 +19,8 @@ import CIANNA as cnn
 ### Data format
 
 The python interface make use of NumPy arrays. To be interpreted properly they need to be explicitly defined as dtype="float32" or as dtype="int" for some parameters.
-A simple conversion function is used in the example script to improve code readability.
-The dataset arrays must be formatted as a single line per object flattened using C data ordering. For images the dimensions should be ordered as [depth][height][width] with continuous memory on the right index. No bias is required as it is automatically added by the framework based on the value specified in the *init_network* function.
+Simple conversion functions (*f_ar*, *i_ar*) are used in the example script to improve code readability.
+The dataset arrays must be flattened as a single line per object using the C data ordering, channels must be dissociated (e.g for a single RGB image the input vector must be made of all the R pixels flattened, then all the G pixels, and finally all the B pixels). For images the dimensions should be ordered as [depth][height][width] with continuous memory on the right index. No bias is required as it is automatically added by the framework based on the value specified in the *init_network* function.
 
 For the example we provide properly formatted files in binary format corresponding to MNIST (an example image is 28x28 pixels), but ascii datafiles would work as well:
 ```Python
