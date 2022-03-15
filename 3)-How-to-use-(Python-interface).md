@@ -8,7 +8,7 @@ Depending on the [installation](https://github.com/Deyht/CIANNA/wiki/2\)-Install
 ```Python
 import CIANNA as cnn
 ```
-of after a path statement:
+or after a path statement:
 ```Python
 import sys
 sys.path.insert(0,'/path/to/CIANNA/src/build/lib.linux-x86_64-X.X')
