@@ -23,7 +23,7 @@ Recent versions of OpenBLAS should support both most recent Intel and AMD (inclu
 ### C_CUDA
 Presently, CIANNA only supports Nvidia GPUs exclusively through CUDA (an OpenACC and/or OpenCL support might come at some point, no ETA). It also only use a single-GPU at a time, mutli-GPU support will come (no ETA). 
 
-The minimum CUDA version is set to 9.0 (Strongly recommend 10+ and latest 11.4 is the best) since this is the first version to support the cuBLAS GemmEX operations. The two main reasons for no older versions are:
+The minimum CUDA version is set to 9.0 (Strongly recommend 10+ and latest 11.6 is the best) since this is the first version to support the cuBLAS GemmEX operations. The two main reasons for no older versions are:
 - Supporting both Tensor Cores capabilities AND older CUDA version would require subsequent version aware programming (already a substantial amount in the CUDA part of CIANNA) due to no guaranteed backward/forward compatibility in CUDA itself and between GPU generations.
 - Versions >= 10.0 have been strongly optimized for Deep Learning (CIANNA compiled with CUDA 9.2 is half the speed of 10.1 on a V100 GPU) and it would be even worse with older versions.
 
@@ -31,7 +31,7 @@ We emphasize that this is solely a software version requirement and that CIANNA 
 We successfully used CIANNA on: Quadro M1200, Quadro P2000 mobile, Quadro P40, Quadro RTX5000, Tesla V100, RTX 3090 ...
 
 We also observed that CIANNA can be strongly sensitive to the used CUDA verion on more recent GPUs. See the example of CUDA 10.1 vs 11.1 on a Tesla V100 [here](https://github.com/Deyht/CIANNA/wiki/4\)-Performance-benchmarks). 
-If needed, be aware that several versions of CUDA can be installed on the same system as long as the most recent Nvidia driver is installed, recommended for experienced users only (e.g Driver 450.80 [Linux] can support up to CUDA 11.4 Update 2).
+If needed, be aware that several versions of CUDA can be installed on the same system as long as the most recent Nvidia driver is installed, recommended for experienced users only (e.g Driver 450.80 [Linux] can support up to CUDA 11.6 Update 1).
 
 
 &nbsp;
