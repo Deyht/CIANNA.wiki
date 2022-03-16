@@ -44,7 +44,7 @@ Mixed precision is an approach to Neural Network training where most of the netw
 
 This allows to strongly **improve the memory bandwidth**, **reduce/halve VRAM usage**, **speed up computations** and to use dedicated hardware **Tensor-cores (TC)** for low precision matrix multiplications. There is presently three types of Mixed-precision support depending on the GPU architecture generation:
 - **Old GPUs:** (Maxwell, and older) does not support anything other than FP32 compute. Maxwell is still compatible with CIANNA, but without mixed precision.
-- **Middle age GPUs:** (Pascal and some Maxwell Pro grade): does support FP16 compute but with very low compute power (usually 1:64 of FP32 TFLOS). (*Note 1*)
+- **Middle age GPUs:** (Pascal and some Maxwell Pro grade): does support FP16 compute but with very low compute power (usually 1:64 of FP32 TFLOPS). (*Note 1*)
 - **GPUs with AI accelerators:** (Volta, Turing, Ampere) Those have been specialized for Deep Learning and Mixed precision with the addition of dedicated **Tensor Cores**. The gain of using CIANNA Mixed Precision with them will often be huge, but it will depend on the GPU Generation (also very sensitive to the CUDA version). (*Note 2*)
 
 In depth CIANNA data type support per generation:
