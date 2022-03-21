@@ -20,7 +20,7 @@ import CIANNA as cnn
 
 The first step before calling any interface function is to call
 ```Python
-cnn.init_network(in_dim=i_ar([28,28]), in_nb_ch=1, out_dim=10, \
+cnn.init(in_dim=i_ar([28,28]), in_nb_ch=1, out_dim=10, \
 		bias=0.1, b_size=24, comp_meth="C_CUDA", dynamic_load=1, mixed_precision="FP32C_FP32A")
 ```
 This function creates some of the useful data structures and set up all the network parameters that will constrain all the dataset and layer structure.
@@ -73,13 +73,13 @@ All layer types follow the same construction and share the maximum number of par
 Details for each layer parameters are given in the appropriate Wiki page.
 The following code example constructs an enhanced version of an LeNet-5, which should be self explanatory:
 ```Python
-cnn.conv_create(f_size=i_ar([5,5]), nb_filters=8, padding=i_ar([2,2]), activation="RELU")
-cnn.pool_create(p_size=i_ar([2,2]), p_type="MAX")
-cnn.conv_create(f_size=i_ar([5,5]), nb_filters=16, padding=i_ar([2,2]), activation="RELU")
-cnn.pool_create(p_size=i_ar([2,2]), p_type="MAX")
-cnn.dense_create(nb_neurons=256, activation="RELU", drop_rate=0.5)
-cnn.dense_create(nb_neurons=128, activation="RELU", drop_rate=0.2)
-cnn.dense_create(nb_neurons=10, activation="SOFTMAX")
+cnn.conv(f_size=i_ar([5,5]), nb_filters=8, padding=i_ar([2,2]), activation="RELU")
+cnn.pool(p_size=i_ar([2,2]), p_type="MAX")
+cnn.conv(f_size=i_ar([5,5]), nb_filters=16, padding=i_ar([2,2]), activation="RELU")
+cnn.pool(p_size=i_ar([2,2]), p_type="MAX")
+cnn.dense(nb_neurons=256, activation="RELU", drop_rate=0.5)
+cnn.dense(nb_neurons=128, activation="RELU", drop_rate=0.2)
+cnn.dense(nb_neurons=10, activation="SOFTMAX")
 ```
 **Warning**: This network can already be quite long to train on light systems without a GPU. In such case, it can be lightened by using half the convolutional filters and half the number of neurons on each layer, still achieving ~98.5% accuracy in 10 epochs.
 
@@ -88,9 +88,9 @@ When loading a saved network, this step should be removed as it will automatical
 ```Python
 load_step = 10
 if(load_step > 0):
-    cnn.load_network("net_save/net0_s%04d.dat"%(load_step), load_step)
+    cnn.load("net_save/net0_s%04d.dat"%(load_step), load_step)
 else:
-    cnn.conv_create(...)
+    cnn.conv(...)
     [...]
 ```
 
@@ -100,7 +100,7 @@ else:
 
 While it is possible to construct advanced training schemes with CIANNA, most of the time a simple call to the train function should be enough:
 ```Python
-cnn.train_network(nb_epoch=10, learning_rate=0.0004, momentum=0.9, confmat=1, save_every=0)
+cnn.train(nb_epoch=10, learning_rate=0.0004, momentum=0.9, confmat=1, save_every=0)
 ```
 The only mandatory parameters are the number of epochs and the learning rate.  
 For this classification example the *momentum=0.9* parameter is very useful (default value to 0.0). The confmat parameter allows to show the confusion matrix (used for classification only) on the valid dataset at each control step (by default after each epoch). Finally, the *save_every* parameter defines how regularly (frequency in number of epochs) the network weights are saved into the *./net_save* directory.
@@ -113,7 +113,7 @@ For this classification example the *momentum=0.9* parameter is very useful (def
 
 Once the network is trained, a forward function can be called to perform prediction on a Test dataset or on any unlabelled dataset.
 ```Python
-cnn.forward_network()
+cnn.forward()
 ```
 Usually this function does not require any parameter as it uses what was constructed as the "TEST" dataset. In order to perform prediction on unlabelled data they must be stored in the TEST dataset and associated with a target numpy array (that can be only zeros). In this context the displayed "test set error" is irrelevant and does not impact the network inference.
 The forward function save its prediction in the *fwd_res/* directory.
@@ -147,7 +147,7 @@ for k in range(0,20):
     t = Thread(target=data_augm_fct(data_train, target_train, 20000))
     t.start()
     
-    cnn.train_network(nb_epoch=2, learning_rate=0.0004, momentum=0.9, confmat=1, save_every=0, silent=1)
+    cnn.train(nb_epoch=2, learning_rate=0.0004, momentum=0.9, confmat=1, save_every=0, silent=1)
     
     t.join()
     	
