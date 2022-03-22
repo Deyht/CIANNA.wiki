@@ -4,10 +4,12 @@
 
 CIANNA is codded in C99 and requires at least a C compiler to be used. Additionally, it supports several compute methods:
 - **C_NAIV**: No dependency, very simple CPU implementation (mainly for pedagogical purpose). Support basic multi-CPU with OpenMP.
-- **C_BLAS**: Require OpenBLAS, much more optimized multi-CPU implementation. Non-matrix operations can also be multi-threaded with OpenMP. (An OpenMP installation for OpenBLAS is advised)
-- **C_CUDA**: (Recommended) Most efficient implementation relying on Nvidia GPUs. It should work on GPUs from Maxwell to Ampere architecture, and can be compiled using CUDA 9.0 to CUDA 11.4, most recent being recommended.
+- **C_BLAS**: Require [OpenBLAS](https://github.com/xianyi/OpenBLAS), much more optimized multi-CPU implementation. Non-matrix operations can also be multi-threaded with OpenMP. An OpenMP installation for OpenBLAS is advised, **compilation with the USE_OPENMP=1 option**.
+- **C_CUDA**: (Recommended) Most efficient implementation relying on Nvidia GPUs. It should work on GPUs from Maxwell to Ampere architecture, and can be compiled using CUDA 9.0 to [CUDA 11.6](https://developer.nvidia.com/cuda-downloads), most recent being recommended.
 
-More details on the [System Requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) page
+More details are provided on the [System Requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) wiki page.
+
+*Note: verify that you updated your PATH and LD\_LIBRARY\_PATH with the appropriate elements for OpenBLAS and CUDA before compiling CIANNA.*
 
 #### How to install and compile
 
@@ -44,18 +46,19 @@ The C interface works by editing *src/main.c* and recompile using *compile.cp*. 
 
 5. Build the Python interface.
 
-    First check if any path or compile option need to be adapted for your need in the file *src/python_module_setup.py* (GCC, CUDA, OpenBLAS, ...).
-Then, the interface can be build automatically by adding the PY_INTERF argument to the *compile.cp* command, or manually by going into the *src* directory and execute:
+    First, check if any **path or compile option** need to be adapted for your need in *src/python_module_setup.py* (GCC, CUDA, OpenBLAS, ...).
+Then, the interface can be build automatically by adding the PY_INTERF argument to the *compile.cp* command (re-compile with all arguments), or manually by going into the *src* directory and execute:
    ```
    python3 python_module_setup.py build
    ```
-   To used the locally built interface the explicit build path must be given to the Python script (see example).
+   To use the locally built interface the explicit build path must be given to the Python script (see [example](https://github.com/Deyht/CIANNA/wiki/3\)-How-to-use-(Python-interface))).
    
-   To provide access to the framework system wide (including using the PY_INTERF option), execute into the *src* directory:
+   To provide system-wide access to the framework (must also be done when using the PY_INTERF option), execute into the *src* directory:
    ```
    sudo python3 python_module_setup.py install
    ```
 
-   The created Python interface module has no dependency with *main.c*. Any Python code invoking CIANNA can be written with no need for new compilation.
+   The created Python interface module has no dependency with *main.c*. Any Python code invoking CIANNA can be written with no need for a new compilation.
+
 
 
