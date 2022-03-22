@@ -1,7 +1,10 @@
 [Updated for CIANNA_dev branch]
 
-This page provides instructions on the use of the CIANNA Python interface for a very simple example. 
+This page provides basic instructions on the use of the CIANNA Python interface. 
 _Please note that this does not represent the full capabilities of CIANNA._
+
+This guide follow the example script => [ex_script.py](https://github.com/Deyht/CIANNA/blob/CIANNA_dev/ex_script.py) and provides details on most of the instructions.  
+Only copying code portions from this guide is unlikely to result in a working script.
 
 ### Import CIANNA
 Depending on the [installation](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions), CIANNA can be imported directly with:
