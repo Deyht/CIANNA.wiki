@@ -36,7 +36,7 @@ After restarting the system we manually check that everything is up to date thro
 sudo apt update
 sudo apt upgrade
 ```
-*It might require an other reboot if some package are updated*
+*It might require an other reboot if some package where updated by the commands.*
 
 &nbsp;
 
@@ -49,7 +49,7 @@ sudo apt install git
 git clone https://github.com/Deyht/CIANNA
 ```
 
-The minimum dependency for CIANNA using the NAIV compute method is a C compiler (we only tested with gcc):
+The minimum dependency for CIANNA using the NAIV compute method is a C compiler (we only tested with gcc, but it would work with other compiler after changing some command parameters in the *compile.cp* script):
 
 ```
 sudo apt install gcc
@@ -59,19 +59,19 @@ Before compiling CIANNA using the *compile.cp* script we verify that it is setup
 
 <img src="https://user-images.githubusercontent.com/21009408/159974344-91c34d18-4ac8-4ee8-bcf5-1d59eee3975d.png" alt="compile_gcc" width="60%"/>
 
-Now we can attempt a first basic compile of CIANNA.
+Now we can attempt a first basic compilation of CIANNA.
 
 ```
 ./compile.cp
 ```
 
-This will result in the create of an executable called *main*, but it would not work as it. First we would need to modify the src/main.c source file and replace the C_CUDA compute methode in the init function by C_NAIV, and the recompile CIANNA.
+This will build an executable called *main*, but it would not work as it. First we would need to modify the src/main.c source file and replace the C_CUDA compute methode in the init function by C_NAIV, and then recompile CIANNA.
 
 &nbsp;
 
 ## Python interface compilation
 
-While it is possible to use CIANNA in pure C, the use of the Python interface is strongly advised since it allows use it in a library format allowing to change almost everything you might want without the need of a recompile. Python can also be very handy for handling dataset in various format and hand them to the CIANNA interface afterward.
+While it is possible to use CIANNA in pure C, the use of the Python interface is strongly advised. The interface take the form of a library (similar to keras) allowing to construct and train custom network architectures by calling CIANNA high level generic functions. Python can also be very handy for handling dataset in various format and hand them to the CIANNA interface afterward.
 
 The Python interface depend on the following packages:
 ```
@@ -81,7 +81,7 @@ sudo apt install python3-distutils python3-distutils-extra
 
 *While it is usually easier and safer to install python packages using pip, the library compilation actually requires that numpy is installed at the system level.*
 
-Now, in order to compile the interface we just need to add the PY_INTERF parameter to the compile command. Also, because even the NAIV compute method is parallelized on CPU through OpenMP (that comes with gcc) we can also add the corresponding parameter to the compile command.
+Now, in order to compile the interface we just need to add the PY_INTERF parameter to the compile command. Also, because even the NAIV compute method support CPU parallelization through OpenMP (that comes with gcc) we can add the corresponding parameter to the compile command (optional).
 
 ```
 ./compile.cp OPEN_MP PY_INTERF
@@ -92,7 +92,7 @@ Now, in order to compile the interface we just need to add the PY_INTERF paramet
 ## NAIV multi-threaded CPU execution
 
 
-The next step is to execute the python example script, but we first need to modify it for use with the C_NAIV compute method.
+The next step is to execute the Python example script, but we first need to modify it for use with the C_NAIV compute method.
 
 <img src="https://user-images.githubusercontent.com/21009408/159980010-5273e336-0066-49ae-94a4-a460af3db066.png" alt="ex_script_naiv" width="60%"/>
 
