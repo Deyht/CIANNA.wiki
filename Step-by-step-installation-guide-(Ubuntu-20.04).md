@@ -1,7 +1,9 @@
 
-The objective of this guide is to thoroughly describe all the steps required to install CIANNA with all the compute capabilities over a fresh Ubuntu 20.04 LTS install.
+The objective of this guide is to thoroughly describe all the steps required to install CIANNA with all the compute methods over a fresh Ubuntu 20.04 LTS install.
 
 *This guide is not a replacement for the [Installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) wiki page, which contains more details on some points and presents the installation process in a more generic way. Please read it first or have it along while following this guide.*
+
+&nbsp;
 
 ## System info
 
@@ -12,17 +14,21 @@ For this guide we used a desktop workstation equipped with the following hardwar
 
 *We acknowledge that it is already a high-end system that might not represent the usual astrophysicist workstation. It is also still far off a large compute GPU server. Therefore, some information presented in this guide are likely to not match with your system, but it should still represent the installation process relatively well.* 
 
-## Ubuntu Installation
+&nbsp;
+
+## Ubuntu installation
 
 We used the latest [Ubuntu 20.04 LTS](https://releases.ubuntu.com/20.04/) image available at the time (ubuntu-20.04.4-desktop-amd64.iso dated from 2022-02-23).
 
-During the installation process we advise to accept to update during install and the installation of third-party software. This will result in a more stable system at first startup with an already installed NVIDIA graphical driver (that we will manually update later).
+During the installation process we advise to accept to "update during install" and the "installation of third-party software". This will result in a more stable system at first startup with an already installed NVIDIA graphical driver (that we will manually update later).
 
-![Screenshot from 2022-03-23 13-38-42|width=400px](https://user-images.githubusercontent.com/21009408/159964238-564af9f1-e4c6-411c-840a-dd953381d2fa.png)
+
+<img src="https://user-images.githubusercontent.com/21009408/159964238-564af9f1-e4c6-411c-840a-dd953381d2fa.png" alt="ubuntu_install" width="60%"/>
 
 At the first system startup (after 1 or 2 min), the Software Updater will prompt to update the system and restart, which is strongly advised.
 
-![Screenshot from 2022-03-23 15-30-05](https://user-images.githubusercontent.com/21009408/159966363-a9223a49-3ece-40a5-a075-62a980d6b477.png)
+
+<img src="https://user-images.githubusercontent.com/21009408/159966363-a9223a49-3ece-40a5-a075-62a980d6b477.png" alt="ubuntu_update" width="50%"/>
 
 After restarting the system we manually check that everything is up to date through the package manager in console with:
 
@@ -32,7 +38,85 @@ sudo apt upgrade
 ```
 *It might require an other reboot if some package are updated*
 
-## Cloning CIANNA and install NAIV dependencies
+&nbsp;
+
+## Cloning CIANNA and NAIV installation
+
+In order to clone CIANNA we first need to install git, and then use the clone command:
+
+```
+sudo apt install git
+git clone https://github.com/Deyht/CIANNA
+```
+
+The minimum dependency for CIANNA using the NAIV compute method is a C compiler (we only tested with gcc):
+
+```
+sudo apt install gcc
+```
+
+Before compiling CIANNA using the *compile.cp* script we verify that it is setup with the appropriate path for gcc (here is the default path, but your millage may vary, especially if you have several versions of gcc installed).
+
+<img src="https://user-images.githubusercontent.com/21009408/159974344-91c34d18-4ac8-4ee8-bcf5-1d59eee3975d.png" alt="compile_gcc" width="60%"/>
+
+Now we can attempt a first basic compile of CIANNA.
+
+```
+./compile.cp
+```
+
+This will result in the create of an executable called *main*, but it would not work as it. First we would need to modify the src/main.c source file and replace the C_CUDA compute methode in the init function by C_NAIV, and the recompile CIANNA.
+
+&nbsp;
+
+## Python interface compilation
+
+While it is possible to use CIANNA in pure C, the use of the Python interface is strongly advised since it allows use it in a library format allowing to change almost everything you might want without the need of a recompile. Python can also be very handy for handling dataset in various format and hand them to the CIANNA interface afterward.
+
+The Python interface depend on the following packages:
+```
+sudo apt install python3-numpy
+sudo apt install python3-distutils python3-distutils-extra
+```
+
+*While it is usually more easier and safer to install python package using pip, the library compilation actually require that numpy is installed at the system level.*
+
+Now, in order to compile the interface we just need to add the PY_INTERF parameter to the compile command. Also, because even the NAIV compute method is parallelized on CPU through OpenMP (that comes with gcc) we can also add the corresponding parameter to the compile command.
+
+```
+./compile.cp OPEN_MP PY_INTERF
+```
+
+&nbsp;
+
+## NAIV multi-threaded CPU execution
 
 
+The next step is to execute the python example script, but we first need to modify it for use with the C_NAIV compute method.
 
+<img src="https://user-images.githubusercontent.com/21009408/159980010-5273e336-0066-49ae-94a4-a460af3db066.png" alt="ex_script_naiv" width="60%"/>
+
+Then we need to decompress the provided MNIST data archive :
+
+```
+tar -xvzf mnist.tar.gz
+```
+
+In order to use the multi-threaded capabilities of the NAIV compute method, the following environment variable must be defined:
+
+```
+export OMP_NUM_THREADS=12
+```
+
+For our workstation, 12 is the number of physical cores on the CPU. This information can be obtained using the *lscpu* command.
+
+Finally, we can execute the example script :
+
+```
+python3 ex_script.py
+```
+
+<img src="https://user-images.githubusercontent.com/21009408/159981488-8f8681ed-eb44-4400-bf1a-a5196d255b25.png" alt="naiv_result" width="90%"/>
+
+*Note: The exact results provided by the confusion matrix are of relatively low importance here. Just 5 epoch is not enough to guaranty that this network converge and the actual results can vary significantly from one training to another. There is no relation between the compute method in use and the obtained accuracy (at least for the examples presented in this guide). The output result is presented here in order to compare the raw compute performance between the different compute methods. The interesting "compute performance" metrics are "Net. training perf", "Net forward perf", and the detailed performance analysis showed in the last table.*
+ 
