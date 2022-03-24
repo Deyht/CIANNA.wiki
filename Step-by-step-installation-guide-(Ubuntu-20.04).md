@@ -79,7 +79,7 @@ sudo apt install python3-numpy
 sudo apt install python3-distutils python3-distutils-extra
 ```
 
-*While it is usually more easier and safer to install python package using pip, the library compilation actually require that numpy is installed at the system level.*
+*While it is usually easier and safer to install python packages using pip, the library compilation actually requires that numpy is installed at the system level.*
 
 Now, in order to compile the interface we just need to add the PY_INTERF parameter to the compile command. Also, because even the NAIV compute method is parallelized on CPU through OpenMP (that comes with gcc) we can also add the corresponding parameter to the compile command.
 
