@@ -40,7 +40,7 @@ sudo apt upgrade
 
 &nbsp;
 
-## Cloning CIANNA and NAIV installation
+## Cloning CIANNA and C_NAIV installation
 
 In order to clone CIANNA we first need to install git, and then use the clone command:
 
@@ -49,7 +49,7 @@ sudo apt install git
 git clone https://github.com/Deyht/CIANNA
 ```
 
-The minimum dependency for CIANNA using the NAIV compute method is a C compiler (we only tested with gcc, but it would work with other compiler after changing some command parameters in the *compile.cp* script):
+The minimum dependency for CIANNA using the C_NAIV compute method is a C compiler (we only tested with gcc, but it would work with other compiler after changing some command parameters in the *compile.cp* script):
 
 ```
 sudo apt install gcc
@@ -89,7 +89,7 @@ Now, in order to compile the interface we just need to add the PY_INTERF paramet
 
 &nbsp;
 
-## NAIV multi-threaded CPU execution
+## C_NAIV multi-threaded CPU execution
 
 
 The next step is to execute the Python example script, but we first need to modify it for use with the C_NAIV compute method.
@@ -102,7 +102,7 @@ Then we need to decompress the provided MNIST data archive :
 tar -xvzf mnist.tar.gz
 ```
 
-In order to use the multi-threaded capabilities of the NAIV compute method, the following environment variable must be defined:
+In order to use the multi-threaded capabilities of the C_NAIV compute method, the following environment variable must be defined:
 
 ```
 export OMP_NUM_THREADS=12
@@ -119,4 +119,10 @@ python3 ex_script.py
 <img src="https://user-images.githubusercontent.com/21009408/159981488-8f8681ed-eb44-4400-bf1a-a5196d255b25.png" alt="naiv_result" width="90%"/>
 
 *Note: The exact results provided by the confusion matrix are of relatively low importance here. Just 5 epoch is not enough to guaranty that this network converge and the actual results can vary significantly from one training to another. There is no relation between the compute method in use and the obtained accuracy (at least for the examples presented in this guide). The output result is presented here in order to compare the raw compute performance between the different compute methods. The interesting "compute performance" metrics are "Net. training perf", "Net forward perf", and the detailed performance analysis showed in the last table.*
- 
+
+&nbsp;
+
+## OpenBLAS installation and C_BLAS compilation
+
+The C_NAIV compute method is mainly maintained for pedagogical reasons
+
