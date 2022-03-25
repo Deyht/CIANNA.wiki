@@ -55,7 +55,7 @@ The minimum dependency for CIANNA using the C_NAIV compute method is a C compile
 sudo apt install gcc
 ```
 
-Before compiling CIANNA using the *compile.cp* script we verify that it is setup with the appropriate path for gcc (here is the default path, but your millage may vary, especially if you have several versions of gcc installed).
+Before compiling CIANNA using the *compile.cp* script we verify that it is setup with the appropriate path for gcc (here it is the default path, but your millage may vary, especially if you have several versions of gcc installed). The other paths can be ignored for now as they are not used for the C_NAIV only compilation.
 
 <img src="https://user-images.githubusercontent.com/21009408/159974344-91c34d18-4ac8-4ee8-bcf5-1d59eee3975d.png" alt="compile_gcc" width="60%"/>
 
@@ -124,5 +124,61 @@ python3 ex_script.py
 
 ## OpenBLAS installation and C_BLAS compilation
 
-The C_NAIV compute method is mainly maintained for pedagogical reasons
+The C_NAIV compute method is mainly maintained for pedagogical reasons. In contrast the C_BLAS compute method aims at providing decent real world performance on multi-threaded CPU by using a matrix formalism. For this, it relies on the combination of the OpenBLAS library for the supported operations and OpenMP directives for the rest. 
+
+While there is an OpenBLAS packet manager installation (*libopenblas* and *libopenblas-dev*) that would work with CIANNA, this library strongly benefit of a local compilation in order to add several CPU-specific optimizations. Also, we advise to force it to use OpenMP (instead of pthread) so the number of execution threads can be controlled over a single environment variable (it also reduces latency in some cases).
+
+We start by cloning the latest version of OpenBLAS:
+
+```
+cd ~/
+git clone https://github.com/xianyi/OpenBLAS
+```
+
+There are two dependencies required for OpenBLAS to compile :
+
+```
+sudo apt install make
+sudo apt install gfortran
+```
+
+We compile OpenBLAS with the following command :  
+*(Note: OpenBLAS is a heavy library to compile, it will take several minutes even on a modern high-end CPU)*
+
+```
+cd OpenBLAS
+make USE_OPENMP=1
+```
+
+Now that the library is compiled we want to deploy it system wide (optional for use only with CIANNA, but still advised).
+
+```
+sudo make install
+```
+
+Finally we need to update the PATH and LD_LIBRARY_PATH environment variable so every program can find OpenBLAS at compile and execution time. One solution for this is to add export command lines in the *.bashrc* file, so the path variables are updated at every terminal startup.
+
+```
+gedit ~/.bashrc &
+```
+
+Add the following at the end of the file:
+
+```Sh
+export PATH=/opt/OpenBLAS/include${PATH:+:${PATH}}
+export LD_LIBRARY_PATH=/opt/OpenBLAS/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+```
+
+We need to **restart the terminal** for this modification to take effect (simply close and open a new one).
+
+Now, in order to compile and run CIANNA with OpenBLAS the corresponding paths must be updated in the compile and python setup scripts:
+
+```
+cd CIANNA
+gedit compile.cp src/python_module_setup.py &
+```
+
+<img src="https://user-images.githubusercontent.com/21009408/160123349-43d94614-7455-4582-90e1-8289d0d847de.png" alt="compile_openblas" width="60%"/>
+
+<img src="https://user-images.githubusercontent.com/21009408/160123952-6f44e0f7-00cc-4d5d-ab03-dcc86dd6cb04.png" alt="python_module_compile_openblas" width="63.7%"/>
 
