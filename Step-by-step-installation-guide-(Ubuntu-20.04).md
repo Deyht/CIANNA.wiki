@@ -182,3 +182,26 @@ gedit compile.cp src/python_module_setup.py &
 
 <img src="https://user-images.githubusercontent.com/21009408/160123952-6f44e0f7-00cc-4d5d-ab03-dcc86dd6cb04.png" alt="python_module_compile_openblas" width="63.7%"/>
 
+The BLAS parameter option can now be added to the compile script execution in order to allow the use of both C_NAIV and C_BLAS compute methods:
+
+```
+./compile.cp BLAS OPEN_MP PY_INTERF
+```
+
+The C_BLAS compute method is then to specify in *ex_script.py* in place of C_NAIV : 
+
+<img src="https://user-images.githubusercontent.com/21009408/160172686-b64acf46-30ff-4d47-a955-3897aeb8d64f.png" alt="ex_script_blas" width="60%"/>
+
+As before, the number of threads has to be specified by the environment variable OMP_NUM_THREADS that will be used both by OpenMP and OpenBLAS. (In case you used the packet manager installation of OpenBLAS, or have a classic non-OpenMP installation, you have to *also* set the OPENBLAS_NUM_THREADS environment variable).
+
+```
+export OMP_NUM_THREADS=12
+python3 ex_script.py
+```
+
+<img src="https://user-images.githubusercontent.com/21009408/160173876-db04ed26-91d4-40ee-8211-1e5d7f62cbb0.png" alt="blas_result" width="90%"/>
+
+We observe that on this specific architecture CIANNA is more that 2x faster with the multi-threaded C_BLAS compute method than with the multi-threaded C_NAIV one. The detailed performance table also shows that the relative time spent for the 2nd convolutional layer is significantly lower than with C_NAIV, confirming that the OpenBLAS library scales better on larger matrix computation.
+
+
+## CUDA installation and C_CUDA compilation
