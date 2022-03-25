@@ -292,16 +292,16 @@ gedit compile.cp src/python_module_setup.py &
 As before the path for the CUDA lib64 location must be specified at l.38. In addition, it is necessary to adapt the global variable CUDA\_THREADS\_PER\_BLOCKS at l.29 to your GPU : the bigger the GPU the highest the value should be, but it should also be low enough to ensure good GPU occupancy for widest variety of cases. In practice this variable can be set empirically to maximize performance for your specific GPU / workflow. We found that a value of 256 works well most of our workflows on this GPU.
 Also at l.48 it is necessary to adapt the *arch\_sm* value to fit your specific GPU. Correspondence tables are available online, but the *arch\_sm* value should always be equivalent to the "compute capability" of your specific GPU, which is easier to find. For the RTX 3090 Ampere the compute capability is 8.6, which correspond to *-arch=sm\_86*. The other global variable set at compile time specify the generation of the GPU in terms of support for Tensor Core usage. Details are provided on the [Installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) and [System requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) pages. For this system the appropriate keyword is GEN\_AMPERE.
 
-<img src="https://user-images.githubusercontent.com/21009408/160189734-b5a429a6-4f58-4497-8a51-16459a1e2c56.png" alt="compile_cuda1" width="60%"/>
+<img src="https://user-images.githubusercontent.com/21009408/160189734-b5a429a6-4f58-4497-8a51-16459a1e2c56.png" alt="compile_cuda1" width="80%"/>
 
 A last modification can be made at l.94 where the NVIDIA CUDA compiler is called, which might require to specify the path (especially if you have multiple versions of CUDA installed). In the present case it could just be replaced by a direct call to nvcc, as it is recognized system wide.
 
-<img src="https://user-images.githubusercontent.com/21009408/160192358-f99fe07c-842f-4152-b938-54bd63dc3b9e.png" alt="compile_cuda2" width="60%"/>
+<img src="https://user-images.githubusercontent.com/21009408/160192358-f99fe07c-842f-4152-b938-54bd63dc3b9e.png" alt="compile_cuda2" width="70%"/>
 
 
 For the Python installation script we also need to specify the CUDA\_THREADS\_PER\_BLOCKS value (must be identical to the one in *compile.cp*), and the CUDA paths.
 
-<img src="https://user-images.githubusercontent.com/21009408/160193287-9a64dbcf-e39b-466a-8165-eceb4d963a5f.png" alt="compile_cuda3" width="80%"/>
+<img src="https://user-images.githubusercontent.com/21009408/160193287-9a64dbcf-e39b-466a-8165-eceb4d963a5f.png" alt="compile_cuda3" width="90%"/>
 
 &nbsp;
 
