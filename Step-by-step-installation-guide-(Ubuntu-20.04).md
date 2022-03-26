@@ -211,7 +211,7 @@ While it is possible to obtain descent performance on CPU using CIANNA, only lit
 
 For this reason we strongly recommend to use CIANNA on an GPU-equipped workstation or server, for which the performance are very similar to other well known frameworks (or even higher for some specific architectures). Note that CIANNA only supports NVIDIA GPUs at the moment.
 
-**WARNING :** this guide present on approach of a CUDA installation on a desktop system with a single GPU that is also responsible for display. The installation process might differ significantly for portable systems with a iGPU and a dGPU, or for servers with multiple GPU with no relation to display.  
+**WARNING :** this guide present one of the possible approaches for a CUDA installation on a desktop system with a single GPU that is also responsible for display. The installation process might differ significantly for systems with a iGPU and a dGPU (laptops), or for servers with multiple GPU but not responsible for display.  
 **PROCEED WITH THIS GUIDE AT YOU OWN RISK**, knowing that incorrect actions might results in non-functioning video driver and therefore no graphical environment available to correct it. We strongly recommend a full data backup if you plan to install all of the following on your daily system. Plenty of other documentation can be found online on how to properly install CUDA that might be closer to your actual Hardware and Software environment.
 
 &nbsp;
