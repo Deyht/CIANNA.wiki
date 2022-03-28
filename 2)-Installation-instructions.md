@@ -26,7 +26,7 @@ More details are provided on the [System Requirements](https://github.com/Deyht/
      Edit cuda_arg="...":
      - Update the -arch parameter to fit your GPU architecture (sm_35 and bellow are not supported)
      - Add -D CUDA_OLD if using CUDA < 11.1
-     - Add -D GEN_VOLTA (Volta, Pascal, Turing) or -D GEN_AMPERE (Ampere only) for various mixed precision type support)
+     - Add -D GEN_VOLTA (Volta, Pascal, Turing) or -D GEN_AMPERE (Ampere only) for various mixed precision type support
 
 3. Execute *compile.cp* to compile the source code.
 Each of the following optional argument adds support for a given compute methode
@@ -42,7 +42,7 @@ Each of the following optional argument adds support for a given compute methode
    NB: These parameters ***allow*** the use of specific features, they do not ***enable*** it. For example: one can compile with all the parameters and choose to use CUDA or BLAS at execution time.
 
 4. The previous compilation script creates a *main* executable which is a simple example performing MNIST classification by default.
-The C interface works by editing *src/main.c* and recompile using *compile.cp*. (A more convenient C interface is at work.)
+The C interface works by editing *src/main.c* and recompile using *compile.cp*.
 
 #### Optional step
 
