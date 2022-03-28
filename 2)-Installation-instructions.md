@@ -1,5 +1,7 @@
 [Updated for CIANNA_dev branch] 
 
+A full step-by-step installation guide of CIANNA and its dependencies from a fresh Ubuntu 20.04 is accessible here.
+
 #### Dependencies
 
 CIANNA is codded in C99 and requires at least a C compiler to be used. Additionally, it supports several compute methods:
