@@ -4,6 +4,8 @@ Welcome to the CIANNA wiki!
 
 ### 2) [Installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions)
 
+#### => [Step by step installation guide \(Ubuntu-20.04\)](https://github.com/Deyht/CIANNA/wiki/Step-by-step-installation-guide-\(Ubuntu-20.04\))
+
 ### 3) [How to use](https://github.com/Deyht/CIANNA/wiki/3\)-How-to-use-(Python-interface))
 
 ### 4) [Performance benchmarks](https://github.com/Deyht/CIANNA/wiki/4\)-Performance-benchmarks)
