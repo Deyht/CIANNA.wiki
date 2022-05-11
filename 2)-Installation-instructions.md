@@ -5,9 +5,9 @@ A full step-by-step installation guide of CIANNA and its dependencies from a fre
 #### Dependencies
 
 CIANNA is codded in C99 and requires at least a C compiler to be used. Additionally, it supports several compute methods:
-- **C_NAIV**: No dependency, very simple CPU implementation (mainly for pedagogical purpose). Support basic multi-CPU with OpenMP.
+- **C_NAIV**: No dependency, very simple CPU implementation (mainly for pedagogical purposes). Support basic multi-CPU with OpenMP.
 - **C_BLAS**: Require [OpenBLAS](https://github.com/xianyi/OpenBLAS), much more optimized multi-CPU implementation. Non-matrix operations can also be multi-threaded with OpenMP. An OpenMP installation for OpenBLAS is advised, **compilation with the USE_OPENMP=1 option**.
-- **C_CUDA**: (Recommended) Most efficient implementation relying on Nvidia GPUs. It should work on GPUs from Maxwell to Ampere architecture, and can be compiled using CUDA 9.0 to [CUDA 11.6](https://developer.nvidia.com/cuda-downloads), most recent being recommended.
+- **C_CUDA**: (Recommended) Most efficient implementation relying on Nvidia GPUs. It should work on GPUs from Maxwell to Ampere architecture and can be compiled using CUDA 9.0 to [CUDA 11.6](https://developer.nvidia.com/cuda-downloads), the most recent being recommended.
 
 More details are provided on the [System Requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) wiki page.
 
@@ -26,7 +26,7 @@ More details are provided on the [System Requirements](https://github.com/Deyht/
      Edit cuda_arg="...":
      - Update the -arch parameter to fit your GPU architecture (sm_35 and bellow are not supported)
      - Add -D CUDA_OLD if using CUDA < 11.1
-     - Add -D GEN_VOLTA (Volta, Pascal, Turing) or -D GEN_AMPERE (Ampere only) for various mixed precision type support
+     - Add -D GEN_VOLTA (Volta, Pascal, Turing) or -D GEN_AMPERE (Ampere only) for various mixed-precision type support
 
 3. Execute *compile.cp* to compile the source code.
 Each of the following optional argument adds support for a given compute methode
@@ -39,19 +39,19 @@ Each of the following optional argument adds support for a given compute methode
    ```
    ./compile.cp CUDA OPEN_MP BLAS PY_INTERF
    ```
-   NB: These parameters ***allow*** the use of specific features, they do not ***enable*** it. For example: one can compile with all the parameters and choose to use CUDA or BLAS at execution time.
+   NB: These parameters ***allow*** the use of specific features, they do not ***enable*** it. For example, one can compile with all the parameters and choose to use CUDA or BLAS at execution time.
 
 4. The previous compilation script creates a *main* executable which is a simple example performing MNIST classification by default.
-The C interface works by editing *src/main.c* and recompile using *compile.cp*.
+The C interface works by editing *src/main.c* and recompiling with *compile.cp*.
 
 #### Optional step
 
 5. Build the Python interface
 
-    **Python dependencies :** building the python interface requires to have *distutils* and *distutils-extra* packages installed. It also requires the numpy library.
+    **Python dependencies:** building the python interface requires to have *distutils* and *distutils-extra* packages installed. It also requires the NumPy library.
 
-    First, check if any **path or compile option** need to be adapted for your need in *src/python_module_setup.py* (GCC, CUDA, OpenBLAS, ...).
-Then, the interface can be build automatically by adding the PY_INTERF argument to the *compile.cp* command (re-compile with all arguments), or manually by going into the *src* directory and execute:
+    First, check if any **path or compile option** needs to be adapted for your need in *src/python_module_setup.py* (GCC, CUDA, OpenBLAS, ...).
+Then, the interface can be built automatically by adding the PY_INTERF argument to the *compile.cp* command (re-compile with all arguments), or manually by going into the *src* directory and execute:
    ```
    python3 python_module_setup.py build
    ```
