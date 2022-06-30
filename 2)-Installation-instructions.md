@@ -26,7 +26,7 @@ More details are provided on the [System Requirements](https://github.com/Deyht/
      Edit cuda_arg="...":
      - Update the -arch parameter to fit your GPU architecture (sm_35 and bellow are not supported)
      - Add -D CUDA_OLD if using CUDA < 11.1
-     - Add -D GEN_VOLTA (Volta, Pascal, Turing) or -D GEN_AMPERE (Ampere only) for various mixed-precision type support
+     - Add -D GEN_VOLTA (some Pascal cards, Volta and Turing) or -D GEN_AMPERE (Ampere only) for various mixed-precision type support
 
 3. Execute *compile.cp* to compile the source code.
 Each of the following optional argument adds support for a given compute methode
