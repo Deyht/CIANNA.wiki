@@ -75,6 +75,7 @@ While it is possible to use CIANNA in pure C, the use of the Python interface is
 
 The Python interface depends on the following packages:
 ```
+sudo apt install python3-dev
 sudo apt install python3-numpy
 sudo apt install python3-distutils python3-distutils-extra
 ```
