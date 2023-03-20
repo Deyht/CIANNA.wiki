@@ -11,13 +11,13 @@ For submission to A&A, ...
 Adapting modern Deep Learning object detectors for large radio-astronomical datasets. I. An enhanced 2D-YOLO Network for SKA SDC1 data.
 For submission to A&A, ...
 
-- Cornu et al. (submitted, 2021).
+- Hartley et al. (submitted., 2023).
+SKA Science Data Challenge 2: analysis and results.
+Submission to MNRAS, [arXiv:2303.07943](https://ui.adsabs.harvard.edu/link_gateway/2023arXiv230307943H/arxiv:2303.07943)
+
+- Cornu et al. (submitted, 2023).
 3D extinction mapping of the Milky Way using Convolutional Neural Networks: Presentation of the method and demonstration in the Carina Arm region.
 A&A, ...
-
-- Hartley et al. (in prep., 2021).
-SKA Science Data Challenge 2: analysis and results.
-For submission to MNRAS, ...
 
 - Cornu et al. (2021).
 A neural network-based methodology to select young stellar object candidates from IR surveys.
