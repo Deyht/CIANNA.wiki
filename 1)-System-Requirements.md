@@ -24,7 +24,7 @@ Recent versions of OpenBLAS should support both the most recent Intel and AMD (i
 ### C_CUDA
 Presently, CIANNA only supports Nvidia GPUs exclusively through CUDA (an OpenACC and/or OpenCL support might come at some point, with no ETA). It also only uses a single GPU at a time, multi-GPU support will come in a near future (no ETA). 
 
-The minimum CUDA version is set to 9.0 (Strongly recommend 10+, and the latest 11.8 is the best) since this is the first version to support the cuBLAS GemmEX operations (which is the same reason why Kepler GPU (sm_30 and sm_35) are not supported). The two main reasons for no older versions are:
+The minimum CUDA version is set to 9.0 (Strongly recommend 10+, and the latest 12.0 is the best) since this is the first version to support the cuBLAS GemmEX operations (which is the same reason why Kepler GPU (sm_30 and sm_35) are not supported). The two main reasons for no older versions are:
 - Supporting both Tensor Cores capabilities AND older CUDA versions would require subsequent version-aware programming (already a substantial amount in the CUDA part of CIANNA) due to no guaranteed backward/forward compatibility in CUDA itself and between GPU generations.
 - Versions >= 10.0 have been strongly optimized for Deep Learning (CIANNA compiled with CUDA 9.2 is half the speed of 10.1 on a V100 GPU), and it would be even worse with older versions.
 
@@ -58,8 +58,8 @@ Detailed CIANNA data type support per generation:
    - Ampere  (TC-v3): FP32, FP16 with FP16 or FP32 acc, BF16 with FP32 acc, TF32 with FP32 acc.
 
 CIANNA syntax detail in function *init_network* for argument *mixed_precision*: "*StoreComputeType*C_*AccumulatorType*A".
-For the sage of simplicity, two modes are overloaded with "off" and "on" corresponding to "FP32C_FP32A" and "FP16C_FP32A" respectively.
-Example: "FP16C_FP32A" to store data in FP16 format and perform FP16 computation with FP32 accumulator.
+For the sake of simplicity, two modes are overloaded with "off" and "on" corresponding to "FP32C_FP32A" and "FP16C_FP32A" respectively.  
+**Example:** "FP16C_FP32A" to store data in FP16 format and perform FP16 computation with FP32 accumulator.
 
 &nbsp;
 
