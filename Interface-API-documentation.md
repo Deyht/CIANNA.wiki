@@ -284,7 +284,7 @@ CIANNA.set_yolo_params(nb_box, nb_class, nb_param, max_nb_obj_per_image, prior_w
 * **network: int, optional**
 
 
-* **Return:**
+* **Return:** An integer value that corresponds to the required number of filters for the YOLO convolutional layer regarding the provided parameters (non-spatial dimension of the YOLO output).
 ***
 
 
