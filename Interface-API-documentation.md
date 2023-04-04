@@ -81,8 +81,9 @@ CIANNA.dense(nb_neurons, activation="RELU", bias=None, prev_layer=nb_layers-1, d
 ***
 
 ```Python3 
-CIANNA.conv(f_size=[...], nb_filters, stride=[...], padding=[...], int_padding=[...], activation="RELU", bias=None, 
-            prev_layer=nb_layers-1, input_shape=[...], drop_rate=0.0, init_fct="xavier", init_scaling=None, network=nb_networks-1)
+CIANNA.conv(f_size=[...], nb_filters, stride=[...], padding=[...], int_padding=[...], activation="RELU", 
+            bias=None, prev_layer=nb_layers-1, input_shape=[...], drop_rate=0.0, init_fct="xavier", 
+            init_scaling=None, network=nb_networks-1)
 ```
 
 * **f_size: array of int**
@@ -184,7 +185,8 @@ CIANNA.train(nb_epoch, learning_rate, end_learning_rate=0.0, control_interv=1, m
 ***
 
 ```Python3
-CIANNA.forward(step=-1, repeat=1, network_id=nb_networks-1, saving=1, drop_mode="AVG_MODEL", no_error=0, silent=0)
+CIANNA.forward(step=-1, repeat=1, network_id=nb_networks-1, saving=1, drop_mode="AVG_MODEL", 
+               no_error=0, silent=0)
 ```
 
 * **step: int, optional**
@@ -250,10 +252,11 @@ CIANNA.YOLO(None)
 
 ```Python3 
 CIANNA.set_yolo_params(nb_box, nb_class, nb_param, max_nb_obj_per_image, prior_w=[...], prior_h=[...],
-                       prior_d=[...], prior_noobj_prob=[...], error_scales=[...], slopes_and_maxes=[...], 
-                       param_ind_scales=[...], IoU_limits=[...], fit_parts=[...], IoU_type="GIoU", 
-                       strict_box_size=0, fit_dim=0, rand_startup=0, rand_prob_best_box_assoc=None, 
-                       min_prior_forced_scaling=None, class_softmax=0, diff_flag=0, error_type="natural", network=nb_networks-1)
+                       prior_d=[...], prior_noobj_prob=[...], error_scales=[...], slopes_and_maxes=[...],
+                       param_ind_scales=[...], IoU_limits=[...], fit_parts=[...], IoU_type="GIoU",
+                       strict_box_size=0, fit_dim=0, rand_startup=0, rand_prob_best_box_assoc=None,
+                       min_prior_forced_scaling=None, class_softmax=0, diff_flag=0, error_type="natural",
+                       network=nb_networks-1)
 ```
 
 * **nb_box: int**
