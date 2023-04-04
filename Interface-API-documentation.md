@@ -32,8 +32,11 @@ Flag for GPU dynamic data loading. Only used if compute_method is set to "C_CUDA
 * **mixed_precision: str, optional**  
 A formatted string that matches one of the available mixed precision available: "off", "on", "FP32C_FP32A", "FP16C_FP32A", "FP16C_FP16A", "TF32C_FP32A", "BF16C_FP32A". See the dedicated Mixed Precision / Tensor core support in [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements).
 * **inference_only: int, optional**  
+Flag for inference-only mode. The default is 0. When set to 1, all the variables and arrays that are only useful for training are not allocated. This is especially useful for the deployment of trained networks on lighter systems.
 * **no_logo: int, optional**  
+Flag to show/hide the CIANNA logo in the terminal (default 0, show). 
 * **adv_size: int, optional**  
+Set the width of the epoch advance monitoring in the terminal (number of characters, default 48).
 
 ***
 ## Dataset management
