@@ -57,7 +57,8 @@ Detailed CIANNA data type support per generation:
    - Turing  (TC-v2): FP32, FP16 with FP16 or FP32 acc.
    - Ampere  (TC-v3): FP32, FP16 with FP16 or FP32 acc, BF16 with FP32 acc, TF32 with FP32 acc.
 
-CIANNA syntax detail in function *init_network* for argument *mixed_precision*: "*StoreComputeType*C_*AccumulatorType*A"  
+CIANNA syntax detail in function *init_network* for argument *mixed_precision*: "*StoreComputeType*C_*AccumulatorType*A".
+For the sage of simplicity, two modes are overloaded with "off" and "on" corresponding to "FP32C_FP32A" and "FP16C_FP32A" respectively.
 Example: "FP16C_FP32A" to store data in FP16 format and perform FP16 computation with FP32 accumulator.
 
 &nbsp;
