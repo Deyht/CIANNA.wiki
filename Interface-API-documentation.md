@@ -244,3 +244,44 @@ CIANNA.YOLO(None)
 * **Return:** A formatted string corresponding to a YOLO activation that can be used in various layer definition functions.
 
 ***
+
+## YOLO-related functions
+***
+
+```Python3 
+CIANNA.set_yolo_params(nb_box, nb_class, nb_param, max_nb_obj_per_image, prior_w=[...], prior_h=[...],
+                       prior_d=[...], prior_noobj_prob=[...], error_scales=[...], slopes_and_maxes=[...], 
+                       param_ind_scales=[...], IoU_limits=[...], fit_parts=[...], IoU_type="GIoU", 
+                       strict_box_size=0, fit_dim=0, rand_startup=0, rand_prob_best_box_assoc=None, 
+                       min_prior_forced_scaling=None, class_softmax=0, diff_flag=0, error_type="natural", network=nb_networks-1)
+```
+
+* **nb_box: int**
+* **nb_class: int**
+* **nb_param: int**
+* **max_nb_obj_per_image: int**
+* **prior_w: array of float32**
+* **prior_h: array of float32, optional**
+* **prior_d: array of float32, optional**
+* **prior_noobj_prob: array of float32, optional**
+* **error_scales: array of float32, optional**
+* **slopes_and_maxes: 2D array of float32, optional**
+* **param_ind_sclaes: array of float32, optional**
+* **IoU_limits: array of float32, optional**
+* **fit_parts: array of int, optional**
+* **IoU_type: str, optional**
+* **strict_box_size: int, optional**
+* **fit_dim: int, optional**
+* **rand_startup: int, optional**
+* **rand_prob_best_box_assoc: float, optional**
+* **min_prior_forced_scaling: float, optional**
+* **class_softmax: int, optional**
+* **diff_flag: int, optional**
+* **error_type: str, optional**
+* **network: int, optional**
+
+
+* **Return:**
+***
+
+
