@@ -60,12 +60,62 @@ CIANNA.swap_data_buffers(dataset, nb_networks-1)
 
 ***
 
+## Layers creation
+***
+
+```Python3 
+CIANNA.dense(nb_neurons, activation="RELU", bias=None, prev_layer=nb_layers-1, drop_rate=0.0, 
+             strict_size=0, init_fct="xavier", init_scaling=None, network=nb_networks-1)
+```
+
+* **nb_neurons: str**
+* **activation: str, optional**
+* **bias: float, optional**
+* **prev_layer: int, optional**
+* **drop_rate: float, optional**
+* **strict_size: int, optional**
+* **init_fct: str, optional**
+* **init_scaling: float, optional**
+* **network: int, optional**
 
 ***
 
 ```Python3 
-
+CIANNA.conv(f_size=[...], nb_filters, stride=[...], padding=[...], int_padding=[...], activation="RELU", bias=None, 
+            prev_layer=nb_layers-1, input_shape=[...], drop_rate=0.0, init_fct="xavier", init_scaling=None, network=nb_networks-1)
 ```
+
+* **f_size: array of int**
+* **nb_filters: int**
+* **stride: array of int, optional**
+* **padding: array of int, optional**
+* **int_padding: array of int, optional**
+* **activation: str, optional**
+* **bias: float, optional**
+* **prev_layers: int, optional**
+* **input_shape: array of int, optional**
+* **drop_rate: float, optional**
+* **init_fct: str, optional**
+* **init_scaling: float, optional**
+* **network: int, optional**
+
+
+***
+
+```Python3 
+CIANNA.pool(p_size=[...], stride=[...], padding=[...], prev_layer=nb_layers-1, drop_rate=0.0,
+            p_type="MAX", activation="LIN", p_global=0, network=nb_networks-1)
+```
+
+* **p_size: array of int, optional**
+* **stride: array of int, optional**
+* **padding: array of int, optional**
+* **prev_layer: int, optional**
+* **drop_rate: float, optional**
+* **p_type: str, optional**
+* **activation: str, optional**
+* **p_global: int, optional**
+* **network: int, optional**
 
 ***
 
