@@ -183,6 +183,20 @@ CIANNA.train(nb_epoch, learning_rate, end_learning_rate=0.0, control_interv=1, m
 
 ***
 
+```Python3
+CIANNA.forward(step=-1, repeat=1, network_id=nb_networks-1, saving=1, drop_mode="AVG_MODEL", no_error=0, silent=0)
+```
+
+* **step: int, optional**
+* **repeat: int, optional**
+* **network_id: int, optional:**
+* **saving: int, optional**
+* **drop_mode: str, optional**
+* **no_error: int, optional**
+* **silent: int, optional**
+
+***
+
 ## Fine-tuned activation functions
 ***
 
