@@ -11,14 +11,24 @@ CIANNA.init(in_dim, in_nb_ch, out_dim, bias=0.1, b_size=8, comp_meth="C_CUDA", n
             dynamic_load=0, mixed_precision="off", inference_only=0, no_logo=0, adv_size=48)
 ```
 
-* **in_dim: array of int** 
-* **in_nb_ch: int**
-* **out_dim: int**
-* **bias: int, optional**
-* **b_size: int, optional**
-* **comp_meth: str, optional**
-* **network_id: int, optional**
-* **dynamic_load: int, optional**
+* **in_dim: array of int**  
+The "spatial" size of an input channel. Take a numpy array of dtype integer with up to 3 elements, one per possible input dimension.
+* **in_nb_ch: int**  
+The number of input channels (e.g 3 for an RGB image).
+* **out_dim: int**  
+The dimension of the target for each object (flatten if needed).
+* **bias: int, optional**  
+The input bias value (default 0.1), added automatically regarding the input format.
+* **b_size: int, optional**  
+The network batch size (default 8).
+* **comp_meth: str, optional**  
+A formatted string that matches one of the available computing methods: "C_NAIV", "C_BLAS", or "C_CUDA" (default).  
+See [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) and [installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) for more details.
+* **network_id: int, optional**  
+A network id that starts from 0. Every time CIANNA.init is called the number of networks is raised by 1. Any function for which the network_id is not specified is automatically applied to the last declared network using nb_networks-1 as the default value. For workflows where multiple networks must be used, the network_id value is used to specify on which one the function applies.
+* **dynamic_load: int, optional**  
+Flag for GPU dynamic data loading. Only used if compute_method is set to "C_CUDA". When set to 0 (off) all the elements from the declared datasets are transferred to the GPU memory once, and all data movements (e.g. shuffle) are made on the GPU. When set to 1 (on, default), the declared datasets remain on the host memory, and all data movements are made on the host. In this case, only one batch at a time is transferred to the GPU for training/inference.  
+> *Note: In practice, dynamic loading decorrelates the dataset size from the available GPU memory. It is also more suited for dynamic augmentation with frequent changes of the training dataset. The latency added by the frequent movement of batches from the host to the GPU memory is most of the time completely negligible. In edge cases of fixed small datasets and very fast (latency-dominated) networks, setting dynamic load to off might improve the overall performance.*
 * **mixed_precision: str, optional**
 * **inference_only: int, optional**
 * **no_logo: int, optional**
