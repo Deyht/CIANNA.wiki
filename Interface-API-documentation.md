@@ -1,4 +1,4 @@
-This page lists all the functions present in the CIANNA Python interface. Up to date for V-0.9.3.2.  
+[Page under construction] This page lists all the functions present in the CIANNA Python interface. Up to date for V-0.9.3.2.  
 
 All these functions are declared in the [src/python_module.c](https://github.com/Deyht/CIANNA/blob/CIANNA_dev/src/python_module.c) file, which should always be the ultimate reference for each sub-version of CIANNA. Default values specified in the API documentation are either set in the Python interface or in the corresponding low-level C function.
 
@@ -129,6 +129,35 @@ CIANNA.norm(normalization, activation, prev_layer, group_size, set_off, network)
 * **group_size: int, optional**
 * **set_off: int, optional**
 * **network: int, optional**
+
+***
+
+## Model saving/loading
+***
+
+```Python3 
+CIANNA.save(file, network=nb_networks-1, bin=0)
+```
+* **file: str**
+* **network: int, optional**
+* **bin: int, optional**
+
+***
+
+```Python3 
+CIANNA.load(file, epoch, network=nb_networks-1, nb_layers=-1, bin=0)
+```
+
+* **file: str**
+* **epoch: int**
+* **network: int, optional**
+* **nb_layers: int, optional**
+* **bin: int, optional**
+
+***
+
+## Network training/inference
+***
 
 ***
 
