@@ -120,8 +120,17 @@ CIANNA.pool(p_size=[...], stride=[...], padding=[...], prev_layer=nb_layers-1, d
 ***
 
 ```Python3 
-
+CIANNA.norm(normalization, activation, prev_layer, group_size, set_off, network)
 ```
+
+* **normalization: str, optional**
+* **activation: str, optional**
+* **prev_layer: int, optional**
+* **group_size: int, optional**
+* **set_off: int, optional**
+* **network: int, optional**
+
+***
 
 ## Fine-tuned activation functions
 ***
