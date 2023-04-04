@@ -285,6 +285,73 @@ CIANNA.set_yolo_params(nb_box, nb_class, nb_param, max_nb_obj_per_image, prior_w
 
 
 * **Return:** An integer value that corresponds to the required number of filters for the YOLO convolutional layer regarding the provided parameters (non-spatial dimension of the YOLO output).
+
 ***
 
+```Python3
+CIANNA.set_fit_parts(position=1, size=1, probability=1, objectness=1, classes=1, parameters=1)
+```
 
+* **position: int, optional**
+* **size: int, optional**
+* **probability: int, optional**
+* **objectness: int, optional**
+* **classes: int, optional**
+* **parameters: int, optional**
+
+***
+
+```Python3
+CIANNA.set_error_scales(position=2.0, size=2.0, probability=1.0, objectness=2.0, classes=1.0, parameters=1.0)
+```
+
+* **position: float, optional**
+* **size: float, optional**
+* **probability: float, optional**
+* **objectness: float, optional**
+* **classes: float, optional**
+* **parameters: float, optional**
+
+***
+
+```Python3
+CIANNA.set_IoU_limits(good_IoU_lim, low_IoU_best_box_assoc, min_prob_IoU_lim, min_obj_IoU_lim,
+                      min_class_IoU_lim, min_param_IoU_lim, diff_IoU_lim, diff_obj_lim)
+```
+
+* **good_IoU_lim: float, optional**
+* **low_IoU_best_box_assoc: float, optional**
+* **min_prob_IoU_lim: float, optional**
+* **min_obj_IoU_lim: float, optional**
+* **min_class_IoU_lim: float, optional**
+* **min_param_IoU_lim: float, optional**
+* **diff_IoU_lim: float, optional**
+* **diff_obj_lim: float, optional**
+
+***
+
+```Python3
+CIANNA.set_slopes_and_maxes(position=[...], size=[...], probability=[...], 
+                            objectness=[...], classes=[...], parameters=[...])
+```
+
+* **good_IoU_lim: array of float32, optional**
+* **low_IoU_best_box_assoc: array of float32, optional**
+* **min_prob_IoU_lim: array of float32, optional**
+* **min_obj_IoU_lim: array of float32, optional**
+* **min_class_IoU_lim: array of float32, optional**
+* **min_param_IoU_lim: array of float32, optional**
+* **diff_IoU_lim: array of float32, optional**
+* **diff_obj_lim: array of float32, optional**
+
+***
+
+```Python3
+CIANNA.set_sm_single(slope=1.0f, fmin, fmax)
+```
+
+* **slope: float, optional**
+* **fmin: float, optional**
+* **fmax: float, optional**
+
+***
