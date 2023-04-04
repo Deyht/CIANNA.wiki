@@ -159,6 +159,28 @@ CIANNA.load(file, epoch, network=nb_networks-1, nb_layers=-1, bin=0)
 ## Network training/inference
 ***
 
+```Python3 
+CIANNA.train(nb_epoch, learning_rate, end_learning_rate=0.0, control_interv=1, momentum=0.0, lr_decay=0.0,
+             weight_decay=0.0, confmat=0, save_every=0, save_bin=0, network=nb_networks-1, shuffle_gpu=0,
+             shuffle_every=1, TC_scale_factor=1.0, silent=0)
+```
+
+* **nb_epoch: int**
+* **learning_rate: float**
+* **end_learning_rate: float, optional**
+* **control_interv: int, optional**
+* **momentum: float, optional**
+* **lr_decay: float, optional**
+* **weight_decay: float, optional**
+* **confmat: int, optional**
+* **save_every: int, optional**
+* **save_bin: int, optional**
+* **network: int, optional**
+* **shuffle_gpu: int, optional**
+* **shuffle_every: int, optional**
+* **TC_scale_factor: float, optional**
+* **silent: int, optional**
+
 ***
 
 ## Fine-tuned activation functions
