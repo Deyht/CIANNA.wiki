@@ -180,7 +180,7 @@ Only used if the previous layer is of type dense. This parameter specifies how t
 * **drop_rate: float, optional**  
 A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer. See CIANNA.dense() for more details.
 * **init_fct: str, optional**  
-A formatted string that matches one of the available weight initialization types: "xavier" (default), "xavier_U", "lecun", "lecun_U", "normal", uniform". The "_U" denotes the uniform variation of named initialization that relies on a normal distribution by default. 
+A formatted string that matches one of the available weight initialization types: "xavier" (default), "xavier_U", "lecun", "lecun_U", "normal", or uniform". The "_U" denotes the uniform variation of named initialization that relies on a normal distribution by default. 
 * **init_scaling: float, optional**  
 A scaling factor, only used if the init_fct has been set to "normal" or "uniform". This scaling factor then defines the variance or the interval of the distribution respectively.
 * **network: int, optional**  
@@ -210,8 +210,12 @@ A layer id that starts from 0. Defines which layer output should be considered a
 A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer. See CIANNA.dense() for more details.
   > *Note: Pooling layers can have a drop rate for their output, but they have no weight to scale if the previous layer drop rate is not zero. So at the moment, adding a pooling layer after a layer of any type with dropout is not permitted.*
 * **p_type: str, optional**  
+A formatted string that matches one of the available pooling types: "MAX" (default), or "AVG".
 * **activation: str, optional**  
+A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", "SMAX". See CIANNA.dense() for more details.
+  > *Note: In most cases, a linear activation is recommended for pooling layers. Still, it is possible to use other activation functions to allow finishing networks by global pooling or to allow some specific operation ordering.The "SMAX" activation is only supported if the spatial size has been reduced to 1, then the normalization is made on the channels.*
 * **p_global: int, optional**  
+A flag to setup global pooling. When set to 1, override p_size, stride, and padding values in order to perform global pooling by setting the p_size to the size of the activation map of the previous layer.
 * **network: int, optional**  
 A network id that starts from 0 (see init for details).
 
