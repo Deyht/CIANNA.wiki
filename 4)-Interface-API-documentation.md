@@ -118,7 +118,7 @@ Create and initialize a layer object of type "dense". Most of the layer properti
 * **nb_neurons: str**  
 The number of neurons in the layer.
 * **activation: str, optional**  
-A formatted string that matches one of the available activation types: "LIN", "RELU" (default), "LOGI", "SMAX", or "YOLO".
+A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", or "SMAX".
   > *Note: most of the activation types allow additional arguments in the string. For example, our ReLU implementation accepts a leaking parameter a saturation parameter. Using "RELU_S800.0_L0.05" (default) as activation corresponds to a saturation limit of 800.0 and a leaking factor of 0.05 below 0 and above the saturation value of the RELU. Dedicated functions that take keyword arguments and return the corresponding formatted string are described in [this](#Fine-tuned-activation-functions) section.*
 * **bias: float, optional**  
 Set the bias value to be added to the previous layer output. If not set, the default value depends on the selected activation function. 
@@ -154,26 +154,32 @@ CIANNA.conv(f_size=[...], nb_filters, stride=[...], padding=[...], int_padding=[
 
 > * Note: There is presently no automatic option to preserve the spatial size between the input and the output of the layer. A carefully chosen padding regarding the filter size and the stride must be used to preserve dimensionality. Also, the network behavior if the input cannot be fully decomposed in an integer number of convolution regions is presently not guaranteed. This will raise a warning but will not stop the script.*
 
-* **f_size: array of int**
+* **f_size: array of int**  
 The "spatial" size of a filter. Take a Numpy array of dtype integer with up to 3 elements, one per possible spatial dimension. The last dimension of the filter corresponding to the number of channels in the layer input is automatically assessed from the previous layer output (or network input if needed).
   > *Note: Missing dimensions can be automatically handled, allowing for less verbose code. For example, if the input dimension is 2D and only one dimension is specified in f_size, then the filter is assumed to be square. Values for irrelevant dimensions are ignored.*
 * **nb_filters: int**
 The number of filters in the layer.
-* **stride: array of int, optional**
+* **stride: array of int, optional**  
 A stride value for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per possible spatial dimension. The default value is 1 for every dimension.
-* **padding: array of int, optional**
+* **padding: array of int, optional**  
 The amount of zero-padding to add on each side of the layer input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per possible input dimension. The default is 0 for every dimension.
-* **int_padding: array of int, optional**
+* **int_padding: array of int, optional**  
 The amount of internal zero-padding to add in between each element of the layer input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per possible input dimension. The default is 0 for every dimension.
   > *Note: Internal padding is usually set to increase the spatial dimensionality in output, for example when constructing auto-encoders. For now, it is the only way to achieve this in a translation equivariant way with CIANNA because no "un-pooling" layer is provided.*
-* **activation: str, optional**
+* **activation: str, optional**  
+A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", "SMAX", or "YOLO". See CIANNA.dense() for more details.
+  > *Note: The "SMAX" activation is only supported if the spatial size has been reduced to 1, then the normalization is made on the channels.*
 * **bias: float, optional**
-* **prev_layers: int, optional**
-* **input_shape: array of int, optional**
-* **drop_rate: float, optional**
-* **init_fct: str, optional**
-* **init_scaling: float, optional**
-* **network: int, optional**
+Set the bias value to be added to the previous layer output. If not set, the default value depends on the selected activation function. 
+* **prev_layers: int, optional** 
+A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified considers it to be the last declared layer using nb_layers-1 as the default value. 
+* **input_shape: array of int, optional**  
+Only used if the previous layer is of type dense. This parameter specifies how to reshape the previous output both spatially and the number of channels. Take a Numpy array of dtype integer with 4 elements, the first three ones for spatial dimensions and the last one for the number of channels.
+  > *Note: This parameter is useful for reconstruct a spatially constrain domain from a flat dense output, which can be useful for GAN, auto-encoders, etc.*
+* **drop_rate: float, optional**  
+* **init_fct: str, optional**  
+* **init_scaling: float, optional**  
+* **network: int, optional**  
 
 
 ***
