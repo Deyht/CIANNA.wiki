@@ -205,7 +205,7 @@ A stride value for each dimension. Take a Numpy array of dtype integer with up t
 * **padding: array of int, optional**  
 The amount of zero-padding to add on each side of the layer's input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The default is 0 for every dimension.
 * **prev_layer: int, optional**  
-A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified uses the last declared layer using nb_layers-1 as the default value. 
+A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified uses the last declared layer using nb_layers-1 as the default value.
 * **drop_rate: float, optional**  
 A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer. See CIANNA.dense() for more details.
   > *Note: Pooling layers can have a drop rate for their output, but they have no weight to scale if the previous layer drop rate is not zero. So at the moment, adding a pooling layer after a layer of any type with dropout is not permitted.*
@@ -234,10 +234,14 @@ A formatted string that matches one of the available normalization types: "GN" (
 * **activation: str, optional**  
 A formatted string that matches one of the supported activation types: "LIN" (default), "RELU", or "LOGI". See CIANNA.dense() for more details.
   > *Note: It is recommended to have a non-linear activation function on the "conv" layer preceding the normalization layer and let the normalization layer with linear. Still, a non-linear activation function can be set for the normalization layer to allow specific architectures reproduction, but then the activation function of the previous layer should be set to linear.*
-* **prev_layer: int, optional**
-* **group_size: int, optional**
-* **set_off: int, optional**
-* **network: int, optional**
+* **prev_layer: int, optional**  
+A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified uses the last declared layer using nb_layers-1 as the default value. 
+* **group_size: int, optional**  
+The size of each group of normalization, i.e a number of channels (or number of filters of the previous layer if "conv")
+* **set_off: int, optional**  
+The number of groups for which no normalization should be applied. These groups perform an identity operation in the normalization layer.
+* **network: int, optional**  
+A network id that starts from 0 (see init for details).
 
 ***
 
