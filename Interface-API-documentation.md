@@ -13,11 +13,12 @@ CIANNA.init(in_dim, in_nb_ch, out_dim, bias=0.1, b_size=8, comp_meth="C_CUDA", n
 Create and initialize a network object with all the parameters that must be set before using any other function. The various dimensional parameters (input, in_nb_ch, out_dim, b_size) must be set in advance so CIANNA can construct properly sized arrays when calling dataset or layer construction functions.
 
 * **in_dim: array of int**  
-The "spatial" size of an input channel. Take a numpy array of dtype integer with up to 3 elements, one per possible input dimension.
+The "spatial" size of an input channel. Take a Numpy array of dtype integer with up to 3 elements, one per possible spatial dimension. The framework uses this variable to setup the number of dimensions and will use this information when necessary (e.g. datasets of layers creation).
 * **in_nb_ch: int**  
 The number of input channels (e.g 3 for an RGB image).
 * **out_dim: int**  
 The dimension of the target for each object (flatten if needed).
+  > *Note: Most of the time the number of neurons/filters in the last dimension must be set to the same value, but there are cases where the target size is different from the output size, for example when using a YOLO output.*
 * **bias: int, optional**  
 The input bias value (default 0.1), added automatically regarding the input format. 
   > *Note: This value will be preferred over any bias value set for the first layer.*
@@ -151,11 +152,19 @@ CIANNA.conv(f_size=[...], nb_filters, stride=[...], padding=[...], int_padding=[
             init_scaling=None, network=nb_networks-1)
 ```
 
+> * Note: There is presently no automatic option to preserve the spatial size between the input and the output of the layer. A carefully chosen padding regarding the filter size and the stride must be used to preserve dimensionality. Also, the network behavior if the input cannot be fully decomposed in an integer number of convolution regions is presently not guaranteed. This will raise a warning but will not stop the script.*
+
 * **f_size: array of int**
+The "spatial" size of a filter. Take a Numpy array of dtype integer with up to 3 elements, one per possible spatial dimension. The last dimension of the filter corresponding to the number of channels in the layer input is automatically assessed from the previous layer output (or network input if needed).
+  > *Note: Missing dimensions can be automatically handled, allowing for less verbose code. For example, if the input dimension is 2D and only one dimension is specified in f_size, then the filter is assumed to be square. Values for irrelevant dimensions are ignored.*
 * **nb_filters: int**
+The number of filters in the layer.
 * **stride: array of int, optional**
+A stride value for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per possible spatial dimension. The default value is 1 for every dimension.
 * **padding: array of int, optional**
+The amount of zero-padding to add on each side of the layer input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per possible input dimension. The default is 0 for every dimension.
 * **int_padding: array of int, optional**
+The amount of internal zero-padding to add in between each element of the layer input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per possible input dimension. The default is 0 for every dimension.
 * **activation: str, optional**
 * **bias: float, optional**
 * **prev_layers: int, optional**
