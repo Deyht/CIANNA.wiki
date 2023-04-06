@@ -165,6 +165,7 @@ A stride value for each dimension. Take a Numpy array of dtype integer with up t
 The amount of zero-padding to add on each side of the layer input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per possible input dimension. The default is 0 for every dimension.
 * **int_padding: array of int, optional**
 The amount of internal zero-padding to add in between each element of the layer input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per possible input dimension. The default is 0 for every dimension.
+  > * Note: Internal padding is usually set to increase the spatial dimensionality in output, for example when constructing auto-encoders. For now, it is the only way to achieve this in a translation equivariant way with CIANNA because no "un-pooling" layer is provided.*
 * **activation: str, optional**
 * **bias: float, optional**
 * **prev_layers: int, optional**
