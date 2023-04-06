@@ -213,7 +213,7 @@ A dropping rate, setting the chances of a neuron being manually set to 0 in the 
 A formatted string that matches one of the available pooling types: "MAX" (default), or "AVG".
 * **activation: str, optional**  
 A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", "SMAX". See CIANNA.dense() for more details.
-  > *Note: In most cases, a linear activation is recommended for pooling layers. Still, it is possible to use other activation functions to allow finishing networks by global pooling or to allow some specific operation ordering.The "SMAX" activation is only supported if the spatial size has been reduced to 1, then the normalization is made on the channels.*
+  > *Note: In most cases, a linear activation is recommended for pooling layers. Still, it is possible to use other activation functions to build networks ending with a global pooling or to allow some specific operation ordering. The "SMAX" activation is only supported if the spatial size has been reduced to 1, then the normalization is made on the channels.*
 * **p_global: int, optional**  
 A flag to setup global pooling. When set to 1, override p_size, stride, and padding values in order to perform global pooling by setting the p_size to the size of the activation map of the previous layer.
 * **network: int, optional**  
