@@ -83,6 +83,16 @@ Flag for silent mode (default 0). When set to 1 disable all terminal outputs for
 ```Python3 
 CIANNA.swap_data_buffers(dataset, nb_networks-1)
 ```
+Swap the dataset properties and low-level array pointers between a dataset and its "buffer" version.
+> *Note: The "DATA_buf" versions of the different datasets are used for parallelizing data loading or augmentation process and network training on a previously loaded dataset. Data are not moved, only the pointed location to "DATA" and "DATA_buf" are exchanged.* <pre>
+|  Steps  |    Thread A    |    Thread B    | 
+|---------|----------------|----------------| 
+|    0    |   Load DATA    |        /       | 
+|    1    | Train on Data  | Load DATA_buf  | 
+|    2    | Swap DATA/Buf  |      Join      | 
+|    3    |  Loop from 1   |        /       | 
+</pre>
+
 
 * **dataset: str**
 * **network_id: int, optional**
