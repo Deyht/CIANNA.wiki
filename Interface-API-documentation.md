@@ -137,9 +137,11 @@ A flag for forcing the use of the specified number of neurons.
   > *Then when constructing the network architecture the number of neurons will be automatically reduced by 1 so nb_neurons+1 is now a multiple of 8 in order to accommodate the bias. This automatic change ensures that all the operations have the right shape to use TC acceleration.  
 /!\ The strict size flag is mostly useful at the last layer, for which the number of neurons is an architectural constraint and should not be modified.*  
 * **init_fct: str, optional**  
-
+A formatted string that matches one of the available weight initialization types: "xavier" (default), "xavier_u", "lecun", "lecun_u", "normal", uniform". The "_u" denotes the uniform variation of named initialization that relies on a normal distribution by default. 
 * **init_scaling: float, optional**  
+A scaling factor, only used if the init_fct has been set to "normal" or "uniform". This scaling factor then defines the variance or the interval of the distribution respectively. 
 * **network: int, optional**  
+A network id that starts from 0 (see init for details).
 
 ***
 
