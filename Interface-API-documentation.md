@@ -10,6 +10,7 @@ All these functions are declared in the [src/python_module.c](https://github.com
 CIANNA.init(in_dim, in_nb_ch, out_dim, bias=0.1, b_size=8, comp_meth="C_CUDA", network_id=nb_networks-1,
             dynamic_load=0, mixed_precision="off", inference_only=0, no_logo=0, adv_size=48)
 ```
+Create and initialize a network object with all the parameters that must be set before using any other function. The various dimensional parameters (input, in_nb_ch, out_dim, b_size) must be set in advance so CIANNA can construct properly sized arrays when calling dataset or layer construction functions.
 
 * **in_dim: array of int**  
 The "spatial" size of an input channel. Take a numpy array of dtype integer with up to 3 elements, one per possible input dimension.
@@ -21,6 +22,7 @@ The dimension of the target for each object (flatten if needed).
 The input bias value (default 0.1), added automatically regarding the input format.
 * **b_size: int, optional**  
 The network batch size (default 8).
+  > *Note: The batch size is not an architectural parameter and can be changed at will for a given network. For example, a network trained with a batch size of 64 can be used in inference with a batch size of 8 to reduce the network memory footprint.*
 * **comp_meth: str, optional**  
 A formatted string that matches one of the available computing methods available: "C_NAIV", "C_BLAS", or "C_CUDA" (default).  
 See [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) and [installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) for more details.
@@ -45,13 +47,15 @@ Set the width of the epoch advance monitoring in the terminal (number of charact
 ```Python3 
 CIANNA.create_dataset(dataset, size, input, target, network_id=nb_networks-1, silent=0)
 ```
+Create and initialize a dataset object, create the required low-level C arrays, and fill them using the provided Numpy arrays. The function handles data movement from host to GPU if needed based on parameters specified in the init function.
 
-* **dataset: str**
-* **size: int**
-* **input: array of float32**
-* **target: array of float32**
-* **network_id: int, optional**
-* **silent: int, optional**
+* **dataset: str**  
+A formatted string that matches one of the available dataset types: "TRAIN", "VALID", "TEST", "TRAIN_buf", "VALID_buf", "TEST_buf".
+* **size: int**  
+* **input: array of float32**  
+* **target: array of float32**  
+* **network_id: int, optional**  
+* **silent: int, optional**  
 
 ***
 
