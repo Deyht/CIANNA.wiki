@@ -173,7 +173,7 @@ A formatted string that matches one of the supported activation types: "LIN", "R
 * **bias: float, optional**
 Set the bias value to be added to the previous layer output. If not set, the default value depends on the selected activation function. 
 * **prev_layers: int, optional** 
-A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified considers it to be the last declared layer using nb_layers-1 as the default value. 
+A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified uses the last declared layer using nb_layers-1 as the default value. 
 * **input_shape: array of int, optional**  
 Only used if the previous layer is of type dense. This parameter specifies how to reshape the previous output both spatially and the number of channels. Take a Numpy array of dtype integer with 4 elements, the first three ones for spatial dimensions and the last one for the number of channels.
   > *Note: This parameter is useful for reconstructing a spatially constrain space from a flat dense output, which can be useful for GAN, auto-encoders, etc.*
@@ -198,14 +198,19 @@ CIANNA.pool(p_size=[...], stride=[...], padding=[...], prev_layer=nb_layers-1, d
 The "spatial" size of the pooling operation. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The number of channels from the layer's input is preserved by the pooling operation.
   > *Note: Missing dimensions can be automatically handled, like for CIANNA.conv(). In addition, a default pooling size of 2x2x1 is defined, following various common architectures.*
 * **stride: array of int, optional**  
-A stride value for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The default value is 1 for every dimension.
-* **padding: array of int, optional**
-* **prev_layer: int, optional**
-* **drop_rate: float, optional**
-* **p_type: str, optional**
-* **activation: str, optional**
-* **p_global: int, optional**
-* **network: int, optional**
+A stride value for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The default value is set to the p_size value for each dimension.
+* **padding: array of int, optional**  
+The amount of zero-padding to add on each side of the layer's input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The default is 0 for every dimension.
+* **prev_layer: int, optional**  
+A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified uses the last declared layer using nb_layers-1 as the default value. 
+* **drop_rate: float, optional**  
+A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer. See CIANNA.dense() for more details.
+  > *Note: Pooling layers can have a drop rate for their output, but they have no weight to scale if the previous layer drop rate is not zero. So at the moment, adding a pooling layer after a layer of any type with dropout is not permitted.*
+* **p_type: str, optional**  
+* **activation: str, optional**  
+* **p_global: int, optional**  
+* **network: int, optional**  
+A network id that starts from 0 (see init for details).
 
 ***
 
