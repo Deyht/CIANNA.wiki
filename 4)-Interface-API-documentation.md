@@ -152,6 +152,7 @@ CIANNA.conv(f_size=[...], nb_filters, stride=[...], padding=[...], int_padding=[
             init_scaling=None, network=nb_networks-1)
 ```
 
+Create and initialize a layer object of type "conv". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.
 > * Note: There is presently no automatic option to preserve the spatial size between the input and the output of the layer. A carefully chosen padding regarding the filter size and the stride must be used to preserve dimensionality. Also, the network behavior if the input cannot be fully decomposed in an integer number of convolution regions is presently not guaranteed. This will raise a warning but will not stop the script.*
 
 * **f_size: array of int**  
