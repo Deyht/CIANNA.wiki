@@ -51,7 +51,7 @@ Create and initialize a dataset object, create the required low-level C arrays, 
 > *Note: The memory usage during the execution of this function is up to twice the size of the dataset. The Numpy arrays can be deleted after the function as it has been copied into low-level C arrays. If the compute method is "C_CUDA" and a mixed precision is set the low-level C arrays will be of this type both on the host and on the GPU, reducing the memory requirements of the datasets.*
 
 * **dataset: str**  
-A formatted string that matches one of the available dataset types: "TRAIN", "VALID", "TEST", "TRAIN_buf", "VALID_buf", "TEST_buf".
+A formatted string that matches one of the available dataset types: "TRAIN", "VALID", "TEST", "TRAIN_buf", "VALID_buf", or "TEST_buf".
 * **size: int**  
 The number of examples/objects in the dataset.
 * **input: array of float32**  
@@ -72,7 +72,7 @@ CIANNA.delete_dataset(dataset, network_id=nb_networks-1, silent=0)
 Free all the low-level C arrays of the dataset and reset the dataset object.
 
 * **dataset: str**  
-A formatted string that matches one of the available dataset types: "TRAIN", "VALID", "TEST", "TRAIN_buf", "VALID_buf", "TEST_buf".
+A formatted string that matches one of the available dataset types: "TRAIN", "VALID", "TEST", "TRAIN_buf", "VALID_buf", or "TEST_buf".
 * **network_id: int, optional**  
 A network id that starts from 0 (see init for details).
 * **silent: int, optional**  
@@ -93,9 +93,10 @@ Swap the dataset properties and low-level array pointers between a dataset and i
 |    3    |  Loop from 1   |        /       | 
 </pre>
 
-
-* **dataset: str**
-* **network_id: int, optional**
+* **dataset: str**  
+A formatted string that matches one of the available dataset types: "TRAIN", "VALID", or "TEST".
+* **network_id: int, optional**  
+A network id that starts from 0 (see init for details).
 
 ***
 
