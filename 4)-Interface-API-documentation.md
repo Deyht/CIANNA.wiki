@@ -13,7 +13,7 @@ CIANNA.init(in_dim, in_nb_ch, out_dim, bias=0.1, b_size=8, comp_meth="C_CUDA", n
 Create and initialize a network object with all the parameters that must be set before using any other function. The various dimensional parameters (input, in_nb_ch, out_dim, b_size) must be set in advance so CIANNA can construct properly sized arrays when calling dataset or layer construction functions.
 
 * **in_dim: array of int**  
-The "spatial" size of an input channel. Take a Numpy array of dtype integer with up to 3 elements, one per possible spatial dimension. The framework uses this variable to setup the number of dimensions and will use this information when necessary (e.g. datasets of layers creation).
+The "spatial" size of an input channel. Take a Numpy array of dtype integer with up to 3 elements, one per possible spatial dimension. This variable is used to set up the number of dimensions and will use this information when necessary (e.g. datasets of layers creation).
 * **in_nb_ch: int**  
 The number of input channels (e.g 3 for an RGB image).
 * **out_dim: int**  
