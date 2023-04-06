@@ -155,12 +155,12 @@ CIANNA.conv(f_size=[...], nb_filters, stride=[...], padding=[...], int_padding=[
 > * Note: There is presently no automatic option to preserve the spatial size between the input and the output of the layer. A carefully chosen padding regarding the filter size and the stride must be used to preserve dimensionality. Also, the network behavior if the input cannot be fully decomposed in an integer number of convolution regions is presently not guaranteed. This will raise a warning but will not stop the script.*
 
 * **f_size: array of int**  
-The "spatial" size of a filter. Take a Numpy array of dtype integer with up to 3 elements, one per possible spatial dimension. The last dimension of the filter corresponding to the number of channels in the layer input is automatically assessed from the previous layer output (or network input if needed).
+The "spatial" size of a filter. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The last dimension of the filter corresponding to the number of channels in the layer input is automatically assessed from the previous layer output (or network input if needed).
   > *Note: Missing dimensions can be automatically handled, allowing for less verbose code. For example, if the input dimension is 2D and only one dimension is specified in f_size, then the filter is assumed to be square. Values for irrelevant dimensions are ignored.*
 * **nb_filters: int**
 The number of filters in the layer.
 * **stride: array of int, optional**  
-A stride value for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per possible spatial dimension. The default value is 1 for every dimension.
+A stride value for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The default value is 1 for every dimension.
 * **padding: array of int, optional**  
 The amount of zero-padding to add on each side of the layer's input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The default is 0 for every dimension.
 * **int_padding: array of int, optional**  
