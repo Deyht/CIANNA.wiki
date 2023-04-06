@@ -194,8 +194,11 @@ CIANNA.pool(p_size=[...], stride=[...], padding=[...], prev_layer=nb_layers-1, d
             p_type="MAX", activation="LIN", p_global=0, network=nb_networks-1)
 ```
 
-* **p_size: array of int, optional**
-* **stride: array of int, optional**
+* **p_size: array of int, optional**  
+The "spatial" size of the pooling operation. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The number of channels from the layer's input is preserved by the pooling operation.
+  > *Note: Missing dimensions can be automatically handled, like for CIANNA.conv(). In addition, a default pooling size of 2x2x1 is defined, following various common architectures.*
+* **stride: array of int, optional**  
+A stride value for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The default value is 1 for every dimension.
 * **padding: array of int, optional**
 * **prev_layer: int, optional**
 * **drop_rate: float, optional**
