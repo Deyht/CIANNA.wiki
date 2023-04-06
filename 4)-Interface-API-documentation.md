@@ -212,7 +212,7 @@ A dropping rate, setting the chances of a neuron being manually set to 0 in the 
 * **p_type: str, optional**  
 A formatted string that matches one of the available pooling types: "MAX" (default), or "AVG".
 * **activation: str, optional**  
-A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", "SMAX". See CIANNA.dense() for more details.
+A formatted string that matches one of the supported activation types: "LIN" (default), "RELU", "LOGI", "SMAX". See CIANNA.dense() for more details.
   > *Note: In most cases, a linear activation is recommended for pooling layers. Still, it is possible to use other activation functions to build networks ending with a global pooling or to allow some specific operation ordering. The "SMAX" activation is only supported if the spatial size has been reduced to 1, then the normalization is made on the channels.*
 * **p_global: int, optional**  
 A flag to setup global pooling. When set to 1, override p_size, stride, and padding values in order to perform global pooling by setting the p_size to the size of the activation map of the previous layer.
@@ -225,8 +225,15 @@ A network id that starts from 0 (see init for details).
 CIANNA.norm(normalization, activation, prev_layer, group_size, set_off, network)
 ```
 
-* **normalization: str, optional**
-* **activation: str, optional**
+Create and initialize a layer object of type "norm". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.
+> *Note: Normalization networks are only supported between "conv" or "pool" layers. It is also recommended to only have dropout in the network after the last normalization layer.*
+
+* **normalization: str, optional**  
+A formatted string that matches one of the available normalization types: "GN" (default and only option for now).
+  > *Note: Only Group-Normalization is supported at the moment. Still, it allows to perform Layer-Normalization by setting the group size to the number of channels and Instance-Normalization by setting the group size to 1.*
+* **activation: str, optional**  
+A formatted string that matches one of the supported activation types: "LIN" (default), "RELU", or "LOGI". See CIANNA.dense() for more details.
+  > *Note: It is recommended to have a non-linear activation function on the "conv" layer preceding the normalization layer and let the normalization layer with linear. Still, a non-linear activation function can be set for the normalization layer to allow specific architectures reproduction, but then the activation function of the previous layer should be set to linear.*
 * **prev_layer: int, optional**
 * **group_size: int, optional**
 * **set_off: int, optional**
