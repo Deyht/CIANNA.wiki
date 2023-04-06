@@ -19,7 +19,8 @@ The number of input channels (e.g 3 for an RGB image).
 * **out_dim: int**  
 The dimension of the target for each object (flatten if needed).
 * **bias: int, optional**  
-The input bias value (default 0.1), added automatically regarding the input format.
+The input bias value (default 0.1), added automatically regarding the input format. 
+  > *Note: This value will be preferred over any bias value set for the first layer.*
 * **b_size: int, optional**  
 The network batch size (default 8).
   > *Note: The batch size is not an architectural parameter and can be changed at will for a given network. For example, a network trained with a batch size of 64 can be used in inference with a batch size of 8 to reduce the network memory footprint.*
@@ -27,7 +28,8 @@ The network batch size (default 8).
 A formatted string that matches one of the available computing methods available: "C_NAIV", "C_BLAS", or "C_CUDA" (default).  
 See [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) and [installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) for more details.
 * **network_id: int, optional**  
-A network id that starts from 0. Every time CIANNA.init is called the number of networks is raised by 1. Any function for which the network_id is not specified is automatically applied to the last declared network using nb_networks-1 as the default value. For workflows where multiple networks must be used, the network_id value is used to specify on which one the function applies.
+A network id that starts from 0. Every time CIANNA.init is called the number of networks is raised by 1. Any function for which the network_id is not specified is automatically applied to the last declared network using nb_networks-1 as the default value. 
+  > *Note: For workflows where multiple networks must be used, the network_id value is used to specify on which one the function applies.*
 * **dynamic_load: int, optional**  
 Flag for GPU dynamic data loading. Only used if compute_method is set to "C_CUDA". When set to 0 (off) all the elements from the declared datasets are transferred to the GPU memory once, and all data movements (e.g. shuffle) are made on the GPU. When set to 1 (on, default), the declared datasets remain on the host memory, and all data movements are made on the host. In this case, only one batch at a time is transferred to the GPU for training/inference.  
   > *Note: In practice, dynamic loading decorrelates the dataset size from the available GPU memory. It is also more suited for dynamic augmentation with frequent changes in the training dataset. The latency added by the frequent movement of batches from the host to the GPU memory is most of the time completely negligible. In edge cases of fixed small datasets and very fast (latency-dominated) networks, setting dynamic load to off might improve the overall performance.*
@@ -108,15 +110,36 @@ CIANNA.dense(nb_neurons, activation="RELU", bias=None, prev_layer=nb_layers-1, d
              strict_size=0, init_fct="xavier", init_scaling=None, network=nb_networks-1)
 ```
 
-* **nb_neurons: str**
-* **activation: str, optional**
-* **bias: float, optional**
-* **prev_layer: int, optional**
-* **drop_rate: float, optional**
-* **strict_size: int, optional**
-* **init_fct: str, optional**
-* **init_scaling: float, optional**
-* **network: int, optional**
+Create and initialize a layer object of type "dense". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.
+
+> *Note: The layers are added to the network in a sequential way. If it is the first layer it assumes to be connected to the input, and if it is declared after another layer it will take this previous layer as its own input. This process also takes into account the type of successive layers. For example, setting a "dense" layer after a "conv" or a "pool" layer will automatically flatten the previous output to be used as input for the present "dense" layer. The last layer to be declared (or highest layer id) is assumed to be the output layer of the network.*
+
+* **nb_neurons: str**  
+The number of neurons in the layer.
+* **activation: str, optional**  
+A formatted string that matches one of the available activation types: "LIN", "RELU" (default), "LOGI", "SMAX", or "YOLO".
+  > *Note: most of the activation types allow additional arguments in the string. For example, our ReLU implementation accepts a leaking parameter a saturation parameter. Using "RELU_S800.0_L0.05" (default) as activation corresponds to a saturation limit of 800.0 and a leaking factor of 0.05 below 0 and above the saturation value of the RELU. Dedicated functions that take keyword arguments and return the corresponding formatted string are described in [this](#Fine-tuned-activation-functions) section.*
+* **bias: float, optional**  
+Set the bias value to be added to the previous layer output. If not set, the default value depends on the selected activation function. 
+* **prev_layer: int, optional**  
+A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified considers it to be the last declared layer using nb_layers-1 as the default value.
+* **drop_rate: float, optional**  
+A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer.
+  > *Note: When using dropout weights averaging for inference, the layer checks the dropout value of the "previous" layer and scales its own weights accordingly.*
+* **strict_size: int, optional**  
+A flag for forcing the use of the specified number of neurons.
+  > *Note: By default, if the following conditions are fulfilled:*
+  > * *Strict size is set to 0 (default)*
+  > * *The compute method is set to "C_CUDA"*
+  > * *A mixed precision type that supports Tensor Core acceleration is used*
+  > * *The specified number of neurons is a multiple of 8*  
+  
+  > *Then when constructing the network architecture the number of neurons will be automatically reduced by 1 so nb_neurons+1 is now a multiple of 8 in order to accommodate the bias. This automatic change ensures that all the operations have the right shape to use TC acceleration.  
+/!\ The strict size flag is mostly useful at the last layer, for which the number of neurons is an architectural constraint and should not be modified.*  
+* **init_fct: str, optional**  
+
+* **init_scaling: float, optional**  
+* **network: int, optional**  
 
 ***
 
