@@ -140,7 +140,7 @@ A flag for forcing the use of the specified number of neurons.
 * **init_fct: str, optional**  
 A formatted string that matches one of the available weight initialization types: "xavier" (default), "xavier_U", "lecun", "lecun_U", "normal", uniform". The "_U" denotes the uniform variation of named initialization that relies on a normal distribution by default. 
 * **init_scaling: float, optional**  
-A scaling factor, only used if the init_fct has been set to "normal" or "uniform". This scaling factor then defines the variance or the interval of the distribution respectively. 
+A scaling factor, only used if the init_fct has been set to "normal" or "uniform". This scaling factor then defines the variance or the interval of the distribution respectively.
 * **network: int, optional**  
 A network id that starts from 0 (see init for details).
 
@@ -175,11 +175,15 @@ Set the bias value to be added to the previous layer output. If not set, the def
 A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified considers it to be the last declared layer using nb_layers-1 as the default value. 
 * **input_shape: array of int, optional**  
 Only used if the previous layer is of type dense. This parameter specifies how to reshape the previous output both spatially and the number of channels. Take a Numpy array of dtype integer with 4 elements, the first three ones for spatial dimensions and the last one for the number of channels.
-  > *Note: This parameter is useful for reconstruct a spatially constrain domain from a flat dense output, which can be useful for GAN, auto-encoders, etc.*
+  > *Note: This parameter is useful for reconstructing a spatially constrain space from a flat dense output, which can be useful for GAN, auto-encoders, etc.*
 * **drop_rate: float, optional**  
+A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer. See CIANNA.dense() for more details.
 * **init_fct: str, optional**  
+A formatted string that matches one of the available weight initialization types: "xavier" (default), "xavier_U", "lecun", "lecun_U", "normal", uniform". The "_U" denotes the uniform variation of named initialization that relies on a normal distribution by default. 
 * **init_scaling: float, optional**  
+A scaling factor, only used if the init_fct has been set to "normal" or "uniform". This scaling factor then defines the variance or the interval of the distribution respectively.
 * **network: int, optional**  
+A network id that starts from 0 (see init for details).
 
 
 ***
