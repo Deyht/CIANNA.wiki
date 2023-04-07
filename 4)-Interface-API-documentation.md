@@ -295,6 +295,12 @@ CIANNA.train(nb_epoch, learning_rate, end_learning_rate=0.0, control_interv=1, m
              shuffle_every=1, TC_scale_factor=1.0, silent=0)
 ```
 
+High-level interface to a custom training procedure. This function will handle all the aspects of the training on the current "TRAIN" dataset, including data movement, gradient optimization, network forward and back propagation loops, saving the model, etc.  
+
+> *Note: This function loop over all the self-constructed batches of the "TRAIN" dataset, and monitor the error on the "VALID" dataset. The "TEST" dataset is never used in this function.  
+While a number of epochs can be specified, advanced training procedures (e.g. for dynamic augmentation, dynamic data loading, multiple networks co-training, etc.) can usually be constructed by invoking this function for a single epoch in a loop with other operations on the datasets or other networks. All the modifications applied to the model are preserved between calls, and a global epoch value is updated so every element of the training procedure that depends on it evolves appropriately between calls.  
+This function was specifically designed so it can be run in parallel in the main Python thread while other threads handle data movement or data augmentation. See the dynamic augmentation example.*
+
 * **nb_epoch: int**
 * **learning_rate: float**
 * **end_learning_rate: float, optional**
