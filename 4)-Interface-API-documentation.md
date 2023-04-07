@@ -18,7 +18,7 @@ The "spatial" size of an input channel. Take a Numpy array of dtype integer with
 The number of input channels (e.g 3 for an RGB image).
 * **out_dim: int**  
 The dimension of the target for each object (flatten if needed).
-  > *Note: Most of the time the number of neurons/filters in the last dimension must be set to the same value, but there are cases where the target size is different from the output size, for example when using a YOLO output.*
+  > *Note: Most of the time the number of neurons/filters in the last layer must be set to the same value, but there are cases where the target size is different from the output size, for example when using a YOLO output.*
 * **bias: int, optional**  
 The input bias value (default 0.1), added automatically regarding the input format. 
   > *Note: This value will be preferred over any bias value set for the first layer.*
