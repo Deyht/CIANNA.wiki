@@ -261,7 +261,7 @@ A path to the location to place the save file. There is no default path for this
 A network id that starts from 0 (see init for details).
 * **bin: int, optional**
 A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format.
-  > *Note: The binary format should be preferred in most cases since the resulting files are both smaller and faster to load. One difficulty with this format is that it is subject to changes regarding the version of CIANNA. Having a save file in ASCII would allow manual conversion of the save to take into account version updates. The ASCII format can also be useful to perform on-the-fly light changes (e.g activation limits, drop_rate, etc.) to a saved model without the need to retrain it from scratch. For a given version of CIANNA, ot is always possible to convert from one format to the other by chaining a read and a save function with different format flag.*
+  > *Note: The binary format should be preferred in most cases since the resulting files are both smaller and faster to load. However, both formats are subject to changes regarding the version of CIANNA. Having a save file in ASCII would allow manual conversion of the file to account for format version updates. The ASCII format can also be useful to perform on-the-fly light changes (e.g activation limits, drop_rate, etc.) to a saved model without the need to retrain it from scratch. For a given version of CIANNA, it should always be possible to convert from one format to the other by chaining a CIANNA.read() and a CIANNA.save() function with different format flag.*
 
 ***
 
