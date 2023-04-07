@@ -252,11 +252,11 @@ A network id that starts from 0 (see init for details).
 CIANNA.save(file, network=nb_networks-1, bin=0)
 ```
 
-Save the model in its current state in a file, either using a customized ASCII or binary format. 
+Save the network model in its current state in a file, either using a customized ASCII or binary format. 
 > *Note: The save file contains all the architectural information required to reload the network without any configuration file. The only exception is for YOLO networks, for which some dimensions and priors are not saved and need to be passed along with the network saving file.*
 
 * **file: str**
-A path to the location to place the save file. There is no default path for this function, in contrast with the saving scheme in CIANNA.train().
+A path to the location of the save file. There is no default path for this function, in contrast with the saving scheme in CIANNA.train().
 * **network: int, optional**
 A network id that starts from 0 (see init for details).
 * **bin: int, optional**
@@ -266,15 +266,24 @@ A flag to specify the format of the save file. When set to 0 (default), the save
 ***
 
 ```Python3 
-CIANNA.load(file, epoch, network=nb_networks-1, nb_layers=-1, bin=0)
+CIANNA.load(file, epoch, network=nb_networks-1, nb_layers=0, bin=0)
 ```
 
-* **file: str**
-* **epoch: int**
-* **network: int, optional**
-* **nb_layers: int, optional**
-* **bin: int, optional**
+Load a network model from a file, either using a customized ASCII or binary format. 
+> *Note: The save file contains all the architectural information required to load the network without any configuration file. The only exception is for YOLO networks, for which some dimensions and priors are not saved and need to be passed along with the network saving file.*
 
+* **file: str**
+A path to the location of the save file.
+* **epoch: int**
+Set the network epoch value for use in CIANNA.train(). This is used to restart the training from a save state. 
+  > *Note: When loading a pre-trained network for transfer-learning on a new task or fine-tuning on a new dataset, this value can be reset to 0.*
+* **network: int, optional**
+A network id that starts from 0 (see init for details).
+* **nb_layers: int, optional**
+The number of layers to load from the saved model. When set to 0 (default), negative, or a value larger than the available number of layers, all the layers are loaded.
+  > *Note: This parameter can be used to load only the first part of a network model. For example, the first layers from a network trained on a given task (e.g classification) can be used in a new task (e.g detection). New layers can be added after calling the CIANNA.load() function, which means that they are added sequentially at the end of the network structure using random weight initialization. We plan on adding more loading functionalities, for example loading a given subset of layers, which should allow more flexibility (remove layers, aggregate complex networks, extract subpart of network models etc.)*
+* **bin: int, optional**
+A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format. See CIANNA.load() for more details.
 ***
 
 ## Network training/inference
