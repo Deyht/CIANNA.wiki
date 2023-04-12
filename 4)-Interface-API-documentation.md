@@ -304,14 +304,17 @@ This function was specifically designed so it can be run in parallel in the main
 * **nb_iter: int**  
 The number of iterations to perform on the current "TRAIN" dataset before the function return. If the current "TRAIN" dataset corresponds to the full underlying training dataset, then this number of iterations corresponds to a number of epochs. 
 * **learning_rate: float**  
-Set the learning rate for all parameter updates.
+The learning rate for all parameter updates. Correspond to the "starting" learning rate if a scheduler is set.
 * **end_learning_rate: float, optional**  
-Set the "end" learning rate if a scheduler is set (default 0.0).
+The "end" learning rate if a scheduler is set (default 0.0).
 * **control_interv: int, optional**  
+The frequency in a number of iterations (default 1) at which the inference is performed on the "VALID" dataset to compute the loss and eventually display the confusion matrix.
 * **momentum: float, optional**  
+The momentum for all parameter updates (default 0.0).
 * **lr_decay: float, optional**  
-Set the scaling for the default exponential decay learning rate scheduler (default 0.0, off). The learning rate at a given iteration is computed as : lr = (start_lr - end_lr) \* exp(-decay\*iter) + end_lr  
+The scaling for the default exponential decay learning rate scheduler (default 0.0, off). The learning rate at a given iteration is computed as lr = (start_lr - end_lr) \* exp(-decay\*iter) + end_lr  
 * **weight_decay: float, optional**  
+The weight decay rate for all weights updates (default 0). This value is scaled by the learning rate and is analog to an L2 regularization term added to the weights update rule at each layer (not added in the Loss).
 * **confmat: int, optional**  
 * **save_every: int, optional**  
 * **save_bin: int, optional**  
