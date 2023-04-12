@@ -316,7 +316,10 @@ The scaling for the default exponential decay learning rate scheduler (default 0
 * **weight_decay: float, optional**  
 The weight decay rate for all weights updates (default 0). This value is scaled by the learning rate and is analog to an L2 regularization term added to the weights update rule at each layer (not added in the Loss).
 * **confmat: int, optional**  
+A flag to specify the confusion matrix display format. In all cases, the matrix is computed and displayed only on the "VALID" dataset based on the control interval setting. If set to 0 (default), the matrix is not computed. If set to 1, the full matrix is displayed in the terminal. If set to 2, only the per-class recall and precision and the global accuracy are displayed. If set to 3, only the global accuracy is displayed.
+  > *Note: A confusion matrix should always be computed on the "observational proportions" (class balance) on which the classifier is meant to be applied regardless of the training class balance. Per-class recall and precision are key tools to evaluate classification performance on "observational proportions" as they properly represent the prior information on the distribution of the examples over the various classes. The full display is also never normalized because real numbers of examples are mandatory to identify a lot of effects (small numbers, dilution, precision loss, etc.). Moreover, per line or per column normalization should be prohibited as it completely hide balancing dependencies. Finally, global accuracy should never be used as a single performance metric, just like the error value on valid or test datasets. Therefore, the confmat=3 option is only here to clear the output and ease the monitoring.*
 * **save_every: int, optional**  
+
 * **save_bin: int, optional**  
 * **network: int, optional**  
 * **shuffle_gpu: int, optional**  
