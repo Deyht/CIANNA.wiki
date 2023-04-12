@@ -255,11 +255,11 @@ CIANNA.save(file, network=nb_networks-1, bin=0)
 Save the network model in its current state in a file, either using a customized ASCII or binary format. 
 > *Note: The save file contains all the architectural information required to reload the network without any configuration file. The only exception is for YOLO networks, for which some dimensions and priors are not saved and need to be passed along with the network saving file.*
 
-* **file: str**
+* **file: str**  
 A path to the location of the save file. There is no default path for this function, in contrast with the saving scheme in CIANNA.train().
-* **network: int, optional**
+* **network: int, optional**  
 A network id that starts from 0 (see init for details).
-* **bin: int, optional**
+* **bin: int, optional**  
 A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format.
   > *Note: The binary format should be preferred in most cases since the resulting files are both smaller and faster to load. However, both formats are subject to changes regarding the version of CIANNA. Having a save file in ASCII would allow manual conversion of the file to account for format version updates. The ASCII format can also be useful to perform on-the-fly light changes (e.g activation limits, drop_rate, etc.) to a saved model without the need to retrain it from scratch. For a given version of CIANNA, it should always be possible to convert from one format to the other by chaining a CIANNA.read() and a CIANNA.save() function with different format flag.*
 
@@ -272,17 +272,17 @@ CIANNA.load(file, epoch, network=nb_networks-1, nb_layers=0, bin=0)
 Load a network model from a file, either using a customized ASCII or binary format. 
 > *Note: The save file contains all the architectural information required to load the network without any configuration file. The only exception is for YOLO networks, for which some dimensions and priors are not saved and need to be passed along with the network saving file.*
 
-* **file: str**
+* **file: str**  
 A path to the location of the save file.
-* **epoch: int**
+* **epoch: int**  
 Set the network epoch value for use in CIANNA.train(). This is used to restart the training from a save state. 
   > *Note: When loading a pre-trained network for transfer-learning on a new task or fine-tuning on a new dataset, this value can be reset to 0.*
-* **network: int, optional**
+* **network: int, optional**  
 A network id that starts from 0 (see init for details).
-* **nb_layers: int, optional**
+* **nb_layers: int, optional**  
 The number of layers to load from the saved model. When set to 0 (default), negative, or a value larger than the available number of layers, all the layers are loaded.
-  > *Note: This parameter can be used to load only the first part of a network model. For example, the first layers from a network trained on a given task (e.g classification) can be used in a new task (e.g detection). New layers can be added after calling the CIANNA.load() function, which means that they are added sequentially at the end of the network structure using random weight initialization. We plan on adding more loading functionalities, for example loading a given subset of layers, which should allow more flexibility (remove layers, aggregate complex networks, extract subpart of network models etc.)*
-* **bin: int, optional**
+  > *Note: This parameter can be used to load only the first part of a network model. For example, the first layers from a network trained on a given task (e.g classification) can be used in a new task (e.g detection). New layers can be added after calling the CIANNA.load() function, which means that they are added sequentially at the end of the network structure using random weight initialization. We plan on adding more loading functionalities, for example, loading a given subset of layers, which should allow more flexibility (remove layers, aggregate complex networks, extract subpart of network models etc.)*
+* **bin: int, optional**  
 A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format. See CIANNA.load() for more details.
 ***
 
@@ -290,7 +290,7 @@ A flag to specify the format of the save file. When set to 0 (default), the save
 ***
 
 ```Python3 
-CIANNA.train(nb_epoch, learning_rate, end_learning_rate=0.0, control_interv=1, momentum=0.0, lr_decay=0.0,
+CIANNA.train(nb_iter, learning_rate, end_learning_rate=0.0, control_interv=1, momentum=0.0, lr_decay=0.0,
              weight_decay=0.0, confmat=0, save_every=0, save_bin=0, network=nb_networks-1, shuffle_gpu=0,
              shuffle_every=1, TC_scale_factor=1.0, silent=0)
 ```
@@ -301,21 +301,22 @@ High-level interface to a custom training procedure. This function will handle a
 While a number of epochs can be specified, advanced training procedures (e.g. for dynamic augmentation, dynamic data loading, multiple networks co-training, etc.) can usually be constructed by invoking this function for a single epoch in a loop with other operations on the datasets or other networks. All the modifications applied to the model are preserved between calls, and a global epoch value is updated so every element of the training procedure that depends on it evolves appropriately between calls.  
 This function was specifically designed so it can be run in parallel in the main Python thread while other threads handle data movement or data augmentation. See the dynamic augmentation example.*
 
-* **nb_epoch: int**
-* **learning_rate: float**
-* **end_learning_rate: float, optional**
-* **control_interv: int, optional**
-* **momentum: float, optional**
-* **lr_decay: float, optional**
-* **weight_decay: float, optional**
-* **confmat: int, optional**
-* **save_every: int, optional**
-* **save_bin: int, optional**
-* **network: int, optional**
-* **shuffle_gpu: int, optional**
-* **shuffle_every: int, optional**
-* **TC_scale_factor: float, optional**
-* **silent: int, optional**
+* **nb_iter: int**  
+The number of iterations to perform on the current "TRAIN" dataset before the function stops. If the current "TRAIN" dataset corresponds to the full underlying training dataset, then this number of iterations is a number of epochs. 
+* **learning_rate: float**  
+* **end_learning_rate: float, optional**  
+* **control_interv: int, optional**  
+* **momentum: float, optional**  
+* **lr_decay: float, optional**  
+* **weight_decay: float, optional**  
+* **confmat: int, optional**  
+* **save_every: int, optional**  
+* **save_bin: int, optional**  
+* **network: int, optional**  
+* **shuffle_gpu: int, optional**  
+* **shuffle_every: int, optional**  
+* **TC_scale_factor: float, optional**  
+* **silent: int, optional**  
 
 ***
 
