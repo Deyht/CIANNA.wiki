@@ -377,18 +377,27 @@ Flag for silent mode (default 0). When set to 1, disable all terminal outputs fo
 ***
 
 ```Python3
-CIANNA.forward(step=-1, repeat=1, network=nb_networks-1, saving=1, drop_mode="AVG_MODEL", 
-               no_error=0, silent=0)
+CIANNA.forward(saving=1, drop_mode="AVG_MODEL", no_error=0, repeat=1, network=nb_networks-1, silent=0)
 ```
 
-* **step: int, optional**
+High-level interface to a custom inference and output saving procedure. This function will handle all the aspects of the inference on the current "TEST" dataset, including data movement, network forward loop, output saving etc.
 
-* **repeat: int, optional**
-* **network: int, optional:**
+>*Note: This function can be used to save the inference output on the validation dataset during training by initializing the "TEST" dataset object with the same content as "VALID". Most of the time, this function is used to perform the end prediction of the underlying test dataset. When deploying a trained model, this is the function that allows inference on unlabelled data. For this, they must be filled in the "TEST" dataset object and associated with a zero-filled target of the appropriate dimension. This is noticeably the only function that allows selecting the behavior of the dropout between model averaging and MC-dropout.*  
+
 * **saving: int, optional**
+A flag to specify if the output should be saved, and if yes, using which format. When set to 0, the output is not saved. When set to 1, the save file is in a clear ASCII format. When set to 2, the save file is in a custom binary format.
 * **drop_mode: str, optional**
+A formatted string that matches one of the supported dropout modes: "AVG_MODEL" (default) and "MC_MODEL".
+  > *Note: When using "AVG_MODEL" the result for a given input is predictive at a given numerical resolution (excluding CUDA/cuBLAS variability between specific hardware). In contrast, when using "MC_MODEL", results vary and should be used to draw posterior probabilities with the repeat parameters. The multiple inferences for the same mini-batch are made in a row, taking into account that the layer's outputs are the same up to the first layer with dropout. This helps save a lot of computation time as most of the inference time is usually concentrated on the first layers that are most of the time devoided of dropout. Due to the previous point, the output data order for "MC_MODEL" is dependent on the batch size, with the prediction for a given batch being continuous and repeated N times, before changing to the next batch. Reshaping the output would be in the form of [nb_batch, repeat, batch_size, flat_output_size]*.
 * **no_error: int, optional**
+A flag to specify that it is unnecessary to compute the output error (default 0), which can take some time for some specific architectures (e.g., YOLO).
+* **repeat: int, optional**
+The number of times the same input should go through the network. Only useful if there is some variability in the network behavior (e.g., MC-dropout).
+* **network: int, optional:**
+A network id that starts from 0 (see init for details).
 * **silent: int, optional**
+Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.
+  > *Note: This flag is especially useful here when deploying a trained network to perform real-time inference, which requires very frequent calls to the present function.*
 
 ***
 
