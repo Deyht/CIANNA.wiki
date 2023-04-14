@@ -386,18 +386,18 @@ High-level interface to a custom inference and output saving procedure. This fun
 > *Note: This function can be used to save the inference output on the validation dataset during training by initializing the "TEST" dataset object with the same content as "VALID". Most of the time, this function is used to perform the end prediction of the underlying test dataset. When deploying a trained model, this is the function that allows inference on unlabelled data. For this, they must be filled in the "TEST" dataset object and associated with a zero-filled target of the appropriate dimension. This is noticeably the only function that allows selecting the behavior of the dropout between model averaging and MC-dropout.*  
 > *Note 2: About the data layout format, it is like the dataset input, always a 2D array. For dense outputs, the output data layout is of the following format with the fastest index on the right: [N_examples, output_neurons]. For convolutional/pool outputs, the format is: [N_examples, N_channels, Depth, Height, Width], with the last 4 dimensions flattened to [N_examples, N_channels*Depth*Height*Width].*
 
-* **saving: int, optional**
+* **saving: int, optional**  
 A flag to specify if the output should be saved, and if yes, using which format. When set to 0, the output is not saved. When set to 1, the save file is in a clear ASCII format. When set to 2, the save file is in a custom binary format.
-* **drop_mode: str, optional**
+* **drop_mode: str, optional**  
 A formatted string that matches one of the supported dropout modes: "AVG_MODEL" (default) and "MC_MODEL".
   > *Note: When using "AVG_MODEL" the result for a given input is predictive at a given numerical resolution (excluding CUDA/cuBLAS variability between specific hardware). In contrast, when using "MC_MODEL", results vary and should be used to draw posterior probabilities with the repeat parameters. The multiple inferences for the same mini-batch are made in a row, taking into account that the layer's outputs are the same up to the first layer with dropout. This helps save a lot of computation time as most of the inference time is usually concentrated on the first layers that are most of the time devoided of dropout. Due to the previous point, the output data order for "MC_MODEL" is dependent on the batch size, with the prediction for a given batch being continuous and repeated N times, before changing to the next batch. The output data layout is of the following format with the fastest index on the right: [nb_batch, repeat, batch_size, flat_output_size]*. If the output is convolutional, the [flat_output_size] follows the data layout exposed at the beginning of the present function. Keep in mind that in the ASCII output format, the result is a 2D array with all additional dimensions flattened following the previous data layout.
-* **no_error: int, optional**
+* **no_error: int, optional**  
 A flag to specify that it is unnecessary to compute the output error (default 0), which can take some time for some specific architectures (e.g., YOLO).
-* **repeat: int, optional**
+* **repeat: int, optional**  
 The number of times the same input should go through the network. Only useful if there is some variability in the network behavior (e.g., MC-dropout).
-* **network: int, optional:**
+* **network: int, optional:**  
 A network id that starts from 0 (see init for details).
-* **silent: int, optional**
+* **silent: int, optional**  
 Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.
   > *Note: This flag is especially useful here when deploying a trained network to perform real-time inference, which requires very frequent calls to the present function.*
 
