@@ -300,28 +300,29 @@ A path to the location of the .tex and .pdf files.
 The name, without extension, to create the file_name.tex and file_name.pdf files.
 * **size: int, optional**  
 A flag to specify if the size column (number of filters or neurons) should be added to the table (default 1).
-* **in_size: int, optional** 
+* **in_size: int, optional**  
 A flag to specify if the input size column should be added to the table (default 1).
-* **f_size: int, optional** 
+* **f_size: int, optional**  
 A flag to specify if the filter-size column should be added to the table (default 1).
 * **out_size: int, optional**  
 A flag to specify if the output size column should be added to the table (default 1).
-* **stride: int, optional** 
+* **stride: int, optional**  
 A flag to specify if the stride column should be added to the table (default 1).
 * **padding: int, optional**  
 A flag to specify if the padding column should be added to the table (default 1).
-* **in_padding: int, optional** 
+* **in_padding: int, optional**  
 A flag to specify if the internal padding column should be added to the table (default 0).
-* **activation: int, optional** 
+* **activation: int, optional**  
 A flag to specify if the activation column should be added to the table (default 0).
-* **bias: int, optional** 
+* **bias: int, optional**  
 A flag to specify if the bias column should be added to the table (default 0).
-* **dropout: int, optional** 
+* **dropout: int, optional**  
 A flag to specify if the dropout column should be added to the table (default 0).
-* **param_count: int, optional** 
+* **param_count: int, optional**  
 A flag to specify if the parameters count column should be added to the table (default 0).
-* **network: int, optional** 
-A network id that starts from 0 (see init for details).
+* **network: int, optional**  
+A network id that starts from 0 (see init for details).  
+
 ***
 
 
