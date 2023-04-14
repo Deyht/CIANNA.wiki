@@ -512,14 +512,14 @@ Set the type of IoU to use in the association process for training. Default GIoU
   > *Note: This parameter also impacts the objectness score as it is used as the target value for the best target/prediction match during training. Changing the training IoU association requires a change in the objectness thresholds used in any post-process selection.*
 * **strict_box_size: int, optional**  
 Set the strict box size association range in number of closest priors. The default is 0, which is equivalent to no strict association refinement.  
-  > *Note: This process will compute the distance between each target and the box priors in the box-size multi-dimensional space. If the strict_box_size association is set, only the N boxes with the closest prior can be associated with the target in a given sub-grid element. The only moment this condition is circumvent is during the initial random startup association.  
+  > *Note: This process will compute the distance between each target and the box priors in the box-size multi-dimensional space. If the strict_box_size association is set, only the N boxes with the closest prior can be associated with the target in a given sub-grid element. The only moment this condition is circumvent is during the initial random startup association.*  
   > *Note B: This help prevents cases where all the objects are only detected by a small subset of the available priors because they were never close enough to be considered. This is especially useful for small priors and crowded contexts.*
 * **fit_dim: int, optional**  
 Manually set the number of dimensions to fit. Most of the time fit_dim is computed automatically given the provided priors.  
   > *Note: This parameter can be useful in cases where the objects always span over a full axis of the input but for which some class or regression parameter information lies in this dimension. Other situations might require a manual setup of fit dim (pretraining, etc.)*
 * **rand_startup: int, optional**  
 Set the number of iterations for which random association should be used.  
-  > *Note: This parameter helps to get all the boxes in a regime where they can detect something.  
+  > *Note: This parameter helps to get all the boxes in a regime where they can detect something.*  
   > *See note B*
 * **rand_prob_best_box_assoc: float, optional**  
 Set the proportions of targets to be randomly selected to ignore the closest prediction and get associated with the box with the best theoretical prior instead (based on box-size distance).  
