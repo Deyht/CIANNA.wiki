@@ -7,7 +7,7 @@ All these functions are declared in the [src/python_module.c](https://github.com
 ***
 
 ```Python3
-CIANNA.init(in_dim, in_nb_ch, out_dim, bias=0.1, b_size=8, comp_meth="C_CUDA", network_id=nb_networks-1,
+CIANNA.init(in_dim, in_nb_ch, out_dim, bias=0.1, b_size=8, comp_meth="C_CUDA", network=nb_networks-1,
             dynamic_load=0, mixed_precision="off", inference_only=0, no_logo=0, adv_size=48)
 ```
 Create and initialize a network object with all the parameters that must be set before using any other function. The various dimensional parameters (input, in_nb_ch, out_dim, b_size) must be set in advance so CIANNA can construct properly sized arrays when calling dataset or layer construction functions.
@@ -28,9 +28,9 @@ The network batch size (default 8).
 * **comp_meth: str, optional**  
 A formatted string that matches one of the available computing methods available: "C_NAIV", "C_BLAS", or "C_CUDA" (default).  
 See [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) and [installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) for more details.
-* **network_id: int, optional**  
-A network id that starts from 0. Every time CIANNA.init is called the number of networks is raised by 1. Any function for which the network_id is not specified is automatically applied to the last declared network using nb_networks-1 as the default value. 
-  > *Note: For workflows where multiple networks must be used, the network_id value is used to specify on which one the function applies.*
+* **network: int, optional**  
+A network id that starts from 0. Every time CIANNA.init is called the number of networks is raised by 1. Any function for which the network is not specified is automatically applied to the last declared network using nb_networks-1 as the default value. 
+  > *Note: For workflows where multiple networks must be used, the network value is used to specify on which one the function applies.*
 * **dynamic_load: int, optional**  
 Flag for GPU dynamic data loading. Only used if compute_method is set to "C_CUDA". When set to 0 (off) all the elements from the declared datasets are transferred to the GPU memory once, and all data movements (e.g. shuffle) are made on the GPU. When set to 1 (on, default), the declared datasets remain on the host memory, and all data movements are made on the host. In this case, only one batch at a time is transferred to the GPU for training/inference.  
   > *Note: In practice, dynamic loading decorrelates the dataset size from the available GPU memory. It is also more suited for dynamic augmentation with frequent changes in the training dataset. The latency added by the frequent movement of batches from the host to the GPU memory is most of the time completely negligible. In edge cases of fixed small datasets and very fast (latency-dominated) networks, setting dynamic load to off might improve the overall performance.*
@@ -48,7 +48,7 @@ Set the width of the iter advance monitoring in the terminal (number of characte
 ***
 
 ```Python3 
-CIANNA.create_dataset(dataset, size, input, target, network_id=nb_networks-1, silent=0)
+CIANNA.create_dataset(dataset, size, input, target, network=nb_networks-1, silent=0)
 ```
 Create and initialize a dataset object, create the required low-level C arrays, and fill them using the provided Numpy arrays. The function handles data movement from host to GPU if needed based on parameters specified in the init function. 
 > *Note: The memory usage during the execution of this function is up to twice the size of the dataset. The Numpy arrays can be deleted after the function as it has been copied into low-level C arrays. If the compute method is "C_CUDA" and a mixed precision is set, the low-level C arrays will be of this type both on the host and on the GPU, reducing the memory requirements of the datasets.*
@@ -61,7 +61,7 @@ The number of examples/objects in the dataset.
 A 2D Numpy array of dtype float32 and of size [number of examples, size of flattened input].
 * **target: array of float32**  
 A 2D Numpy array of dtype float32 and of size [number of examples, size of flattened target].
-* **network_id: int, optional**  
+* **network: int, optional**  
 A network id that starts from 0 (see init for details).
 * **silent: int, optional**  
 Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.
@@ -69,14 +69,14 @@ Flag for silent mode (default 0). When set to 1, disable all terminal outputs fo
 ***
 
 ```Python3 
-CIANNA.delete_dataset(dataset, network_id=nb_networks-1, silent=0)
+CIANNA.delete_dataset(dataset, network=nb_networks-1, silent=0)
 ```
 
 Free all the low-level C arrays of the dataset and reset the dataset object.
 
 * **dataset: str**  
 A formatted string that matches one of the available dataset types: "TRAIN", "VALID", "TEST", "TRAIN_buf", "VALID_buf", or "TEST_buf".
-* **network_id: int, optional**  
+* **network: int, optional**  
 A network id that starts from 0 (see init for details).
 * **silent: int, optional**  
 Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.
@@ -98,7 +98,7 @@ Swap the dataset properties and low-level array pointers between a dataset and i
 
 * **dataset: str**  
 A formatted string that matches one of the available dataset types: "TRAIN", "VALID", or "TEST".
-* **network_id: int, optional**  
+* **network: int, optional**  
 A network id that starts from 0 (see init for details).
 
 ***
@@ -222,7 +222,7 @@ A network id that starts from 0 (see init for details).
 ***
 
 ```Python3 
-CIANNA.norm(normalization, activation, prev_layer, group_size, set_off, network)
+CIANNA.norm(normalization, activation="LIN", prev_layer=nb_layers-1, group_size=8, set_off=0, network=nb_networks-1)
 ```
 
 Create and initialize a layer object of type "norm". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.
@@ -284,7 +284,33 @@ The number of layers to load from the saved model. When set to 0 (default), nega
   > *Note: This parameter can be used to load only the first part of a network model. For example, the first layers from a network trained on a given task (e.g., classification) can be used in a new task (e.g., detection). New layers can be added after calling the CIANNA.load() function, which means that they are added sequentially at the end of the network structure using random weight initialization. We plan on adding more loading functionalities, for example, loading a given subset of layers, which should allow more flexibility (remove layers, aggregate complex networks, extract subpart of network models, etc.)*
 * **bin: int, optional**  
 A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format. See CIANNA.load() for more details.
+
 ***
+
+```Python3 
+CIANNA.print_arch_tex(path, file_name, size=1, in_size=1, f_size=1, out_size=1, stride=1, padding=1, 
+                      in_padding=0, activation=0, bias=0, dropout=0, param_count=0, network=nb_networks-1)
+```
+
+Write the current network architecture in a latex formatted table (output file_name.tex) and compile it onto a .pdf. This function allows easy integration into papers/reports using a standard table format to help comparisons. The columns to use can be selected through keyword flags.
+
+* **path: string**  
+* **file_name: string**  
+* **size:**  
+* **in_size:**  
+* **f_size:**  
+* **out_size:**  
+* **stride:**  
+* **padding:**  
+* **in_padding:**  
+* **activation:**  
+* **bias:**  
+* **dropout:**  
+* **param_count:**  
+* **network:**  
+
+***
+
 
 ## Network training/inference
 ***
@@ -319,7 +345,7 @@ The weight decay rate for all weights updates (default 0). This value is scaled 
 A flag to specify the confusion matrix display format. In all cases, the matrix is computed and displayed only on the "VALID" dataset based on the control interval setting. If set to 0 (default), the matrix is not computed. If set to 1, the full matrix is displayed in the terminal. If set to 2, only the per-class recall and precision and the global accuracy are displayed. If set to 3, only the global accuracy is displayed.
   > *Note: A confusion matrix should always be computed on the "observational proportions" (class balance) on which the classifier is meant to be applied regardless of the training class balance. Per-class recall and precision are key tools to evaluate classification performance on "observational proportions" as they properly represent the prior information on the distribution of the examples over the various classes. The full display is also never normalized because real numbers of examples are mandatory to identify a lot of effects (small numbers, dilution, precision loss, etc.). Moreover, per line or per column normalization should be prohibited as it completely hides balancing dependencies. Finally, global accuracy should never be used as a single performance metric, just like the error value on valid or test datasets. Therefore, the confmat=3 option is only here to clear the output and ease the monitoring.*
 * **save_every: int, optional**  
-The frequency in number of iterations at which the network model is saved to a file. In this function, the saving path is always ./net_save/, and the save name is formatted as net[network_id]_s[iter].dat
+The frequency in number of iterations at which the network model is saved to a file. In this function, the saving path is always ./net_save/, and the save name is formatted as net[network]_s[iter].dat
 * **save_bin: int, optional**  
 A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format. See CIANNA.load() for more details.
 * **network: int, optional**  
@@ -337,13 +363,14 @@ Flag for silent mode (default 0). When set to 1, disable all terminal outputs fo
 ***
 
 ```Python3
-CIANNA.forward(step=-1, repeat=1, network_id=nb_networks-1, saving=1, drop_mode="AVG_MODEL", 
+CIANNA.forward(step=-1, repeat=1, network=nb_networks-1, saving=1, drop_mode="AVG_MODEL", 
                no_error=0, silent=0)
 ```
 
 * **step: int, optional**
+
 * **repeat: int, optional**
-* **network_id: int, optional:**
+* **network: int, optional:**
 * **saving: int, optional**
 * **drop_mode: str, optional**
 * **no_error: int, optional**
