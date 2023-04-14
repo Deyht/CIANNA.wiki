@@ -422,9 +422,9 @@ CIANNA.relu(saturation=800.0, leaking=0.05)
 Create a string of the following format "RELU_S[saturation]_L[leaking]"  
 > *Note: Correspond to a custom leaky-ReLU with saturation. In practice, the activation is linear between 0 and the saturation value and is linear with a slope equal to the leaking factor both above the saturation value and bellow 0.*
 
-* **saturation: float, optional**
+* **saturation: float, optional**  
 The saturation limit, default 800.0
-* **leaking: float, optional**
+* **leaking: float, optional**  
 The leaking factor, default 0.05
 
 * **Return:** A formatted string corresponding to a customized leaky-rely activation that can be used in various layer definition functions.
@@ -437,9 +437,9 @@ CIANNA.logistic(saturation=6.0, beta=1.0)
 Create a string of the following format "LOGI_S[saturation]_B[beta]"  
 > *Note: The logistic derivative approaches 0 toward the two edges. This behavior can result in no gradient propagation for very contrasted activations, even if the error is large. To circumvent this behavior, we added a customized saturation value for the weighted sum before it goes through the sigmoid activation. With the default values, saturation=6 and beta=1, the activation is forced to stay in the range of [0.00247,0.99753].*
 
-* **saturation: float, optional**
+* **saturation: float, optional**  
 The saturation limit, default 6.0
-* **beta: float, optional**
+* **beta: float, optional**  
 The beta parameter (slope of the sigmoid), default 1.0
 
 * **Return:** A formatted string corresponding to a logistic activation that can be used in various layer definition functions.
