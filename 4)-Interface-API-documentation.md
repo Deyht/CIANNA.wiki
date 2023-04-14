@@ -298,29 +298,29 @@ Write the current network architecture in a latex formatted table (output file_n
 A path to the location of the .tex and .pdf files.
 * **file_name: string**  
 The name, without extension, to create the file_name.tex and file_name.pdf files.
-* **size:**  
+* **size: int, optional**  
 A flag to specify if the size column (number of filters or neurons) should be added to the table (default 1).
-* **in_size:**  
+* **in_size: int, optional** 
 A flag to specify if the input size column should be added to the table (default 1).
-* **f_size:**  
+* **f_size: int, optional** 
 A flag to specify if the filter-size column should be added to the table (default 1).
-* **out_size:**  
+* **out_size: int, optional**  
 A flag to specify if the output size column should be added to the table (default 1).
-* **stride:**  
+* **stride: int, optional** 
 A flag to specify if the stride column should be added to the table (default 1).
-* **padding:**  
+* **padding: int, optional**  
 A flag to specify if the padding column should be added to the table (default 1).
-* **in_padding:**  
+* **in_padding: int, optional** 
 A flag to specify if the internal padding column should be added to the table (default 0).
-* **activation:**  
+* **activation: int, optional** 
 A flag to specify if the activation column should be added to the table (default 0).
-* **bias:**  
+* **bias: int, optional** 
 A flag to specify if the bias column should be added to the table (default 0).
-* **dropout:**  
+* **dropout: int, optional** 
 A flag to specify if the dropout column should be added to the table (default 0).
-* **param_count:**  
+* **param_count: int, optional** 
 A flag to specify if the parameters count column should be added to the table (default 0).
-* **network:**  
+* **network: int, optional** 
 A network id that starts from 0 (see init for details).
 ***
 
