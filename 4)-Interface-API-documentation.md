@@ -502,17 +502,23 @@ The scaling of the objectness error if no object is detected for each box prior.
 The relative scaling to use for each part of the YOLO loss. See CIANNA.set_error_scale() for default values.
   > *Note: The proper scaling values are problem and architecture dependant.*
 * **slopes_and_maxes: 2D array of float32, optional**  
-The slope and saturation values for each sub-part of the YOLO activation function. See CIANNA.set_slopes_and_maxes() and CIANNA.set_sm_single()..
+The slope and saturation values for each sub-part of the YOLO activation function. See CIANNA.set_slopes_and_maxes() and CIANNA.set_sm_single().
 * **param_ind_scales: array of float32, optional**  
 The relative scaling to use for each additional regression parameter.
   > *Note: These scalings help put the emphasis on some specific regression parameters. Default 1.0 for each parameter.
 * **IoU_limits: array of float32, optional**  
-See CIANNA.set_IoU_limits().
+Set various IoU and objectness limits that impact object association for training. See sub-elements descriptions and default values in CIANNA.set_IoU_limits().
 * **fit_parts: array of int, optional**  
-See CIANNA.fit_parts() for default values.
+Define which parts of the loss to fit and how. See sub-elements descriptions and default values CIANNA.fit_parts().
 * **IoU_type: str, optional**  
+Set the type of IoU to use in the association process for training. Default GIoU.
+  > *Note: This parameter also impacts the objectness score as it is used as the target value for the best target/prediction match during training. Changing the training IoU association requires a change in the objectness thresholds used in any post-process selection.*
 * **strict_box_size: int, optional**  
+Set the strict box size association range in number of closest priors. The default is 0, which is equivalent to no strict association refinement.
+  > *Note: This process will compute the distance between each target and the box priors in the box-size multi-dimensional space. If the strict_box_size association is set, only the N boxes with the closest prior can be associated with the target in a given sub-grid element. The only moment this condition is circumvent is during the initial random startup association.*
 * **fit_dim: int, optional**  
+Manually set the number of dimensions to fit. Most of the time fit_dim is computed automatically given the provided priors.
+  > *Note: This parameter can be useful in cases where the objects always span over a full axis of the input but for which some class or regression parameter information lies in this dimension. Other situations might require a manual setup of fit dim (pretraining, etc.)*
 * **rand_startup: int, optional**  
 * **rand_prob_best_box_assoc: float, optional**  
 * **min_prior_forced_scaling: float, optional**  
