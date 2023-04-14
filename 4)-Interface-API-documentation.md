@@ -13,12 +13,12 @@ CIANNA.init(in_dim, in_nb_ch, out_dim, bias=0.1, b_size=8, comp_meth="C_CUDA", n
 Create and initialize a network object with all the parameters that must be set before using any other function. The various dimensional parameters (input, in_nb_ch, out_dim, b_size) must be set in advance so CIANNA can construct properly sized arrays when calling dataset or layer construction functions.
 
 * **in_dim: array of int**  
-The "spatial" size of an input channel. Take a Numpy array of dtype integer with up to 3 elements, one per possible spatial dimension. This variable is used to set up the number of dimensions and will use this information when necessary (e.g. datasets of layers creation).
+The "spatial" size of an input channel. Take a Numpy array of dtype integer with up to 3 elements, one per possible spatial dimension. This variable is used to set up the number of dimensions and will use this information when necessary (e.g., datasets of layers creation).
 * **in_nb_ch: int**  
-The number of input channels (e.g 3 for an RGB image).
+The number of input channels (e.g., 3 for an RGB image).
 * **out_dim: int**  
 The dimension of the target for each object (flatten if needed).
-  > *Note: Most of the time the number of neurons/filters in the last layer must be set to the same value, but there are cases where the target size is different from the output size, for example when using a YOLO output.*
+  > *Note: Most of the time, the number of neurons/filters in the last layer must be set to the same value, but there are cases where the target size is different from the output size, for example, when using a YOLO output.*
 * **bias: int, optional**  
 The input bias value (default 0.1), added automatically regarding the input format. 
   > *Note: This value will be preferred over any bias value set for the first layer.*
@@ -29,10 +29,10 @@ The network batch size (default 8).
 A formatted string that matches one of the available computing methods available: "C_NAIV", "C_BLAS", or "C_CUDA" (default).  
 See [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) and [installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) for more details.
 * **network: int, optional**  
-A network id that starts from 0. Every time CIANNA.init is called the number of networks is raised by 1. Any function for which the network is not specified is automatically applied to the last declared network using nb_networks-1 as the default value. 
-  > *Note: For workflows where multiple networks must be used, the network value is used to specify on which one the function applies.*
+A network id that starts from 0. Every time CIANNA.init is called, the number of networks is raised by 1. Any function for which the network is not specified is automatically applied to the last declared network using nb_networks-1 as the default value. 
+  > *Note: For workflows where multiple networks must be used, the network id value is used to identify on which one the function is applied.*
 * **dynamic_load: int, optional**  
-Flag for GPU dynamic data loading. Only used if compute_method is set to "C_CUDA". When set to 0 (off) all the elements from the declared datasets are transferred to the GPU memory once, and all data movements (e.g. shuffle) are made on the GPU. When set to 1 (on, default), the declared datasets remain on the host memory, and all data movements are made on the host. In this case, only one batch at a time is transferred to the GPU for training/inference.  
+Flag for GPU dynamic data loading. Only used if compute_method is set to "C_CUDA". When set to 0 (off), all the elements from the declared datasets are transferred to the GPU memory once, and all data movements (e.g., shuffle) are made on the GPU. When set to 1 (default), the declared datasets remain on the host memory, and all data movements are made on the host. In this case, only one batch at a time is transferred to the GPU for training/inference.  
   > *Note: In practice, dynamic loading decorrelates the dataset size from the available GPU memory. It is also more suited for dynamic augmentation with frequent changes in the training dataset. The latency added by the frequent movement of batches from the host to the GPU memory is most of the time completely negligible. In edge cases of fixed small datasets and very fast (latency-dominated) networks, setting dynamic load to off might improve the overall performance.*
 * **mixed_precision: str, optional**  
 A formatted string that matches one of the available mixed precision available: "off", "on", "FP32C_FP32A", "FP16C_FP32A", "FP16C_FP16A", "TF32C_FP32A", "BF16C_FP32A". See the dedicated Mixed Precision / Tensor core support in [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements).
@@ -52,7 +52,7 @@ CIANNA.create_dataset(dataset, size, input, target, network=nb_networks-1, silen
 ```
 Create and initialize a dataset object, create the required low-level C arrays, and fill them using the provided Numpy arrays. The function handles data movement from host to GPU if needed based on parameters specified in the init function. 
 > *Note: The memory usage during the execution of this function is up to twice the size of the dataset. The Numpy arrays can be deleted after the function as it has been copied into low-level C arrays. If the compute method is "C_CUDA" and a mixed precision is set, the low-level C arrays will be of this type both on the host and on the GPU, reducing the memory requirements of the datasets.*
-> *Note 2: About the data layout format, it should always be a 2D Numpy array. For dense outputs, the input data layout is of the following format with the fastest index on the right: [N_examples, output_neurons]. For convolutional inputs, the format is: [N_examples, N_filters, Depth, Height, Width], with the last 4 dimensions flattened to form a 2D array of shape [N_examples, N_filters*Depth*Height*Width].*
+> *Note 2: About the data layout format, it should always be a 2D Numpy array. For dense outputs, the input data layout is of the following format with the fastest index on the right: [N_examples, output_neurons]. For convolutional inputs, the format is: [N_examples, N_channels, Depth, Height, Width], with the last 4 dimensions flattened to form a 2D array of shape [N_examples, N_channels*Depth*Height*Width]. This means that for a typical RGB image that follows the [Height, Width, N_channels], each channel must be flattened using row-major convention and append to the input one after the other to obtain the expected data layout.*
 
 * **dataset: str**  
 A formatted string that matches one of the available dataset types: "TRAIN", "VALID", "TEST", "TRAIN_buf", "VALID_buf", or "TEST_buf".
@@ -384,7 +384,7 @@ CIANNA.forward(saving=1, drop_mode="AVG_MODEL", no_error=0, repeat=1, network=nb
 High-level interface to a custom inference and output saving procedure. This function will handle all the aspects of the inference on the current "TEST" dataset, including data movement, network forward loop, output saving etc.
 
 > *Note: This function can be used to save the inference output on the validation dataset during training by initializing the "TEST" dataset object with the same content as "VALID". Most of the time, this function is used to perform the end prediction of the underlying test dataset. When deploying a trained model, this is the function that allows inference on unlabelled data. For this, they must be filled in the "TEST" dataset object and associated with a zero-filled target of the appropriate dimension. This is noticeably the only function that allows selecting the behavior of the dropout between model averaging and MC-dropout.*  
-> *Note 2: About the data layout format, it is like the dataset input, always a 2D array. For dense outputs, the output data layout is of the following format with the fastest index on the right: [N_examples, output_neurons]. For convolutional/pool outputs, the format is: [N_examples, N_filters, Depth, Height, Width], with the last 4 dimensions flattened to [N_examples, N_filters*Depth*Height*Width].*
+> *Note 2: About the data layout format, it is like the dataset input, always a 2D array. For dense outputs, the output data layout is of the following format with the fastest index on the right: [N_examples, output_neurons]. For convolutional/pool outputs, the format is: [N_examples, N_channels, Depth, Height, Width], with the last 4 dimensions flattened to [N_examples, N_channels*Depth*Height*Width].*
 
 * **saving: int, optional**
 A flag to specify if the output should be saved, and if yes, using which format. When set to 0, the output is not saved. When set to 1, the save file is in a clear ASCII format. When set to 2, the save file is in a custom binary format.
