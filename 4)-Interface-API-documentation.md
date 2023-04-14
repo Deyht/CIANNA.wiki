@@ -502,7 +502,7 @@ The relative scaling to use for each part of the YOLO loss. See CIANNA.set_error
 The slope and saturation values for each sub-part of the YOLO activation function. See CIANNA.set_slopes_and_maxes() and CIANNA.set_sm_single().
 * **param_ind_scales: array of float32, optional**  
 The relative scaling to use for each additional regression parameter.  
-  > *Note: These scalings help put the emphasis on some specific regression parameters. Default 1.0 for each parameter.
+  > *Note: These scalings help put the emphasis on some specific regression parameters. Default 1.0 for each parameter.*
 * **IoU_limits: array of float32, optional**  
 Set various IoU and objectness limits that impact object association for training. See sub-elements descriptions and default values in CIANNA.set_IoU_limits().
 * **fit_parts: array of int, optional**  
