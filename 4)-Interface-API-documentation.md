@@ -17,19 +17,19 @@ The "spatial" size of an input channel. Take a Numpy array of dtype integer with
 * **in_nb_ch: int**  
 The number of input channels (e.g., 3 for an RGB image).
 * **out_dim: int**  
-The dimension of the target for each object (flatten if needed).
+The dimension of the target for each object (flatten if needed).  
   > *Note: Most of the time, the number of neurons/filters in the last layer must be set to the same value, but there are cases where the target size is different from the output size, for example, when using a YOLO output.*
 * **bias: int, optional**  
-The input bias value (default 0.1), added automatically regarding the input format. 
+The input bias value (default 0.1), added automatically regarding the input format.  
   > *Note: This value will be preferred over any bias value set for the first layer.*
 * **b_size: int, optional**  
-The network batch size (default 8).
+The network batch size (default 8).  
   > *Note: The batch size is not an architectural parameter and can be changed at will for a given network. For example, a network trained with a batch size of 64 can be used in inference with a batch size of 8 to reduce the network memory footprint.*
 * **comp_meth: str, optional**  
 A formatted string that matches one of the available computing methods available: "C_NAIV", "C_BLAS", or "C_CUDA" (default).  
 See [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) and [installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) for more details.
 * **network: int, optional**  
-A network id that starts from 0. Every time CIANNA.init is called, the number of networks is raised by 1. Any function for which the network is not specified is automatically applied to the last declared network using nb_networks-1 as the default value. 
+A network id that starts from 0. Every time CIANNA.init is called, the number of networks is raised by 1. Any function for which the network is not specified is automatically applied to the last declared network using nb_networks-1 as the default value.  
   > *Note: For workflows where multiple networks must be used, the network id value is used to identify on which one the function is applied.*
 * **dynamic_load: int, optional**  
 Flag for GPU dynamic data loading. Only used if compute_method is set to "C_CUDA". When set to 0 (off), all the elements from the declared datasets are transferred to the GPU memory once, and all data movements (e.g., shuffle) are made on the GPU. When set to 1 (default), the declared datasets remain on the host memory, and all data movements are made on the host. In this case, only one batch at a time is transferred to the GPU for training/inference.  
@@ -50,7 +50,7 @@ Set the width of the iter advance monitoring in the terminal (number of characte
 ```Python3 
 CIANNA.create_dataset(dataset, size, input, target, network=nb_networks-1, silent=0)
 ```
-Create and initialize a dataset object, create the required low-level C arrays, and fill them using the provided Numpy arrays. The function handles data movement from host to GPU if needed based on parameters specified in the init function. 
+Create and initialize a dataset object, create the required low-level C arrays, and fill them using the provided Numpy arrays. The function handles data movement from host to GPU if needed based on parameters specified in the init function.  
 > *Note: The memory usage during the execution of this function is up to twice the size of the dataset. The Numpy arrays can be deleted after the function as it has been copied into low-level C arrays. If the compute method is "C_CUDA" and a mixed precision is set, the low-level C arrays will be of this type both on the host and on the GPU, reducing the memory requirements of the datasets.*  
 > *Note 2: About the data layout format, it should always be a 2D Numpy array. For dense outputs, the input data layout is of the following format with the fastest index on the right: [N_examples, output_neurons]. For convolutional inputs, the format is: [N_examples, N_channels, Depth, Height, Width], with the last 4 dimensions flattened to form a 2D array of shape [N_examples, N_channels*Depth*Height*Width]. This means that for a typical RGB image that follows the [Height, Width, N_channels], each channel must be flattened using row-major convention and append to the input one after the other to obtain the expected data layout.*
 
@@ -87,7 +87,7 @@ Flag for silent mode (default 0). When set to 1, disable all terminal outputs fo
 ```Python3 
 CIANNA.swap_data_buffers(dataset, nb_networks-1)
 ```
-Swap the dataset properties and low-level array pointers between a dataset and its "buffer" version.
+Swap the dataset properties and low-level array pointers between a dataset and its "buffer" version.  
 > *Note: The "DATA_buf" versions of the different datasets are used for parallelizing data loading or augmentation process and network training on a previously loaded dataset. Data are not moved; only the pointed location to "DATA" and "DATA_buf" are exchanged.* <pre>
 |  Steps  |    Thread A    |    Thread B    | 
 |---------|----------------|----------------| 
@@ -112,31 +112,30 @@ CIANNA.dense(nb_neurons, activation="RELU", bias=None, prev_layer=nb_layers-1, d
              strict_size=0, init_fct="xavier", init_scaling=None, network=nb_networks-1)
 ```
 
-Create and initialize a layer object of type "dense". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.
-
+Create and initialize a layer object of type "dense". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.  
 > *Note: The layers are added to the network in a sequential way. If it is the first layer it assumes to be connected to the input, and if it is declared after another layer it will take this previous layer as its own input. This process also takes into account the type of successive layers. For example, setting a "dense" layer after a "conv" or a "pool" layer will automatically flatten the previous output to be used as input for the present "dense" layer. The last layer to be declared (or highest layer id) is assumed to be the output layer of the network.*
 
 * **nb_neurons: str**  
 The number of neurons in the layer.
 * **activation: str, optional**  
-A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", or "SMAX".
+A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", or "SMAX".  
   > *Note: most of the activation types allow additional arguments in the string. For example, our ReLU implementation accepts a leaking parameter a saturation parameter. Using "RELU_S800.0_L0.05" (default) as activation corresponds to a saturation limit of 800.0 and a leaking factor of 0.05 below 0 and above the saturation value of the RELU. Dedicated functions that take keyword arguments and return the corresponding formatted string are described in [this](#Fine-tuned-activation-functions) section.*
 * **bias: float, optional**  
 Set the bias value to be added to the previous layer output. If not set, the default value depends on the selected activation function. 
 * **prev_layer: int, optional**  
 A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified considers it to be the last declared layer using nb_layers-1 as the default value.
 * **drop_rate: float, optional**  
-A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer.
+A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer.  
   > *Note: When using dropout weights averaging for inference, the layer checks the dropout value of the "previous" layer and scales its own weights accordingly.*
 * **strict_size: int, optional**  
-A flag for forcing the use of the specified number of neurons.
+A flag for forcing the use of the specified number of neurons.  
   > *Note: By default, if the following conditions are fulfilled:*
   > * *Strict size is set to 0 (default)*
   > * *The compute method is set to "C_CUDA"*
   > * *A mixed precision type that supports Tensor Core acceleration is used*
   > * *The specified number of neurons is a multiple of 8*  
   
-  > *Then when constructing the network architecture the number of neurons will be automatically reduced by 1 so nb_neurons+1 is now a multiple of 8 in order to accommodate the bias. This automatic change ensures that all the operations have the right shape to use TC acceleration.  
+  > *Then, when constructing the network architecture, the number of neurons will be automatically reduced by 1 so nb_neurons+1 is now a multiple of 8 in order to accommodate the bias. This automatic change ensures that all the operations have the right shape to use TC acceleration.  
 /!\ The strict size flag is mostly useful at the last layer, for which the number of neurons is an architectural constraint and should not be modified.*  
 * **init_fct: str, optional**  
 A formatted string that matches one of the available weight initialization types: "xavier" (default), "xavier_U", "lecun", "lecun_U", "normal", uniform". The "_U" denotes the uniform variation of named initializations that rely on a normal distribution by default. 
@@ -153,11 +152,11 @@ CIANNA.conv(f_size=[...], nb_filters, stride=[...], padding=[...], int_padding=[
             init_scaling=None, network=nb_networks-1)
 ```
 
-Create and initialize a layer object of type "conv". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.
+Create and initialize a layer object of type "conv". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.  
 > *Note: There is presently no automatic option to preserve the spatial size between the input and the output of the layer. A carefully chosen padding regarding the filter size and the stride must be used to preserve dimensionality. The network behavior is presently not guaranteed if the input cannot be fully decomposed in an integer number of convolution regions. This will raise a warning but will not stop the script.**
 
 * **f_size: array of int**  
-The "spatial" size of a filter. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The last dimension of the filter corresponding to the number of channels in the layer input is automatically assessed from the previous layer output (or network input if needed).
+The "spatial" size of a filter. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The last dimension of the filter corresponding to the number of channels in the layer input is automatically assessed from the previous layer output (or network input if needed).  
   > *Note: Missing dimensions can be automatically handled, allowing for less verbose code. For example, if the input dimension is 2D and only one dimension is specified in f_size, then the filter is assumed to be square. Values for irrelevant dimensions are ignored.*
 * **nb_filters: int**
 The number of filters in the layer.
@@ -166,17 +165,17 @@ A stride value for each dimension. Take a Numpy array of dtype integer with up t
 * **padding: array of int, optional**  
 The amount of zero-padding to add on each side of the layer's input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The default is 0 for every dimension.
 * **int_padding: array of int, optional**  
-The amount of internal zero-padding to add in between each element of the layer's input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The default is 0 for every dimension.
+The amount of internal zero-padding to add in between each element of the layer's input for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The default is 0 for every dimension.  
   > *Note: Internal padding is usually set to increase the spatial dimensionality in output, for example when constructing auto-encoders. For now, it is the only way to achieve this in a translation equivariant way with CIANNA because no "un-pooling" layer is provided.*
 * **activation: str, optional**  
-A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", "SMAX", or "YOLO". See CIANNA.dense() for more details.
+A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", "SMAX", or "YOLO". See CIANNA.dense() for more details.  
   > *Note: The "SMAX" activation is only supported if the spatial size has been reduced to 1, then the normalization is made on the channels.*
 * **bias: float, optional**
 Set the bias value to be added to the previous layer output. If not set, the default value depends on the selected activation function. 
 * **prev_layers: int, optional** 
 A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified uses the last declared layer using nb_layers-1 as the default value. 
 * **input_shape: array of int, optional**  
-Only used if the previous layer is of type dense. This parameter specifies how to reshape the previous output both spatially and the number of channels. Take a Numpy array of dtype integer with 4 elements, the first three ones for spatial dimensions and the last one for the number of channels.
+Only used if the previous layer is of type dense. This parameter specifies how to reshape the previous output both spatially and the number of channels. Take a Numpy array of dtype integer with 4 elements, the first three ones for spatial dimensions and the last one for the number of channels.  
   > *Note: This parameter is useful for reconstructing a spatially constrain space from a flat dense output, which can be useful for GAN, auto-encoders, etc.*
 * **drop_rate: float, optional**  
 A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer. See CIANNA.dense() for more details.
@@ -195,11 +194,11 @@ CIANNA.pool(p_size=[...], stride=[...], padding=[...], prev_layer=nb_layers-1, d
             p_type="MAX", activation="LIN", p_global=0, network=nb_networks-1)
 ```
 
-Create and initialize a layer object of type "pool". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.
+Create and initialize a layer object of type "pool". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.  
 > *Note: The network behavior is presently not guaranteed if the input cannot be fully decomposed in an integer number of convolution regions. This will raise a warning but will not stop the script.*
 
 * **p_size: array of int, optional**  
-The "spatial" size of the pooling operation. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The number of channels from the layer's input is preserved by the pooling operation.
+The "spatial" size of the pooling operation. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The number of channels from the layer's input is preserved by the pooling operation.  
   > *Note: Missing dimensions can be automatically handled, like for CIANNA.conv(). In addition, a default pooling size of 2x2x1 is defined, following various common architectures.*
 * **stride: array of int, optional**  
 A stride value for each dimension. Take a Numpy array of dtype integer with up to 3 elements, one per dimension. The default value is set to the p_size value for each dimension.
@@ -208,12 +207,12 @@ The amount of zero-padding to add on each side of the layer's input for each dim
 * **prev_layer: int, optional**  
 A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified uses the last declared layer using nb_layers-1 as the default value.
 * **drop_rate: float, optional**  
-A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer. See CIANNA.dense() for more details.
+A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer. See CIANNA.dense() for more details.  
   > *Note: Pooling layers can have a drop rate for their output, but they have no weight to scale if the previous layer drop rate is not zero. So at the moment, adding a pooling layer after a layer of any type with dropout is not permitted.*
 * **p_type: str, optional**  
 A formatted string that matches one of the available pooling types: "MAX" (default), or "AVG".
 * **activation: str, optional**  
-A formatted string that matches one of the supported activation types: "LIN" (default), "RELU", "LOGI", "SMAX". See CIANNA.dense() for more details.
+A formatted string that matches one of the supported activation types: "LIN" (default), "RELU", "LOGI", "SMAX". See CIANNA.dense() for more details.  
   > *Note: In most cases, a linear activation is recommended for pooling layers. Still, it is possible to use other activation functions to build networks ending with a global pooling or to allow some specific operation ordering. The "SMAX" activation is only supported if the spatial size has been reduced to 1, then the normalization is made on the channels.*
 * **p_global: int, optional**  
 A flag to setup global pooling. When set to 1, override p_size, stride, and padding values in order to perform global pooling by setting the p_size to the size of the activation map of the previous layer.
@@ -226,19 +225,19 @@ A network id that starts from 0 (see init for details).
 CIANNA.norm(normalization, activation="LIN", prev_layer=nb_layers-1, group_size=8, set_off=0, network=nb_networks-1)
 ```
 
-Create and initialize a layer object of type "norm". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.
+Create and initialize a layer object of type "norm". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.  
 > *Note: Normalization networks are only supported between "conv" or "pool" layers. It is also recommended to only have dropout in the network after the last normalization layer.*
 
 * **normalization: str, optional**  
-A formatted string that matches one of the available normalization types: "GN" (default and only option for now).
+A formatted string that matches one of the available normalization types: "GN" (default and only option for now).  
   > *Note: Only Group-Normalization is supported at the moment. Still, it allows to perform Layer-Normalization by setting the group size to the number of channels and Instance-Normalization by setting the group size to 1.*
 * **activation: str, optional**  
-A formatted string that matches one of the supported activation types: "LIN" (default), "RELU", or "LOGI". See CIANNA.dense() for more details.
+A formatted string that matches one of the supported activation types: "LIN" (default), "RELU", or "LOGI". See CIANNA.dense() for more details.  
   > *Note: It is recommended to have a non-linear activation function on the "conv" layer preceding the normalization layer and let the normalization layer with linear. Still, a non-linear activation function can be set for the normalization layer to allow specific architectures reproduction, but then the activation function of the previous layer should be set to linear.*
 * **prev_layer: int, optional**  
 A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified uses the last declared layer using nb_layers-1 as the default value. 
 * **group_size: int, optional**  
-The size of each group of normalization, i.e a number of channels (or number of filters of the previous layer if "conv")
+The size of each group of normalization, i.e, a number of channels (or number of filters of the previous layer if "conv")
 * **set_off: int, optional**  
 The number of groups for which no normalization should be applied. These groups perform an identity operation in the normalization layer.
 * **network: int, optional**  
@@ -253,7 +252,7 @@ A network id that starts from 0 (see init for details).
 CIANNA.save(file, network=nb_networks-1, bin=0)
 ```
 
-Save the network model in its current state in a file, either using a customized ASCII or binary format. 
+Save the network model in its current state in a file, either using a customized ASCII or binary format.  
 > *Note: The save file contains all the architectural information required to reload the network without any configuration file. The only exception is for YOLO networks, for which some dimensions and priors are not saved and need to be passed along with the network saving file.*
 
 * **file: str**  
@@ -261,8 +260,8 @@ A path to the location of the save file. There is no default path for this funct
 * **network: int, optional**  
 A network id that starts from 0 (see init for details).
 * **bin: int, optional**  
-A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format.
-  > *Note: The binary format should be preferred in most cases since the resulting files are both smaller and faster to load. However, both formats are subject to changes regarding the version of CIANNA. Having a save file in ASCII would allow manual conversion of the file to account for format version updates. The ASCII format can also be useful to perform on-the-fly light changes (e.g activation limits, drop_rate, etc.) to a saved model without the need to retrain it from scratch. For a given version of CIANNA, it should always be possible to convert from one format to the other by chaining a CIANNA.read() and a CIANNA.save() function with different format flag.*
+A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format.  
+  > *Note: The binary format should be preferred in most cases since the resulting files are both smaller and faster to load. However, both formats are subject to changes regarding the version of CIANNA. Having a save file in ASCII would allow manual conversion of the file to account for format version updates. The ASCII format can also be useful to perform on-the-fly light changes (e.g activation limits, drop_rate, etc.) to a saved model without the need to retrain it from scratch. For a given version of CIANNA, it should always be possible to convert from one format to the other by chaining a CIANNA.read() and a CIANNA.save() function with different format flags.*
 
 ***
 
@@ -270,18 +269,18 @@ A flag to specify the format of the save file. When set to 0 (default), the save
 CIANNA.load(file, iteration, network=nb_networks-1, nb_layers=0, bin=0)
 ```
 
-Load a network model from a file, either using a customized ASCII or binary format. 
+Load a network model from a file, either using a customized ASCII or binary format.  
 > *Note: The save file contains all the architectural information required to load the network without any configuration file. The only exception is for YOLO networks, for which some dimensions and priors are not saved and need to be passed along with the network saving file.*
 
 * **file: str**  
 A path to the location of the save file.
 * **iteration: int**  
-Set the network iteration value for use in CIANNA.train(). This is used to restart the training from a save state. 
+Set the network iteration value for use in CIANNA.train(). This is used to restart the training from a save state.  
   > *Note: When loading a pre-trained network for transfer-learning on a new task or fine-tuning on a new dataset, this value can be reset to 0.*
 * **network: int, optional**  
 A network id that starts from 0 (see init for details).
 * **nb_layers: int, optional**  
-The number of layers to load from the saved model. When set to 0 (default), negative, or a value larger than the available number of layers, all the layers are loaded.
+The number of layers to load from the saved model. When set to 0 (default), negative, or a value larger than the available number of layers, all the layers are loaded.  
   > *Note: This parameter can be used to load only the first part of a network model. For example, the first layers from a network trained on a given task (e.g., classification) can be used in a new task (e.g., detection). New layers can be added after calling the CIANNA.load() function, which means that they are added sequentially at the end of the network structure using random weight initialization. We plan on adding more loading functionalities, for example, loading a given subset of layers, which should allow more flexibility (remove layers, aggregate complex networks, extract subpart of network models, etc.)*
 * **bin: int, optional**  
 A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format. See CIANNA.load() for more details.
@@ -337,7 +336,6 @@ CIANNA.train(nb_iter, learning_rate, end_learning_rate=0.0, control_interv=1, mo
 ```
 
 High-level interface to a custom training procedure. This function will handle all the aspects of the training on the current "TRAIN" dataset, including data movement, gradient optimization, network forward and back propagation loops, saving the model, etc.  
-
 > *Note: This function loops over all the self-constructed batches of the "TRAIN" dataset, and monitors the error on the "VALID" dataset. The "TEST" dataset is never used in this function.  
 While a number of iterations can be specified, advanced training procedures (e.g., for dynamic augmentation, dynamic data loading, multiple networks co-training, etc.) can usually be constructed by invoking this function for a single iteration in a loop with other operations on the datasets or other networks. All the modifications applied to the model are preserved between calls, and a global iteration value is updated so every element of the training procedure that depends on it evolves appropriately between calls.  
 This function was specifically designed so it can be run in parallel in the main Python thread while other threads handle data movement or data augmentation. See the dynamic augmentation example.*
@@ -357,7 +355,7 @@ The scaling for the default exponential decay learning rate scheduler (default 0
 * **weight_decay: float, optional**  
 The weight decay rate for all weights updates (default 0). This value is scaled by the learning rate and is analog to an L2 regularization term added to the weights update rule at each layer (not added in the Loss).
 * **confmat: int, optional**  
-A flag to specify the confusion matrix display format. In all cases, the matrix is computed and displayed only on the "VALID" dataset based on the control interval setting. If set to 0 (default), the matrix is not computed. If set to 1, the full matrix is displayed in the terminal. If set to 2, only the per-class recall and precision and the global accuracy are displayed. If set to 3, only the global accuracy is displayed.
+A flag to specify the confusion matrix display format. In all cases, the matrix is computed and displayed only on the "VALID" dataset based on the control interval setting. If set to 0 (default), the matrix is not computed. If set to 1, the full matrix is displayed in the terminal. If set to 2, only the per-class recall and precision and the global accuracy are displayed. If set to 3, only the global accuracy is displayed.  
   > *Note: A confusion matrix should always be computed on the "observational proportions" (class balance) on which the classifier is meant to be applied regardless of the training class balance. Per-class recall and precision are key tools to evaluate classification performance on "observational proportions" as they properly represent the prior information on the distribution of the examples over the various classes. The full display is also never normalized because real numbers of examples are mandatory to identify a lot of effects (small numbers, dilution, precision loss, etc.). Moreover, per line or per column normalization should be prohibited as it completely hides balancing dependencies. Finally, global accuracy should never be used as a single performance metric, just like the error value on valid or test datasets. Therefore, the confmat=3 option is only here to clear the output and ease the monitoring.*
 * **save_every: int, optional**  
 The frequency in number of iterations at which the network model is saved to a file. In this function, the saving path is always ./net_save/, and the save name is formatted as net[network]_s[iter].dat
@@ -370,7 +368,7 @@ A flag to specify if the dataset should be moved to the host memory for shuffle 
 * **shuffle_every: int, optional**  
 The frequency in number of iterations at which the training dataset should be shuffled (default 1). The shuffle is performed before going through the iteration training.
 * **TC_scale_factor: float, optional**  
-The scaling to be applied to the loss when using mixed precision training with a datatype that has a smaller numerical range than FP32 (for now, only required for FP16C in CIANNA), default 1.0. See the dedicated Mixed Precision / Tensor core support in [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements).
+The scaling to be applied to the loss when using mixed precision training with a datatype that has a smaller numerical range than FP32 (for now, only required for FP16C in CIANNA), default 1.0. See the dedicated Mixed Precision / Tensor core support in [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements).  
   > *Note: The scaling is applied to the output layer loss, the scaled gradient is propagated through the network, and the weight update correction is then downscaled accordingly. This allows propagation in a larger numerical range to prevent numerical overflow, while still performing updates of the proper scale. A too-low scaling will lose information, but a high scaling has no negative impact on information propagation unless an upper overflow occurs. This scaling is set in the training function so it can be refined/scheduled through multiple calls.*
 * **silent: int, optional**  
 Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.
@@ -381,9 +379,8 @@ Flag for silent mode (default 0). When set to 1, disable all terminal outputs fo
 CIANNA.forward(saving=1, drop_mode="AVG_MODEL", no_error=0, repeat=1, network=nb_networks-1, silent=0)
 ```
 
-High-level interface to a custom inference and output saving procedure. This function will handle all the aspects of the inference on the current "TEST" dataset, including data movement, network forward loop, output saving etc.
-
-> *Note: This function can be used to save the inference output on the validation dataset during training by initializing the "TEST" dataset object with the same content as "VALID". Most of the time, this function is used to perform the end prediction of the underlying test dataset. When deploying a trained model, this is the function that allows inference on unlabelled data. For this, they must be filled in the "TEST" dataset object and associated with a zero-filled target of the appropriate dimension. This is noticeably the only function that allows selecting the behavior of the dropout between model averaging and MC-dropout.*  
+High-level interface to a custom inference and output saving procedure. This function will handle all the aspects of the inference on the current "TEST" dataset, including data movement, network forward loop, output saving etc.  
+> *Note: This function can be used to save the inference output on the validation dataset during training by initializing the "TEST" dataset object with the same content as "VALID". This function is often used to perform the end prediction of the underlying test dataset. When deploying a trained model, this is the function that allows inference on unlabelled data. For this, they must be filled in the "TEST" dataset object and associated with a zero-filled target of the appropriate dimension. This is noticeably the only function that allows selecting the behavior of the dropout between model averaging and MC-dropout.*  
 > *Note 2: About the data layout format, it is like the dataset input, always a 2D array. For dense outputs, the output data layout is of the following format with the fastest index on the right: [N_examples, output_neurons]. For convolutional/pool outputs, the format is: [N_examples, N_channels, Depth, Height, Width], with the last 4 dimensions flattened to [N_examples, N_channels*Depth*Height*Width].*
 
 * **saving: int, optional**  
@@ -398,7 +395,7 @@ The number of times the same input should go through the network. Only useful if
 * **network: int, optional:**  
 A network id that starts from 0 (see init for details).
 * **silent: int, optional**  
-Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.
+Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.  
   > *Note: This flag is especially useful here when deploying a trained network to perform real-time inference, which requires very frequent calls to the present function.*
 
 ***
@@ -420,7 +417,7 @@ Create a string always equal to "LIN".
 CIANNA.relu(saturation=800.0, leaking=0.05)
 ```
 Create a string of the following format "RELU_S[saturation]_L[leaking]"  
-> *Note: Correspond to a custom leaky-ReLU with saturation. In practice, the activation is linear between 0 and the saturation value and is linear with a slope equal to the leaking factor both above the saturation value and bellow 0.*
+> *Note: Correspond to a custom leaky-ReLU with saturation. In practice, the activation is linear between 0 and the saturation value and is linear with a slope equal to the leaking factor both above the saturation value and below 0.*
 
 * **saturation: float, optional**  
 The saturation limit, default 800.0
@@ -477,19 +474,19 @@ CIANNA.set_yolo_params(nb_box=0, nb_class=0, nb_param=0, max_nb_obj_per_image=0,
 ```
 
 * **nb_box: int, optional**  
-The number of boxes per output grid element. Each box is defined by a unique multi-dimensional size prior. Should not be zero.
+The number of boxes per output grid element. Each box is defined by a unique multi-dimensional size prior. Should not be zero.  
   > *Note A: This parameter should be considered mandatory. The default value of 0 is set so this function can be invoked for inference in a deployment mode. In such a case, the parameter value will be loaded from the save file.*
 * **nb_class: int, optional**  
-The number of possible classes for each detection. Can be 0.
+The number of possible classes for each detection. Can be 0.  
   > *Identical to note A*
 * **nb_param: int, optional**  
-The number of additional regression parameters for each detection. Can be 0.
+The number of additional regression parameters for each detection. Can be 0.  
   > *Identical to note A*
 * **max_nb_obj_per_image: int, optional**  
-The maximum number of objects per image in the training sample. Should not be 0.
+The maximum number of objects per image in the training sample. Should not be 0.  
   > *Identical to note A. This parameter has no impact on the number of boxes that can be predicted in a given image.*
 * **prior_w: array of float32, optional**  
-The width prior for each box. The array must contain nb_box elements. If this is the only prior array provided, the other prior arrays are considered identical for the identified number of input dimensions. This would automatically result in square/cubic priors.
+The width prior for each box. The array must contain nb_box elements. If this is the only prior array provided, the other prior arrays are considered identical for the identified number of input dimensions. This would automatically result in square/cubic priors.  
   > *Identical to note A*
 * **prior_h: array of float32, optional**  
 The height prior for each box. The array must contain nb_box elements.
@@ -499,25 +496,25 @@ The depth prior for each box. The array must contain nb_box elements.
 The scaling of the objectness error if no object is detected for each box prior. The array must contain nb_box elements. Default 0.2 for each box prior.  
   > *Note: This scaling should be inversely proportional to the density of objects of a given size regarding their distribution over the various size priors. The aim of this parameter is to balance the many updates toward an objectness target of 0 with the few informative updates toward a positive objectness target.*
 * **error_scales: array of float32, optional**  
-The relative scaling to use for each part of the YOLO loss. See CIANNA.set_error_scale() for default values.
+The relative scaling to use for each part of the YOLO loss. See CIANNA.set_error_scale() for default values.  
   > *Note: The proper scaling values are problem and architecture dependant.*
 * **slopes_and_maxes: 2D array of float32, optional**  
 The slope and saturation values for each sub-part of the YOLO activation function. See CIANNA.set_slopes_and_maxes() and CIANNA.set_sm_single().
 * **param_ind_scales: array of float32, optional**  
-The relative scaling to use for each additional regression parameter.
+The relative scaling to use for each additional regression parameter.  
   > *Note: These scalings help put the emphasis on some specific regression parameters. Default 1.0 for each parameter.
 * **IoU_limits: array of float32, optional**  
 Set various IoU and objectness limits that impact object association for training. See sub-elements descriptions and default values in CIANNA.set_IoU_limits().
 * **fit_parts: array of int, optional**  
 Define which parts of the loss to fit and how. See sub-elements descriptions and default values CIANNA.fit_parts().
 * **IoU_type: str, optional**  
-Set the type of IoU to use in the association process for training. Default GIoU.
+Set the type of IoU to use in the association process for training. Default GIoU.  
   > *Note: This parameter also impacts the objectness score as it is used as the target value for the best target/prediction match during training. Changing the training IoU association requires a change in the objectness thresholds used in any post-process selection.*
 * **strict_box_size: int, optional**  
-Set the strict box size association range in number of closest priors. The default is 0, which is equivalent to no strict association refinement.
+Set the strict box size association range in number of closest priors. The default is 0, which is equivalent to no strict association refinement.  
   > *Note: This process will compute the distance between each target and the box priors in the box-size multi-dimensional space. If the strict_box_size association is set, only the N boxes with the closest prior can be associated with the target in a given sub-grid element. The only moment this condition is circumvent is during the initial random startup association.*
 * **fit_dim: int, optional**  
-Manually set the number of dimensions to fit. Most of the time fit_dim is computed automatically given the provided priors.
+Manually set the number of dimensions to fit. Most of the time fit_dim is computed automatically given the provided priors.  
   > *Note: This parameter can be useful in cases where the objects always span over a full axis of the input but for which some class or regression parameter information lies in this dimension. Other situations might require a manual setup of fit dim (pretraining, etc.)*
 * **rand_startup: int, optional**  
 * **rand_prob_best_box_assoc: float, optional**  
