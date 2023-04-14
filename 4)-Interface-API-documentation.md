@@ -468,7 +468,7 @@ Create a string always equal to "YOLO".
 ***
 
 ```Python3 
-CIANNA.set_yolo_params(nb_box, nb_class, nb_param, max_nb_obj_per_image, prior_w=[...], prior_h=[...],
+CIANNA.set_yolo_params(nb_box=0, nb_class=0, nb_param=0, max_nb_obj_per_image=0, prior_w=[...], prior_h=[...],
                        prior_d=[...], prior_noobj_prob=[...], error_scales=[...], slopes_and_maxes=[...],
                        param_ind_scales=[...], IoU_limits=[...], fit_parts=[...], IoU_type="GIoU",
                        strict_box_size=0, fit_dim=0, rand_startup=0, rand_prob_best_box_assoc=None,
@@ -476,30 +476,51 @@ CIANNA.set_yolo_params(nb_box, nb_class, nb_param, max_nb_obj_per_image, prior_w
                        network=nb_networks-1)
 ```
 
-* **nb_box: int, optional**
-* **nb_class: int, optional**
-* **nb_param: int, optional**
-* **max_nb_obj_per_image: int, optional**
-* **prior_w: array of float32, optional**
-* **prior_h: array of float32, optional**
-* **prior_d: array of float32, optional**
-* **prior_noobj_prob: array of float32, optional**
-* **error_scales: array of float32, optional**
-* **slopes_and_maxes: 2D array of float32, optional**
-* **param_ind_sclaes: array of float32, optional**
-* **IoU_limits: array of float32, optional**
-* **fit_parts: array of int, optional**
-* **IoU_type: str, optional**
-* **strict_box_size: int, optional**
-* **fit_dim: int, optional**
-* **rand_startup: int, optional**
-* **rand_prob_best_box_assoc: float, optional**
-* **min_prior_forced_scaling: float, optional**
-* **class_softmax: int, optional**
-* **diff_flag: int, optional**
-* **error_type: str, optional**
-* **no_override: int, optional**
-* **network: int, optional**
+* **nb_box: int, optional**  
+The number of boxes per output grid element. Each box is defined by a unique multi-dimensional size prior. Should not be zero.
+  > *Note A: This parameter should be considered mandatory. The default value of 0 is set so this function can be invoked for inference in a deployment mode. In such a case, the parameter value will be loaded from the save file.*
+* **nb_class: int, optional**  
+The number of possible classes for each detection. Can be 0.
+  > *Identical to note A*
+* **nb_param: int, optional**  
+The number of additional regression parameters for each detection. Can be 0.
+  > *Identical to note A*
+* **max_nb_obj_per_image: int, optional**  
+The maximum number of objects per image in the training sample. Should not be 0.
+  > *Identical to note A. This parameter has no impact on the number of boxes that can be predicted in a given image.*
+* **prior_w: array of float32, optional**  
+The width prior for each box. The array must contain nb_box elements. If this is the only prior array provided, the other prior arrays are considered identical for the identified number of input dimensions. This would automatically result in square/cubic priors.
+  > *Identical to note A*
+* **prior_h: array of float32, optional**  
+The height prior for each box. The array must contain nb_box elements.
+* **prior_d: array of float32, optional**  
+The depth prior for each box. The array must contain nb_box elements.
+* **prior_noobj_prob: array of float32, optional**  
+The scaling of the objectness error if no object is detected for each box prior. The array must contain nb_box elements. Default 0.2 for each box prior.  
+  > *Note: This scaling should be inversely proportional to the density of objects of a given size regarding their distribution over the various size priors. The aim of this parameter is to balance the many updates toward an objectness target of 0 with the few informative updates toward a positive objectness target.*
+* **error_scales: array of float32, optional**  
+The relative scaling to use for each part of the YOLO loss. See CIANNA.set_error_scale() for default values.
+  > *Note: The proper scaling values are problem and architecture dependant.*
+* **slopes_and_maxes: 2D array of float32, optional**  
+The slope and saturation values for each sub-part of the YOLO activation function. See CIANNA.set_slopes_and_maxes() and CIANNA.set_sm_single()..
+* **param_ind_scales: array of float32, optional**  
+The relative scaling to use for each additional regression parameter.
+  > *Note: These scalings help put the emphasis on some specific regression parameters. Default 1.0 for each parameter.
+* **IoU_limits: array of float32, optional**  
+See CIANNA.set_IoU_limits().
+* **fit_parts: array of int, optional**  
+See CIANNA.fit_parts() for default values.
+* **IoU_type: str, optional**  
+* **strict_box_size: int, optional**  
+* **fit_dim: int, optional**  
+* **rand_startup: int, optional**  
+* **rand_prob_best_box_assoc: float, optional**  
+* **min_prior_forced_scaling: float, optional**  
+* **class_softmax: int, optional**  
+* **diff_flag: int, optional**  
+* **error_type: str, optional**  
+* **no_override: int, optional**  
+* **network: int, optional**  
 
 
 * **Return:** An integer value that corresponds to the required number of filters for the YOLO convolutional layer regarding the provided parameters (non-spatial dimension of the YOLO output).
