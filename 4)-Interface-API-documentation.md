@@ -1,4 +1,4 @@
-[Page under construction] This page lists all the functions present in the CIANNA Python interface. Up to date for V-0.9.3.2.  
+[Page under construction] This page lists all the functions present in the CIANNA Python interface. Up to date for V-0.9.3.3  
 
 All these functions are declared in the [src/python_module.c](https://github.com/Deyht/CIANNA/blob/CIANNA_dev/src/python_module.c) file, which should always be the ultimate reference for each sub-version of CIANNA. Default values specified in the API documentation are either set in the Python interface or in the corresponding low-level C function.
 
@@ -404,11 +404,11 @@ CIANNA.set_yolo_params(nb_box, nb_class, nb_param, max_nb_obj_per_image, prior_w
                        network=nb_networks-1)
 ```
 
-* **nb_box: int**
-* **nb_class: int**
-* **nb_param: int**
-* **max_nb_obj_per_image: int**
-* **prior_w: array of float32**
+* **nb_box: int, optional**
+* **nb_class: int, optional**
+* **nb_param: int, optional**
+* **max_nb_obj_per_image: int, optional**
+* **prior_w: array of float32, optional**
 * **prior_h: array of float32, optional**
 * **prior_d: array of float32, optional**
 * **prior_noobj_prob: array of float32, optional**
@@ -426,6 +426,7 @@ CIANNA.set_yolo_params(nb_box, nb_class, nb_param, max_nb_obj_per_image, prior_w
 * **class_softmax: int, optional**
 * **diff_flag: int, optional**
 * **error_type: str, optional**
+* **no_override: int, optional**
 * **network: int, optional**
 
 
