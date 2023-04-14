@@ -478,16 +478,16 @@ The number of boxes per output grid element. Each box is defined by a unique mul
   > *Note A: This parameter should be considered mandatory. The default value of 0 is set so this function can be invoked for inference in a deployment mode. In such a case, the parameter value will be loaded from the save file.*
 * **nb_class: int, optional**  
 The number of possible classes for each detection. Can be 0.  
-  > *Identical to note A*
+  > *See note A*
 * **nb_param: int, optional**  
 The number of additional regression parameters for each detection. Can be 0.  
-  > *Identical to note A*
+  > *See note A*
 * **max_nb_obj_per_image: int, optional**  
 The maximum number of objects per image in the training sample. Should not be 0.  
-  > *Identical to note A. This parameter has no impact on the number of boxes that can be predicted in a given image.*
+  > *See note A. This parameter has no impact on the number of boxes that can be predicted in a given image.*
 * **prior_w: array of float32, optional**  
 The width prior for each box. The array must contain nb_box elements. If this is the only prior array provided, the other prior arrays are considered identical for the identified number of input dimensions. This would automatically result in square/cubic priors.  
-  > *Identical to note A*
+  > *See note A*
 * **prior_h: array of float32, optional**  
 The height prior for each box. The array must contain nb_box elements.
 * **prior_d: array of float32, optional**  
@@ -512,15 +512,27 @@ Set the type of IoU to use in the association process for training. Default GIoU
   > *Note: This parameter also impacts the objectness score as it is used as the target value for the best target/prediction match during training. Changing the training IoU association requires a change in the objectness thresholds used in any post-process selection.*
 * **strict_box_size: int, optional**  
 Set the strict box size association range in number of closest priors. The default is 0, which is equivalent to no strict association refinement.  
-  > *Note: This process will compute the distance between each target and the box priors in the box-size multi-dimensional space. If the strict_box_size association is set, only the N boxes with the closest prior can be associated with the target in a given sub-grid element. The only moment this condition is circumvent is during the initial random startup association.*
+  > *Note: This process will compute the distance between each target and the box priors in the box-size multi-dimensional space. If the strict_box_size association is set, only the N boxes with the closest prior can be associated with the target in a given sub-grid element. The only moment this condition is circumvent is during the initial random startup association.  
+  > *Note B: This help prevents cases where all the objects are only detected by a small subset of the available priors because they were never close enough to be considered. This is especially useful for small priors and crowded contexts.*
 * **fit_dim: int, optional**  
 Manually set the number of dimensions to fit. Most of the time fit_dim is computed automatically given the provided priors.  
   > *Note: This parameter can be useful in cases where the objects always span over a full axis of the input but for which some class or regression parameter information lies in this dimension. Other situations might require a manual setup of fit dim (pretraining, etc.)*
 * **rand_startup: int, optional**  
+Set the number of iterations for which random association should be used.  
+  > *Note: This parameter helps to get all the boxes in a regime where they can detect something.  
+  > *See note B*
 * **rand_prob_best_box_assoc: float, optional**  
+Set the proportions of targets to be randomly selected to ignore the closest prediction and get associated with the box with the best theoretical prior instead (based on box-size distance).  
+  > *See note B*
 * **min_prior_forced_scaling: float, optional**  
+Set a scaling on the smallest prior size/surface/volume under which the target must be associated to the smallest prior.  
+  > *Note: For example, in 2D with the smallest prior set 12x12 and a min_scaling_forced_scaling set to 2.0, all targets with a surface smaller that 12x12x2 = 288 (approximately a 17x17 target square box) are forced to be associated with the smallest prior, regardless of their distance to any other prior in the list. This can be set independently or in addition to strict_box_size_association.*  
+  > *See note B*
 * **class_softmax: int, optional**  
+A flag to specify if the classification output should rely on independent sigmoid activation per class (default, 0), or if it should use softmax activation with ac ross-entropy loss for the classification part.  
+  > *Note: Using softmax classification has a strong impact on the classification loss scale, so it should be manually adjusted in error_scales.*
 * **diff_flag: int, optional**  
+
 * **error_type: str, optional**  
 * **no_override: int, optional**  
 * **network: int, optional**  
