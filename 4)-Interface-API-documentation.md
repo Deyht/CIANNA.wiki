@@ -308,7 +308,7 @@ The learning rate for all parameter updates. Correspond to the "starting" learni
 * **end_learning_rate: float, optional**  
 The "end" learning rate if a scheduler is set (default 0.0).
 * **control_interv: int, optional**  
-The frequency in a number of iterations (default 1) at which the inference is performed on the "VALID" dataset to compute the loss and eventually display the confusion matrix.
+The frequency in number of iterations (default 1) at which the inference is performed on the "VALID" dataset to compute the loss and eventually display the confusion matrix.
 * **momentum: float, optional**  
 The momentum for all parameter updates (default 0.0).
 * **lr_decay: float, optional**  
@@ -317,15 +317,22 @@ The scaling for the default exponential decay learning rate scheduler (default 0
 The weight decay rate for all weights updates (default 0). This value is scaled by the learning rate and is analog to an L2 regularization term added to the weights update rule at each layer (not added in the Loss).
 * **confmat: int, optional**  
 A flag to specify the confusion matrix display format. In all cases, the matrix is computed and displayed only on the "VALID" dataset based on the control interval setting. If set to 0 (default), the matrix is not computed. If set to 1, the full matrix is displayed in the terminal. If set to 2, only the per-class recall and precision and the global accuracy are displayed. If set to 3, only the global accuracy is displayed.
-  > *Note: A confusion matrix should always be computed on the "observational proportions" (class balance) on which the classifier is meant to be applied regardless of the training class balance. Per-class recall and precision are key tools to evaluate classification performance on "observational proportions" as they properly represent the prior information on the distribution of the examples over the various classes. The full display is also never normalized because real numbers of examples are mandatory to identify a lot of effects (small numbers, dilution, precision loss, etc.). Moreover, per line or per column normalization should be prohibited as it completely hide balancing dependencies. Finally, global accuracy should never be used as a single performance metric, just like the error value on valid or test datasets. Therefore, the confmat=3 option is only here to clear the output and ease the monitoring.*
+  > *Note: A confusion matrix should always be computed on the "observational proportions" (class balance) on which the classifier is meant to be applied regardless of the training class balance. Per-class recall and precision are key tools to evaluate classification performance on "observational proportions" as they properly represent the prior information on the distribution of the examples over the various classes. The full display is also never normalized because real numbers of examples are mandatory to identify a lot of effects (small numbers, dilution, precision loss, etc.). Moreover, per line or per column normalization should be prohibited as it completely hides balancing dependencies. Finally, global accuracy should never be used as a single performance metric, just like the error value on valid or test datasets. Therefore, the confmat=3 option is only here to clear the output and ease the monitoring.*
 * **save_every: int, optional**  
-
+The frequency in number of iterations at which the network model is saved to a file. In this function, the saving path is always ./net_save/, and the save name is formatted as net[network_id]_s[iter].dat
 * **save_bin: int, optional**  
+A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format. See CIANNA.load() for more details.
 * **network: int, optional**  
+A network id that starts from 0 (see init for details).
 * **shuffle_gpu: int, optional**  
+A flag to specify if the dataset should be moved to the host memory for shuffle (set to 0, default) or directly shuffled in GPU memory (set to 1). Only used if the compute method is set to "C_CUDA" with dynamic_load set to 0 (see CIANNA.init()).
 * **shuffle_every: int, optional**  
+The frequency in number of iterations at which the training dataset should be shuffled (default 1). The shuffle is performed before going through the iteration training.
 * **TC_scale_factor: float, optional**  
+The scaling to be applied to the loss when using mixed precision training with a datatype that has a smaller numerical range than FP32 (for now, only required for FP16C in CIANNA), default 1.0. See the dedicated Mixed Precision / Tensor core support in [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements).
+  > *Note: The scaling is applied to the output layer loss, the scaled gradient is propagated through the network, and the weight update correction is then downscaled accordingly. This allows propagation in a larger numerical range to prevent numerical overflow, while still performing updates of the proper scale. A too-low scaling will lose information, but a high scaling has no negative impact on information propagation unless an upper overflow occurs. This scaling is set in the training function so it can be refined/scheduled through multiple calls.*
 * **silent: int, optional**  
+Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.
 
 ***
 
