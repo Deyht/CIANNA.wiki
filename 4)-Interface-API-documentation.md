@@ -295,20 +295,33 @@ CIANNA.print_arch_tex(path, file_name, size=1, in_size=1, f_size=1, out_size=1, 
 Write the current network architecture in a latex formatted table (output file_name.tex) and compile it onto a .pdf. This function allows easy integration into papers/reports using a standard table format to help comparisons. The columns to use can be selected through keyword flags.
 
 * **path: string**  
+A path to the location of the .tex and .pdf files.
 * **file_name: string**  
+The name, without extension, to create the file_name.tex and file_name.pdf files.
 * **size:**  
+A flag to specify if the size column (number of filters or neurons) should be added to the table (default 1).
 * **in_size:**  
+A flag to specify if the input size column should be added to the table (default 1).
 * **f_size:**  
+A flag to specify if the filter-size column should be added to the table (default 1).
 * **out_size:**  
+A flag to specify if the output size column should be added to the table (default 1).
 * **stride:**  
+A flag to specify if the stride column should be added to the table (default 1).
 * **padding:**  
+A flag to specify if the padding column should be added to the table (default 1).
 * **in_padding:**  
+A flag to specify if the internal padding column should be added to the table (default 0).
 * **activation:**  
+A flag to specify if the activation column should be added to the table (default 0).
 * **bias:**  
+A flag to specify if the bias column should be added to the table (default 0).
 * **dropout:**  
+A flag to specify if the dropout column should be added to the table (default 0).
 * **param_count:**  
+A flag to specify if the parameters count column should be added to the table (default 0).
 * **network:**  
-
+A network id that starts from 0 (see init for details).
 ***
 
 
