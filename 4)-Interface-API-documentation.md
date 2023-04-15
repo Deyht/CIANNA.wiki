@@ -526,7 +526,7 @@ Set the proportions of targets to be randomly selected to ignore the closest pre
   > *See note B*
 * **min_prior_forced_scaling: float, optional**  
 Set a scaling on the smallest prior size/surface/volume under which the target must be associated to the smallest prior.  
-  > *Note: For example, in 2D with the smallest prior set 12x12 and a min_scaling_forced_scaling set to 2.0, all targets with a surface smaller that 12x12x2 = 288 (approximately a 17x17 target square box) are forced to be associated with the smallest prior, regardless of their distance to any other prior in the list. This can be set independently or in addition to strict_box_size_association.*  
+  > *Note: For example, in 2D with the smallest prior set 12x12 and a min_scaling_forced_scaling set to 2.0, all targets with a surface smaller than 12x12x2 = 288 (approximately a 17x17 target square box) are forced to be associated with the smallest prior, regardless of their distance to any other prior in the list. This can be set independently or in addition to strict_box_size_association.*  
   > *See note B*
 * **class_softmax: int, optional**  
 A flag to specify if the classification output should rely on independent sigmoid activation per class (default, 0), or if it should use softmax activation with ac ross-entropy loss for the classification part.  
