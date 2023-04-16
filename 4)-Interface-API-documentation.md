@@ -400,6 +400,17 @@ Flag for silent mode (default 0). When set to 1, disable all terminal outputs fo
 
 ***
 
+```Python3
+CIANNA.perf_eval(network=nb_networks-1)
+```
+
+Display a table with the numerical performance of each layer in micro-second for one input. Separated evaluation for forward and backprop performances. This function should be called after a CIANNA.train() or CIANNA.forward() function so it can measure compute time.
+
+> *Note: The displayed time is the average of up to 1000 performance evaluations per layer (separate counter for forward and backprop). The computing time is not updated after the 1000 measurements are reached.*
+
+* **network: int, optional**  
+A network id that starts from 0 (see init for details).
+
 ## Fine-tuned activation functions
 ***
 
