@@ -411,6 +411,8 @@ Display a table with the numerical performance of each layer in micro-second for
 * **network: int, optional**  
 A network id that starts from 0 (see init for details).
 
+***
+
 ## Fine-tuned activation functions
 ***
 
