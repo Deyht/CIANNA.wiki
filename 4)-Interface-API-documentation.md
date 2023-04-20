@@ -545,7 +545,9 @@ Set a scaling on the smallest prior size/surface/volume under which the target m
 A flag to specify if the classification output should rely on independent sigmoid activation per class (default, 0), or if it should use softmax activation with ac ross-entropy loss for the classification part.  
   > *Note: Using softmax classification has a strong impact on the classification loss scale, so it should be manually adjusted in error_scales.*
 * **diff_flag: int, optional**  
-
+A flag to specify if some targets are identified as difficult. If diff_flag is set to 1 (default 0), the target dimension must be increased by one to account for the per-object flagging.  
+  > *Note: A difficult object is only considered for positive reinforcement. If a prediction is both confident enough and overlaps sufficiently with the difficult target, then the prediction is updated according to the target. If the previous condition is not fulfilled, the difficult target just acts on "good but not best" matches. In IoU_limits, the user defines the two thresholds, one in objectness and the second one in IoU.*
+  > *Note: Flagging targets as difficult can have different meanings. In most cases, it is based on the fact that part of an object is visible, but assessing its class might be difficult. For cases where dynamic augmentation is used on input images, it might be interesting to flag as difficult the objects for which the surface is under a given threshold and or close to the edges. For example, the target boxes can be refined after augmentation regarding the fraction of their original surface that remains in the image: less than 25% the target is removed, between 25% and 50% the target is kept but flagged as difficult, and above 50% the target is kept. In practice, the difficult flagging is up to the user when constructing the training sample.*
 * **error_type: str, optional**  
 * **no_override: int, optional**  
 * **network: int, optional**  
