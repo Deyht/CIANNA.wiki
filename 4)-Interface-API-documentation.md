@@ -352,7 +352,7 @@ The momentum for all parameter updates (default 0.0).
 * **lr_decay: float, optional**  
 The scaling for the default exponential decay learning rate scheduler (default 0.0, off). The learning rate at a given iteration is computed as lr = (start_lr - end_lr) \* exp(-decay\*iter) + end_lr  
 * **weight_decay: float, optional**  
-The weight decay rate for all weights updates (default 0). This value is scaled by the learning rate and is analog to an L2 regularization term added to the weights update rule at each layer (not added in the Loss).
+The weight decay rate for all weights updates (default 0). This is analog to an L2 regularization term added to the weights update rule at each layer (not added in the Loss).
 * **confmat: int, optional**  
 A flag to specify the confusion matrix display format. In all cases, the matrix is computed and displayed only on the "VALID" dataset based on the control interval setting. If set to 0 (default), the matrix is not computed. If set to 1, the full matrix is displayed in the terminal. If set to 2, only the per-class recall and precision and the global accuracy are displayed. If set to 3, only the global accuracy is displayed.  
   >*Note: A confusion matrix should always be computed on the "observational proportions" (class balance) on which the classifier is meant to be applied regardless of the training class balance. Per-class recall and precision are key tools to evaluate classification performance on "observational proportions" as they properly represent the prior information on the distribution of the examples over the various classes. The full display is also never normalized because real numbers of examples are mandatory to identify a lot of effects (small numbers, dilution, precision loss, etc.). Moreover, per line or per column normalization should be prohibited as it completely hides balancing dependencies. Finally, global accuracy should never be used as a single performance metric, just like the error value on valid or test datasets. Therefore, the confmat=3 option is only here to clear the output and ease the monitoring.*
@@ -368,7 +368,7 @@ A flag to specify if the dataset should be moved to the host memory for shuffle 
 The frequency in number of iterations at which the training dataset should be shuffled (default 1). The shuffle is performed before going through the iteration training.
 * **TC_scale_factor: float, optional**  
 The scaling to be applied to the loss when using mixed precision training with a datatype that has a smaller numerical range than FP32 (for now, only required for FP16C in CIANNA), default 1.0. See the dedicated Mixed Precision / Tensor core support in [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements).  
-  >*Note: The scaling is applied to the output layer loss, the scaled gradient is propagated through the network, and the weight update correction is then downscaled accordingly. This allows propagation in a larger numerical range to prevent numerical overflow, while still performing updates of the proper scale. A too-low scaling will lose information, but a high scaling has no negative impact on information propagation unless an upper overflow occurs. This scaling is set in the training function so it can be refined/scheduled through multiple calls.*
+  >*Note: The scaling is applied to the output layer loss, the scaled gradient is propagated through the network, and the weight update correction is then downscaled accordingly. This allows propagation in a larger numerical range to prevent numerical overflow while still performing updates of the proper scale. A too-low scaling will lose information, but a high scaling has no negative impact on information propagation unless an upper overflow occurs. This scaling is set in the training function so it can be refined/scheduled through multiple calls.*
 * **silent: int, optional**  
 Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.
 
@@ -436,7 +436,6 @@ Create a string of the following format "RELU_S[saturation]_L[leaking]"
 The saturation limit, default 800.0
 * **leaking: float, optional**  
 The leaking factor, default 0.05
-
 * **Return:** A formatted string corresponding to a customized leaky-rely activation that can be used in various layer definition functions.
 
 ***
@@ -451,7 +450,6 @@ Create a string of the following format "LOGI_S[saturation]_B[beta]"
 The saturation limit, default 6.0
 * **beta: float, optional**  
 The beta parameter (slope of the sigmoid), default 1.0
-
 * **Return:** A formatted string corresponding to a logistic activation that can be used in various layer definition functions.
 
 ***
@@ -506,9 +504,9 @@ The number of additional regression parameters for each detection. Can be 0.
 The maximum number of objects per image in the training sample. Should not be 0.  
   >*See note A. This parameter has no impact on the number of boxes that can be predicted in a given image.*
 * **prior_w: array of float32, optional**  
-The width prior for each box. The array must contain nb_box elements. 
-  >*Note: If this is the only prior array provided, the other prior arrays are considered identical for the identified number of input dimensions. This would automatically result in square/cubic priors. Internally, any prior that is not set for a given dimension is in fact considered to be equal to one (up to 3D for now). This means that when training a 2D YOLO network the target should account for the third dimension with z_min = 0 and z_max = 1 for a target size of 1 in the third dimensions. If not set, some computations on the target size (IoU, length, surface, volume) will produce a 0 output, preventing the network to learn anything!*
-  >*See note A*
+The width prior for each box. The array must contain nb_box elements.  
+  >*Note: If this is the only prior array provided, the other prior arrays are considered identical for the identified number of input dimensions. This would automatically result in square/cubic priors. Internally, any prior that is not set for a given dimension is in fact considered to be equal to one (up to 3D for now). This means that when training a 2D YOLO network the target should account for the third dimension with z_min = 0 and z_max = 1 for a target size of 1 in the third dimensions. If not set, some computations on the target size (IoU, length, surface, volume) will produce a 0 output, preventing the network to learn anything!  
+See note A*
 * **prior_h: array of float32, optional**  
 The height prior for each box. The array must contain nb_box elements.
 * **prior_d: array of float32, optional**  
@@ -533,39 +531,38 @@ Set the type of IoU to use in the association process for training. Default GIoU
   >*Note: This parameter also impacts the objectness score as it is used as the target value for the best target/prediction match during training. Changing the training IoU association requires a change in the objectness thresholds used in any post-process selection.*
 * **strict_box_size: int, optional**  
 Set the strict box size association range in number of closest priors. The default is 0, which is equivalent to no strict association refinement.  
-  >*Note: This process will compute the distance between each target and the box priors in the box-size multi-dimensional space. If the strict_box_size association is set, only the N boxes with the closest prior can be associated with the target in a given sub-grid element. This condition is only circumvented during the initial random startup association.*  
-  >*Note B: This help prevents cases where all the objects are only detected by a small subset of the available priors because they were never close enough to be considered. This is especially useful for small priors and crowded contexts.*
+  >*Note: This process will compute the distance between each target and the box priors in the box-size multi-dimensional space. If the strict_box_size association is set, only the N boxes with the closest prior can be associated with the target in a given sub-grid element. This condition is only circumvented during the initial random startup association.  
+Note B: This help prevents cases where all the objects are only detected by a small subset of the available priors because they were never close enough to be considered. This is especially useful for small priors and crowded contexts.*
 * **fit_dim: int, optional**  
 Manually set the number of dimensions to fit. Most of the time, fit_dim is computed automatically given the provided priors.  
   >*Note: This parameter can be useful in cases where the objects always span over a full axis of the input but for which some class or regression parameter information lies in this dimension. Other situations might require a manual setup of fit dim (pretraining, etc.)*
 * **rand_startup: int, optional**  
 Set the number of iterations for which random association should be used.  
-  >*Note: This parameter helps to get all the boxes in a regime where they can detect something.*  
-  >*See note B*
+  >*Note: This parameter helps to get all the boxes in a regime where they can detect something.  
+See note B*
 * **rand_prob_best_box_assoc: float, optional**  
 Set the proportions of targets to be randomly selected to ignore the closest prediction and get associated with the box with the best theoretical prior instead (based on box-size distance).  
   >*See note B*
 * **min_prior_forced_scaling: float, optional**  
 Set a scaling on the smallest prior size/surface/volume under which the target must be associated to the smallest prior.  
-  >*Note: For example, in 2D with the smallest prior set 12x12 and a min_scaling_forced_scaling set to 2.0, all targets with a surface smaller than 12x12x2 = 288 (approximately a 17x17 target square box) are forced to be associated with the smallest prior, regardless of their distance to any other prior in the list. This can be set independently or in addition to strict_box_size_association.*  
-  >*See note B*
+  >*Note: For example, in 2D with the smallest prior set 12x12 and a min_scaling_forced_scaling set to 2.0, all targets with a surface smaller than 12x12x2 = 288 (approximately a 17x17 target square box) are forced to be associated with the smallest prior, regardless of their distance to any other prior in the list. This can be set independently or in addition to strict_box_size_association.  
+See note B*
 * **class_softmax: int, optional**  
 A flag to specify if the classification output should rely on independent sigmoid activation per class (default, 0), or if it should use softmax activation with ac ross-entropy loss for the classification part.  
   >*Note: Using softmax classification has a strong impact on the classification loss scale, so it should be manually adjusted in error_scales.*
 * **diff_flag: int, optional**  
 A flag to specify if some targets are identified as "difficult". If diff_flag is set to 1 (default 0), the target dimension must be increased by one to account for the per-object flagging.  
-  >*Note: A "difficult" object is only considered for positive reinforcement. If a prediction is both confident enough and overlaps sufficiently with the "difficult" target, then the prediction is updated according to the target. If the previous condition is not fulfilled, the "difficult" target just acts on "good but not best" matches. In IoU_limits, the user defines the two thresholds, one in objectness and the second one in IoU.*
-  >*Note: Flagging targets as "difficult" can have different meanings. In most cases, it is based on the fact that part of an object is visible, but assessing its class might be difficult. For cases where dynamic augmentation is used on input images, it might be interesting to flag as "difficult" the objects for which the surface is under a given threshold and or close to the edges. For example, the target boxes can be refined after augmentation regarding the fraction of their original surface that remains in the image: less than 25%, the target is removed; between 25% and 50%, the target is kept but flagged as "difficult"; and above 50%, the target is kept. In practice, the "difficult" flagging is up to the user when constructing the training sample.*
+  >*Note: A "difficult" object is only considered for positive reinforcement. If a prediction is both confident enough and overlaps sufficiently with the "difficult" target, then the prediction is updated according to the target. If the previous condition is not fulfilled, the "difficult" target just acts on "good but not best" matches. In IoU_limits, the user defines the two thresholds, one in objectness and the second one in IoU.  
+Note: Flagging targets as "difficult" can have different meanings. In most cases, it is based on the fact that part of an object is visible, but assessing its class might be difficult. For cases where dynamic augmentation is used on input images, it might be interesting to flag as "difficult" the objects for which the surface is under a given threshold and or close to the edges. For example, the target boxes can be refined after augmentation regarding the fraction of their original surface that remains in the image: less than 25%, the target is removed; between 25% and 50%, the target is kept but flagged as "difficult"; and above 50%, the target is kept. In practice, the "difficult" flagging is up to the user when constructing the training sample.*
 * **error_type: str, optional**  
-A flag to specify how the test/valid dataset error should be computed. If set to "natural" (default), predictions and targets are sorted by raw best-IoU criteria, and the best associations are used to compute the error. Only the good but not best criteria remain active in the objectness error computation. "Difficult" objects are not included in the error but still affect "Good but not best" matches. If set to "complete", all the "non-random" refined association processes are used to compute the error (strict size, smallest prior forcing, low prediction IoU best prior forcing, cascading loss thresholds), and "difficult" objects are included in the error computation. All the user-defined thresholds are identical to those used for training (if set up).
-  >*Note: All the available association refinement processes, cascading loss thresholds, and the "difficult" flagging all help YOLO networks to converge more efficiently and in a more balanced and stable way. However, these processes have the side effect of breaking the relative "monotonic" loss decrease that is expected. In practice, the association refinements mean that it is not always the current best prediction that gets associated with a given target, and the cascading loss and "difficult" flagging means that more and more elements get added to the loss as the network gets better to represent all the aspects of the detection/classification/characterization. Overall, it results in apparent periodic increases/oscillation in the apparent loss (hence cascading loss) that might be confused with problematic/over-training by an uninformed user. To circumvent this, the "natural" error display was implemented to **almost** restore the expected monotonic error display. Still, the "complete" error monitoring can be very useful to properly analyze the training loss dynamic regarding all the previously cited refinements and identify if the hyper-parameters must be adjusted.*
+A flag to specify how the test/valid dataset error should be computed. If set to "natural" (default), predictions and targets are sorted by raw best-IoU criteria, and the best associations are used to compute the error. Only the good but not best criteria remain active in the objectness error computation. "Difficult" objects are not included in the error but still affect "Good but not best" matches. If set to "complete", all the "non-random" refined association processes are used to compute the error (strict size, smallest prior forcing, low prediction IoU best prior forcing, cascading loss thresholds), and "difficult" objects are included in the error computation. All the user-defined thresholds are identical to those used for training (if set up).  
+  >*Note: All the available association refinement processes, cascading loss thresholds, and the "difficult" flagging all help YOLO networks to converge more efficiently and in a more balanced and stable way. However, these processes have the side effect of breaking the relative "monotonic" loss decrease that is expected. In practice, the association refinements mean that it is not always the current best prediction that gets associated with a given target, and the cascading loss and "difficult" flagging means that more and more elements get added to the loss as the network gets better to represent all the aspects of the detection/classification/characterization. Overall, it results in apparent periodic increases/oscillation in the apparent loss (hence cascading loss) that might be confused with problematic/over-training by an uninformed user. To circumvent this, the "natural" error display was implemented to almost restore the expected monotonic error display. Still, the "complete" error monitoring can be very useful to properly analyze the training loss dynamic regarding all the previously cited refinements and identify if the hyper-parameters must be adjusted.*
 * **no_override: int, optional**  
 A flag to specify how the YOLO parameters should be updated in case of a save file loading. If set to 0 (default), the loaded parameters will override the parameters set in the present CIANNA.set_yolo_param(). If set to 1, the saved parameters are ignored.  
   >*Note: Having some of the YOLO parameters written in the save files is useful for deployment without also having to provide a configuration file. Still, it might be interesting to be able to change some parameters or limits during training or when trying to train on a new task from a pre-trained network, hence the no override option.*
 * **network: int, optional**  
-A network id that starts from 0 (see init for details).  
-
-* **Return:** An integer value that corresponds to the required number of filters for the YOLO convolutional layer regarding the provided parameters (non-spatial dimension of the YOLO output).
+A network id that starts from 0 (see init for details).
+* **Return:** An integer value that corresponds to the required number of filters for the YOLO convolutional layer regarding the provided parameters (non-spatial dimension of the YOLO output).  
 
 ***
 
