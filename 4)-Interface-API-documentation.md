@@ -52,6 +52,7 @@ CIANNA.create_dataset(dataset, size, input, target, network=nb_networks-1, silen
 ```
 Create and initialize a dataset object, create the required low-level C arrays, and fill them using the provided Numpy arrays. The function handles data movement from host to GPU if needed based on parameters specified in the init function.  
 > *Note: The memory usage during the execution of this function is up to twice the size of the dataset. The Numpy arrays can be deleted after the function as it has been copied into low-level C arrays. If the compute method is "C_CUDA" and a mixed precision is set, the low-level C arrays will be of this type both on the host and on the GPU, reducing the memory requirements of the datasets.*  
+>
 > *Note 2: About the data layout format, it should always be a 2D Numpy array. For dense outputs, the input data layout is of the following format: [N_examples, output_neurons], with the fastest index on the right. For convolutional inputs, the format is: [N_examples, N_channels, Depth, Height, Width], with the last 4 dimensions flattened to form a 2D array of shape [N_examples, N_channels\*Depth\*Height\*Width]. This means that for a typical RGB image that follows the [Height, Width, N_channels], each channel must be flattened using row-major convention and append to the input one after the other to obtain the expected data layout.*
 
 * **dataset: str**  
@@ -379,6 +380,7 @@ CIANNA.forward(saving=1, drop_mode="AVG_MODEL", no_error=0, repeat=1, network=nb
 
 High-level interface to a custom inference and output saving procedure. This function will handle all the aspects of the inference on the current "TEST" dataset, including data movement, network forward loop, output saving etc.  
 > *Note: This function can be used to save the inference output on the validation dataset during training by initializing the "TEST" dataset object with the same content as "VALID". This function is often used to perform the end prediction of the underlying test dataset. When deploying a trained model, this is the function that allows inference on unlabelled data. For this, they must be filled in the "TEST" dataset object and associated with a zero-filled target of the appropriate dimension. This is noticeably the only function that allows selecting the behavior of the dropout between model averaging and MC-dropout.*  
+>
 > *Note 2: About the data layout format, it is like the dataset input, always a 2D array. For dense outputs, the output data layout is of the following format with the fastest index on the right: [N_examples, output_neurons]. For convolutional/pool outputs, the format is: [N_examples, N_channels, Depth, Height, Width], with the last 4 dimensions flattened to [N_examples, N_channels\*Depth\*Height\*Width].*
 
 * **saving: int, optional**  
@@ -484,8 +486,15 @@ CIANNA.set_yolo_params(nb_box=0, nb_class=0, nb_param=0, max_nb_obj_per_image=0,
                        network=nb_networks-1)
 ```
 
+Configure all the non-architectural parameters for a YOLO network. This function must be invoked before starting to declare/load the network architecture. The function returns the number of required filters for the YOLO output with the provided configuration.
+
+> *Note: This function is mandatory for any YOLO network to operate properly, but it can be called with no argument when deploying a saved YOLO network for inference only. Lots of parameters have automated default value that are context dependant (e.g., the default IoU_limits depends on the IoU_type). The output log should be looked at carefully for any doubt on which values were actually used by CIANNA.*  
+>
+> *Note 2: When using a YOLO network, the output size and the target size are different. The output is (N+1)-dimensional (whith N being the number of input dimensions), with the last dimension representing all the boxes parameters per output grid-element. In contrast, the target dimension that must be set in CIANNA.init() depends on the parameters with the following formula: [1+max_nb_obj_per_image\*(7+nb_param+diff)]. In practice, for all YOLO datasets, the provided target should be a 2D array with the number of lines equal to the number of images in the dataset, and each row representing all the boxes contained in a the corresponding image in the form of [Nb_box␣box_1_elements␣box_2_elements␣[box_..._elements]␣[0_fill]], with 0 filling to preserve a unique size for all images box list.
+For each box the elements are in the form of [box_class_int␣xmin␣ymin␣zmin␣xmax␣ymax␣zmax␣diff_flag]. The box_class element is an id starting from 1 to nb_class+1, always present even if nb_class=0. The 3D box coordinates are always mandatory regardless of the actual dimensionality of the problem (see priors setting for details), and then the diff_flag for each target is only here if the diff_flag keyword is set to 1.*
+
 * **nb_box: int, optional**  
-The number of boxes per output grid element. Each box is defined by a unique multi-dimensional size prior. Should not be zero.  
+The number of boxes per output grid element. Each box is defined by a unique multi-dimensional size prior. Should not be zero.
   >*Note A: This parameter should be considered mandatory. The default value of 0 is set so this function can be invoked for inference in a deployment mode. In such a case, the parameter value will be loaded from the save file.*
 * **nb_class: int, optional**  
 The number of possible classes for each detection. Can be 0.  
@@ -497,7 +506,8 @@ The number of additional regression parameters for each detection. Can be 0.
 The maximum number of objects per image in the training sample. Should not be 0.  
   >*See note A. This parameter has no impact on the number of boxes that can be predicted in a given image.*
 * **prior_w: array of float32, optional**  
-The width prior for each box. The array must contain nb_box elements. If this is the only prior array provided, the other prior arrays are considered identical for the identified number of input dimensions. This would automatically result in square/cubic priors.  
+The width prior for each box. The array must contain nb_box elements. 
+  >*Note: If this is the only prior array provided, the other prior arrays are considered identical for the identified number of input dimensions. This would automatically result in square/cubic priors. Internally, any prior that is not set for a given dimension is in fact considered to be equal to one (up to 3D for now). This means that when training a 2D YOLO network the target should account for the third dimension with z_min = 0 and z_max = 1 for a target size of 1 in the third dimensions. If not set, some computations on the target size (IoU, length, surface, volume) will produce a 0 output, preventing the network to learn anything!*
   >*See note A*
 * **prior_h: array of float32, optional**  
 The height prior for each box. The array must contain nb_box elements.
@@ -526,7 +536,7 @@ Set the strict box size association range in number of closest priors. The defau
   >*Note: This process will compute the distance between each target and the box priors in the box-size multi-dimensional space. If the strict_box_size association is set, only the N boxes with the closest prior can be associated with the target in a given sub-grid element. This condition is only circumvented during the initial random startup association.*  
   >*Note B: This help prevents cases where all the objects are only detected by a small subset of the available priors because they were never close enough to be considered. This is especially useful for small priors and crowded contexts.*
 * **fit_dim: int, optional**  
-Manually set the number of dimensions to fit. Most of the time fit_dim is computed automatically given the provided priors.  
+Manually set the number of dimensions to fit. Most of the time, fit_dim is computed automatically given the provided priors.  
   >*Note: This parameter can be useful in cases where the objects always span over a full axis of the input but for which some class or regression parameter information lies in this dimension. Other situations might require a manual setup of fit dim (pretraining, etc.)*
 * **rand_startup: int, optional**  
 Set the number of iterations for which random association should be used.  
