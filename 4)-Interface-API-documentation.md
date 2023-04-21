@@ -570,12 +570,22 @@ A network id that starts from 0 (see init for details).
 CIANNA.set_fit_parts(position=1, size=1, probability=1, objectness=1, classes=1, parameters=1)
 ```
 
-* **position: int, optional**
-* **size: int, optional**
-* **probability: int, optional**
-* **objectness: int, optional**
-* **classes: int, optional**
-* **parameters: int, optional**
+Use explicit keywords to create an array of integers formatted in the proper order to be given to the CIANNA.set_yolo_params() function with the "fit_parts" keyword.
+
+> *Note: For all parameters, there are 3 possible flags. 1: the corresponding loss part is fitted normally; 0: the corresponding loss part has a constant target corresponding to the center of the activation interval, -1: the corresponding loss part is not fitted at all, the resulting output is manually set to 0, but is, in fact, un-constrained internally.*
+
+* **position: int, optional**  
+A flag to specify how the position part of the YOLO loss should be computed (default 1).
+* **size: int, optional**  
+A flag to specify how the size part of the YOLO loss should be computed (default 1).
+* **probability: int, optional**  
+A flag to specify how the probability part of the YOLO loss should be computed (default 1).
+* **objectness: int, optional**  
+A flag to specify how the objectness part of the YOLO loss should be computed (default 1).
+* **classes: int, optional**  
+A flag to specify how the classification part of the YOLO loss should be computed (default 1).
+* **parameters: int, optional**  
+A flag to specify how the parameters regression part of the YOLO loss should be computed (default 1).
 
 ***
 
@@ -583,12 +593,20 @@ CIANNA.set_fit_parts(position=1, size=1, probability=1, objectness=1, classes=1,
 CIANNA.set_error_scales(position=2.0, size=2.0, probability=1.0, objectness=2.0, classes=1.0, parameters=1.0)
 ```
 
-* **position: float, optional**
-* **size: float, optional**
-* **probability: float, optional**
-* **objectness: float, optional**
-* **classes: float, optional**
-* **parameters: float, optional**
+Use explicit keywords to create an array of scaling values for each part of the YOLO loss in the proper order to be given to the CIANNA.set_yolo_params() function with the "error_scales" keyword.
+
+* **position: float, optional**  
+The scaling for the position part of the YOLO loss (default 2.0).
+* **size: float, optional**  
+The scaling for the size part of the YOLO loss (default 2.0).
+* **probability: float, optional**  
+The scaling for the probability part of the YOLO loss (default 1.0).
+* **objectness: float, optional**  
+The scaling for the objectness part of the YOLO loss (default 2.0).
+* **classes: float, optional**  
+The scaling for the classification part of the YOLO loss (default 1.0).
+* **parameters: float, optional**  
+The scaling for the parameters regression part of the YOLO loss (default 1.0).
 
 ***
 
@@ -597,30 +615,29 @@ CIANNA.set_IoU_limits(good_IoU_lim, low_IoU_best_box_assoc, min_prob_IoU_lim, mi
                       min_class_IoU_lim, min_param_IoU_lim, diff_IoU_lim, diff_obj_lim)
 ```
 
+Use explicit keywords to create an array of threshold values for the different association refinement processes in the proper order to be given to the CIANNA.set_yolo_params() function with the "IoU_limits" keyword.
+
+>*Note: Most of these parameters are part of what we call the "cascading loss" process. It refers to the fact that some of the box properties are not fitted until the prediction overlaps sufficiently with the target. This does not affect the position and size prediction, so the network can always improve in terms of raw detection. This help ensures that the network is capable of sufficiently identifying the object features in the image before trying to predict the corresponding class of the regression parameters. In most cases, this cascading loss process speeds up and stabilizes the training, but in some cases, it even improves the prediction results (especially for the regression parameters).*
+>
+>*Note 2: The IoU and objectness values are expressed regarding the chosen IoU association function in the CIANNA.set_yolo_params(). For example, IoU only spans from 0 to 1, while GIoU and DIoU are in the interval -1 to 1. This also affects objectness values, even if it always spans from 0 to 1. What can be considered a good prediction objectness-threshold depends on the IoU function. From this, it is natural that the default threshold values depend on the selected IoU function. Default values are provided for each parameter in the following order: IoU, GIoU, DIoU, DIoU2.*
+
 * **good_IoU_lim: float, optional**
-* **low_IoU_best_box_assoc: float, optional**
-* **min_prob_IoU_lim: float, optional**
-* **min_obj_IoU_lim: float, optional**
-* **min_class_IoU_lim: float, optional**
-* **min_param_IoU_lim: float, optional**
-* **diff_IoU_lim: float, optional**
-* **diff_obj_lim: float, optional**
-
-***
-
-```Python3
-CIANNA.set_slopes_and_maxes(position=[...], size=[...], probability=[...], 
-                            objectness=[...], classes=[...], parameters=[...])
-```
-
-* **good_IoU_lim: array of float32, optional**
-* **low_IoU_best_box_assoc: array of float32, optional**
-* **min_prob_IoU_lim: array of float32, optional**
-* **min_obj_IoU_lim: array of float32, optional**
-* **min_class_IoU_lim: array of float32, optional**
-* **min_param_IoU_lim: array of float32, optional**
-* **diff_IoU_lim: array of float32, optional**
-* **diff_obj_lim: array of float32, optional**
+IoU limit above which any prediction is considered good enough not to be a false detection. This results in no objectness penalty for a predicted box in case a better prediction has already been associated with the target that it tries to represent (default: 0.5, 0.4, 0.3, 0.3).
+* **low_IoU_best_box_assoc: float, optional**  
+IoU limit under which any prediction is too bad to be considered as a real detection by the network. In such a case, the target is simply associated with the best theoretical prior (or the best one if there are multiple identical priors) (default: 0.1, -0.5, -0.6, -0.5).
+* **min_prob_IoU_lim: float, optional**  
+IoU limit under which the probability part of the YOLO loss is not fitted (default: 0.0, -1.0, -1.0, -1.0. i.e., the cascading loss is off by default for this part).
+* **min_obj_IoU_lim: float, optional**  
+IoU limit under which the objectness part of the YOLO loss is not fitted (default: 0.0, -1.0, -1.0, -1.0. i.e., the cascading loss is off by default for this part).
+* **min_class_IoU_lim: float, optional**  
+IoU limit under which the classification part of the YOLO loss is not fitted (default: 0.2, -0.3, -0.5, -0.4).
+* **min_param_IoU_lim: float, optional**  
+IoU limit under which the parameters regression part of the YOLO loss is not fitted (default: 0.2, -0.3, -0.5, -0.4).
+* **diff_IoU_lim: float, optional**  
+IoU limit under which a prediction cannot be considered a match with a difficult object (default: 0.5, 0.4, 0.3, 0.3)
+* **diff_obj_lim: float, optional**  
+Objectness under which a prediction cannot be considered a match with a difficult object (default: 0.5, 0.4, 0.3, 0.3)
+>*Note: for "difficult" objects, the IoU and Objectness conditions are combined. Meaning that it must be both properly detected and confident enough in its own prediction. Still, the "good but not best" condition can apply to a "difficult" object, for example, a good prediction but with low confidence, or if multiple box priors properly detect the "difficult" object.*
 
 ***
 
@@ -628,8 +645,42 @@ CIANNA.set_slopes_and_maxes(position=[...], size=[...], probability=[...],
 CIANNA.set_sm_single(slope=1.0f, fmin, fmax)
 ```
 
-* **slope: float, optional**
-* **fmin: float, optional**
-* **fmax: float, optional**
+Use explicit keywords to create an array of one slope and two extremum values. This function can be used to set up any of the individual YOLO loss part in the CIANNA.set_slopes_and_maxes() function.
+
+* **slope: float, optional**  
+The slope applied to the corresponding network output before the activation function. The same factor scales the error gradient for propagation.
+* **fmin: float, optional**  
+The minimum value of the network output times the slope, before activation. This limit is also used to cap the corresponding target to reachable values. 
+* **fmax: float, optional**  
+The maximum value of the network output times the slope, before activation. This limit is also used to cap the corresponding target to reachable values. 
+
+***
+
+```Python3
+CIANNA.set_slopes_and_maxes(position=[...], size=[...], probability=[...], 
+                            objectness=[...], classes=[...], parameters=[...])
+```
+Use explicit keywords to create a 2D array of slopes and extremum values in the proper order to be given to the CIANNA.set_yolo_params() function with the "slopes_and_maxes" keyword. Each of the arguments of the present function can be filled with an array return by the CIANNA.set_sm_single function.
+
+
+* **position: array of float32, optional**  
+An array of one slope and two extremum values for the position activation. 
+  >*Note: The position is activated with a sigmoid, and the slope can be seen as the beta parameter. The result is the position as a fraction of the current grid element.*
+* **size: array of float32, optional**  
+An array of one slope and two extremum values for the size activation. 
+  >*Note: The size is computed with a linear activation, but the corresponding box size is obtained with the following formula: b_s = p_s\*exp(a), where b_s is the box size in one dimension, p_s is the prior size of the current box, and a is the activation of the neuron. The extremum values are used to cap the activation BEFORE the exponential.*
+* **probability: array of float32, optional**  
+An array of one slope and two extremum values for the probability activation. 
+  >*Note: The probability is computed with a sigmoid activation, and the slope can be seen as the beta parameter. This probability is independent of the IoU, so only represents the confidence of a given box of overlapping an object, not the quality of this intersection.*
+* **objectness: array of float32, optional**  
+An array of one slope and two extremum values for the objectness activation. 
+  >*Note: The objectness is computed with a sigmoid activation, and the slope can be seen as the beta parameter. This value depends on the IoU, so it is a combined score of the quality of the intersection between the prediction and the underlying target, with the probability of the prediction actually corresponding to a target.*
+* **classes: array of float32, optional**  
+An array of one slope and two extremum values for the classification activation. 
+  >*Note: The probability can either be computed with a sigmoid activation of a softmax depending on what was set in CIANNA.set_yolo_params(). This class score should be seen as conditional. Representing the predicted class of the detected object IF the box corresponds to an object. This means that for a box is a predicted objectness of zero, the class is unconstrained and can be high for a given class without any real meaning. In practice multiplying the class score with the objectness score to filter out the detection after inference works quite well as it mixes the probability of being an object, the quality of the box, and the confidence of the network in its classification.*
+* **parameters: array of float32, optional**  
+An array of one slope and two extremum values for the parameters regression activation.
+  >*Note: This is a full addition to the detection formalism. Each box can predict an arbitrary number of additional parameters in the form of a regression (e.g flux, angles, ellipsoid dimensions, ...). Note that these parameters are strongly affected by the corresponding cascading loss IoU limit, as they should not contribute to the loss until the object is already partly identified. Without cascading loss, trying to fit additional parameters might be too difficult/noisy for the network to learn anything.* 
+
 
 ***
