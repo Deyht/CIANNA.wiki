@@ -106,26 +106,24 @@ A network id that starts from 0 (see init for details).
 
 ## Layers creation
 ***
-
 ```Python3 
 CIANNA.dense(nb_neurons, activation="RELU", bias=None, prev_layer=nb_layers-1, drop_rate=0.0, 
              strict_size=0, init_fct="xavier", init_scaling=None, network=nb_networks-1)
 ```
 
 Create and initialize a layer object of type "dense". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.  
-> *Note: The layers are added to the network in a sequential way. If it is the first layer it assumes to be connected to the input, and if it is declared after another layer it will take this previous layer as its own input. This process also takes into account the type of successive layers. For example, setting a "dense" layer after a "conv" or a "pool" layer will automatically flatten the previous output to be used as input for the present "dense" layer. The last layer to be declared (or highest layer id) is assumed to be the output layer of the network.*
-
+> *Note: The layers are added to the network in a sequential way. If it is the first layer it assumes to be connected to the input, and if it is declared after another layer it will take this previous layer as its own input. This process also takes into account the type of successive layers. For example, setting a "dense" layer after a "conv" or a "pool" layer will automatically flatten the previous output to be used as input for the present "dense" layer. The last layer to be declared (or highest layer id) is assumed to be the output layer of the network.*  
 * **nb_neurons: str**  
 The number of neurons in the layer.
 * **activation: str, optional**  
-A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", or "SMAX".  
+A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", or "SMAX".
   >*Note: most of the activation types allow additional arguments in the string. For example, our ReLU implementation accepts a leaking parameter a saturation parameter. Using "RELU_S800.0_L0.05" (default) as activation corresponds to a saturation limit of 800.0 and a leaking factor of 0.05 below 0 and above the saturation value of the RELU. Dedicated functions that take keyword arguments and return the corresponding formatted string are described in [this](#Fine-tuned-activation-functions) section.*
 * **bias: float, optional**  
-Set the bias value to be added to the previous layer output. If not set, the default value depends on the selected activation function. 
+Set the bias value to be added to the previous layer output. If not set, the default value depends on the selected activation function.
 * **prev_layer: int, optional**  
 A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified considers it to be the last declared layer using nb_layers-1 as the default value.
 * **drop_rate: float, optional**  
-A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer.  
+A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer.
   >*Note: When using dropout weights averaging for inference, the layer checks the dropout value of the "previous" layer and scales its own weights accordingly.*
 * **strict_size: int, optional**  
 A flag for forcing the use of the specified number of neurons.  
@@ -133,9 +131,9 @@ A flag for forcing the use of the specified number of neurons.
   >* *Strict size is set to 0 (default)*
   >* *The compute method is set to "C_CUDA"*
   >* *A mixed precision type that supports Tensor Core acceleration is used*
-  >* *The specified number of neurons is a multiple of 8*  
-  
-  > *Then, when constructing the network architecture, the number of neurons will be automatically reduced by 1 so nb_neurons+1 is now a multiple of 8 in order to accommodate the bias. This automatic change ensures that all the operations have the right shape to use TC acceleration.  
+  >* *The specified number of neurons is a multiple of 8*
+  >
+  >*Then, when constructing the network architecture, the number of neurons will be automatically reduced by 1 so nb_neurons+1 is now a multiple of 8 in order to accommodate the bias. This automatic change ensures that all the operations have the right shape to use TC acceleration.  
 /!\ The strict size flag is mostly useful at the last layer, for which the number of neurons is an architectural constraint and should not be modified.*  
 * **init_fct: str, optional**  
 A formatted string that matches one of the available weight initialization types: "xavier" (default), "xavier_U", "lecun", "lecun_U", "normal", uniform". The "_U" denotes the uniform variation of named initializations that rely on a normal distribution by default. 
