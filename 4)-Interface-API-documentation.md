@@ -128,15 +128,6 @@ A layer id that starts from 0. Defines which layer output should be considered a
 A dropping rate, setting the chances of a neuron being manually set to 0 in the output of the current layer.  
   > *Note: When using dropout weights averaging for inference, the layer checks the dropout value of the "previous" layer and scales its own weights accordingly.*
 * **strict_size: int, optional**  
-A flag for forcing the use of the specified number of neurons.  
-  > *Note: By default, if the following conditions are fulfilled:*
-  > * *Strict size is set to 0 (default)*
-  > * *The compute method is set to "C_CUDA"*
-  > * *A mixed precision type that supports Tensor Core acceleration is used*
-  > * *The specified number of neurons is a multiple of 8*  
-  
-  > *Then, when constructing the network architecture, the number of neurons will be automatically reduced by 1 so nb_neurons+1 is now a multiple of 8 in order to accommodate the bias. This automatic change ensures that all the operations have the right shape to use TC acceleration.  
-/!\ The strict size flag is mostly useful at the last layer, for which the number of neurons is an architectural constraint and should not be modified.*  
 * **init_fct: str, optional**  
 A formatted string that matches one of the available weight initialization types: "xavier" (default), "xavier_U", "lecun", "lecun_U", "normal", uniform". The "_U" denotes the uniform variation of named initializations that rely on a normal distribution by default. 
 * **init_scaling: float, optional**  
