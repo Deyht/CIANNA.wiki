@@ -94,21 +94,21 @@ else:
 
 While it is possible to construct advanced training schemes with CIANNA, most of the time, a simple call to the train function should be enough:
 ```Python
-cnn.train(nb_iter=10, learning_rate=0.0004, momentum=0.9, confmat=1, save_every=0)
+cnn.train(nb_iter=20, learning_rate=0.01, momentum=0.9, confmat=1, save_every=0)
 ```
 The only mandatory parameters are the number of iterations to perform over the current "TRAIN" dataset and the learning rate.  
-For this classification example, the *momentum=0.9* parameter is very useful (default value to 0.0). The confmat parameter allows showing the confusion matrix (used for classification only) on the valid dataset at each control step (by default after each iteration over the training dataset). Finally, the *save_every* parameter defines how regularly (frequency in number of epochs) the network weights are saved into the *./net_save* directory.
+For this classification example, the *momentum=0.9* parameter is very useful (default value to 0.0). The confmat parameter allows showing the confusion matrix (used for classification only) on the valid dataset at each control step (by default after each iteration over the training dataset). Finally, the *save_every* parameter defines how regularly (frequency in number of iterations) the network weights are saved into the *./net_save* directory.
 
 
 &nbsp;
 
 ### Performing prediction
 
-Once the network is trained, a forward function can be called to perform prediction on a Test dataset or on any unlabelled dataset.
+Once the network is trained, a forward function can be called to perform prediction on the current "TEST" dataset.
 ```Python
 cnn.forward()
 ```
-Usually, this function does not require any parameter as it uses what was constructed as the "TEST" dataset. In order to perform prediction on unlabelled data, they must be stored in the TEST dataset and associated with a target NumPy array (that can be only zeros). In this context, the displayed "test set error" is irrelevant and does not impact the network inference.
+Usually, this function does not require any parameter as it uses what was constructed as the "TEST" dataset. In order to perform prediction on unlabelled data, they must be stored in the "TEST" dataset object and associated with a target NumPy array (that can be only zeros). In this context, the displayed "test set error" is irrelevant and does not impact the network inference.
 The forward function saves its prediction in the *fwd_res/* directory.
 
 &nbsp;
@@ -116,9 +116,9 @@ The forward function saves its prediction in the *fwd_res/* directory.
 ### Dynamic data loading
 
 Dynamic data loading serves different purposes: 
-   - Handling very large datasets that can not be loaded at once in the host memory
-   - Performing on-the-fly data augmentation (without saving all the resulting examples)
-   - Concurrently training the network on a batch of data while loading/augmenting the next one
+* Handling very large datasets that can not be loaded at once in the host memory
+* Performing on-the-fly data augmentation (without saving all the resulting examples)
+* Concurrently training the network on a batch of data while loading/augmenting the next one
 
 This type of behavior can be achieved using the CIANNA interface through batch dataset buffers that can then "swap" roles with the working batch dataset (no memory movement, just pointer update). An easy way to do so is to define an augmentation/loading function that generates the data and updates the buffer dataset:
 
@@ -130,9 +130,9 @@ def data_augm_fct(data_raw, targ_raw, augm_size):
     return
 ```
 
-In practice, this function could be any process (data loading, data modification, call to any advanced library, etc) in order to construct new data to train on. It is possible that in the near-future CIANNA will contain efficient augmentation routines that could be used at this moment on the host CPU, or on a secondary GPU (for large images).
+In practice, this function could be any process (data loading, data modification, call to any advanced library, etc.) in order to construct new data to train on. It is possible that in the near future, CIANNA will contain efficient augmentation routines that could be used at this moment on the host CPU or on a secondary GPU (for large images).
 
-A concurrent python thread can then be executed while the network trains on the previous batch of data:
+A concurrent Python thread can then be executed while the network trains on the previous batch of data:
 
 ```Python
 for k in range(0,20):
@@ -140,7 +140,7 @@ for k in range(0,20):
     t = Thread(target=data_augm_fct(data_train, target_train, 20000))
     t.start()
     
-    cnn.train(nb_epoch=2, learning_rate=0.0004, momentum=0.9, confmat=1, save_every=0, silent=1)
+    cnn.train(nb_iter=2, learning_rate=0.01, momentum=0.9, confmat=1, save_every=0, silent=1)
     
     t.join()
     	
@@ -157,16 +157,3 @@ For the dynamic loading version => [ex_script_dyn_load.py](https://github.com/De
 
 &nbsp;
 
-### What is missing here?
-
-This simple "How to use" example does not cover many of the capabilities of CIANNA, for example:
-- Default values for many parameters (Weight initialization, layers bias, normalization, ...)
-- Learning rate schedule
-- Dynamic data loading in GPU memory
-- Host memory footprint reduction
-- Prediction probability distribution with dropout
-- Mixed Precision / Tensor Core usage
-- Specific architecture capabilities (YOLO, GAN, ...)
-- ...
-
-Most of these aspects are (or will be) covered in the different pages of the Wiki.
