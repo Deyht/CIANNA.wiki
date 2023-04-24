@@ -1,17 +1,19 @@
-[Updated for CIANNA_dev branch]
+[Updated for CIANNA_dev branch, V-0.9.3.3]
 
-This page provides basic instructions on the use of the CIANNA Python interface. 
-_Please note that this does not represent the full capabilities of CIANNA._
+This page provides basic instructions on the use of the CIANNA Python interface.  
+_Please note that this does not represent the full capabilities of CIANNA._  
+For a full list and description of CIANNA high-level functions, go to [Interface API document](https://github.com/Deyht/CIANNA/wiki/4\)-Interface-API-documentation)
 
 This guide follows the example script => [ex_script.py](https://github.com/Deyht/CIANNA/blob/CIANNA_dev/ex_script.py) and provides details on most of the instructions.  
-Only copying code portions from this guide is unlikely to result in a working script.
+**/!\ Only copying code portions from this guide is unlikely to result in a working script.**  
+Use the full ex_script.py for a complete working example.
 
 ### Import CIANNA
-Depending on the [installation](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions), CIANNA can be imported directly with:
+Depending on the [installation](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions), CIANNA can be imported directly with the following:
 ```Python
 import CIANNA as cnn
 ```
-or after a path statement:
+or after a sys.path.insert() statement:
 ```Python
 import sys
 sys.path.insert(0,'/path/to/CIANNA/src/build/lib.linux-x86_64-X.X')
@@ -21,34 +23,25 @@ import CIANNA as cnn
 
 ### Initializing CIANNA
 
-The first step before calling any interface function is to call
+The first step before calling any interface function is to call:
 ```Python
 cnn.init(in_dim=i_ar([28,28]), in_nb_ch=1, out_dim=10, \
 		bias=0.1, b_size=24, comp_meth="C_CUDA", dynamic_load=1, mixed_precision="FP32C_FP32A")
 ```
 This function creates some necessary data structures and sets up all the network parameters that will constrain all the dataset and layers structure.
 The input dimension, the number of input channels, and the output dimension are mandatory. 
-The other parameters are optional (fall back to default values).
-   - *bias*: defines the bias value for the input layer
-   - *b_size*: defines the batch size.
-   - *comp_meth*: states the compute method to use.
-CUDA Only:
-   - *dynamic_load*: prevents all data to be stored on the GPU VRAM at once.
-   - *mixed_precision*: Specify the kind of mixed precision to use:
-      - [off, on, FP32C_FP32A, FP16C_FP32A, FP16C_FP16A, BF16C_FP32A, TF32C_FP32A] (see [gpu compatibility](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements))
-
-All parameters have default values (*bias=0.1*, *b_size=10*, *comp_meth="C_CUDA", ...*), but they should be changed for optimal training and performance regarding the use case and the available hardware. If no CUDA compatible GPU is available, change *comp_meth* value to *C_BLAS* (or *C_NAIV*).
-Detailed information about the other parameters are accessible in the appropriate Wiki pages (..., [requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements), [installation](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions)).
+The other parameters are optional and have default values (*bias=0.1*, *b_size=10*, *comp_meth="C_CUDA", ...*), but they should be changed for optimal training and performance regarding the use case and the available hardware. If no CUDA-compatible GPU is available, the value of comp_meth should be changed to "C_BLAS" (or "C_NAIV").
+Detailed information about the other parameters is accessible on the appropriate Wiki pages.
 
 &nbsp;
 
 ### Data format
 
-The python interface makes use of NumPy arrays. To be interpreted properly they need to be explicitly defined as dtype="float32" or as dtype="int" for some parameters.
+The Python interface makes use of NumPy arrays. To be interpreted properly, they need to be explicitly defined as dtype="float32" or dtype="int" depending on the parameter (specified for each parameter in the API documentation).
 Simple conversion functions (*f_ar*, *i_ar*) are used in the example script to improve code readability.
-The dataset arrays must be flattened as a single line per object using the C data ordering, channels must be dissociated (e.g for a single RGB image the input vector must be made of all the R pixels flattened, then all the G pixels, and finally all the B pixels). For images, the dimensions should be ordered as [depth][height][width] with continuous memory on the right index. No bias is required as it is automatically added by the framework based on the value specified in the *init_network* function.
+The dataset arrays must be flattened as a single line per object using the C data ordering, and channels must be dissociated (e.g for a single RGB image, the input vector must be made of all the R pixels flattened, then all the G pixels, and finally all the B pixels). For images, the dimensions should be ordered as [depth][height][width] with continuous memory on the right index. No bias is required as it is automatically added by the framework based on the configuration specified in the *init_network* function.
 
-For the example we provide properly formatted files in binary format corresponding to MNIST (an example image is 28x28 pixels), but ascii datafiles would work as well:
+For the example, we provide properly formatted files in a binary format corresponding to MNIST (an example image is 28x28 pixels), but ASCII-text data files would work as well:
 ```Python
 data = np.fromfile("mnist_dat/mnist_input.dat", dtype="float32")
 data = np.reshape(data, (80000,28*28))
@@ -57,23 +50,22 @@ target = np.reshape(target, (80000,10))
 ```
 Data are then split into Training (60000), Validation (10000), and Test (10000) datasets.
 
-From these data, properly formatted C tables can be created by the CIANNA framework using:
+From these data, properly formatted C tables can be created by the CIANNA framework using the following:
 ```Python
 cnn.create_dataset("TRAIN", size=60000, input=data_train, target=target_train)
 cnn.create_dataset("VALID", size=10000, input=data_valid, target=target_valid)
 cnn.create_dataset("TEST", size=10000, input=data_test, target=target_test)
 ```
 The NumPy arrays can be deleted after this point if they are not required anymore in order to save some RAM.  
-**Warning:** the CIANNA framework must have been initialized before any call to *create_dataset*!
+**Warning:** The CIANNA framework must have been initialized before any call to *create_dataset*!
 
 &nbsp;
 
 
 ### Constructing the network
 
-The appropriate input layer is automatically constructed from the dataset creation using the parameters provided in the *init_network* function. Successive layers can then be added in a sequential way (identical layers can be added in a loop).
-All layer types follow the same construction and share the maximum number of parameters for simplicity.
-The following code example constructs an enhanced version of an LeNet-5, which should be self explanatory:
+The appropriate input layer is automatically constructed from the dataset creation using the parameters provided in the *init_network* function. Successive layers can then be added in a sequential way (layers can be added in a loop if needed).
+The following code example constructs an enhanced version of a LeNet-5, which should be self-explanatory:
 ```Python
 cnn.conv(f_size=i_ar([5,5]), nb_filters=8, padding=i_ar([2,2]), activation="RELU")
 cnn.pool(p_size=i_ar([2,2]), p_type="MAX")
@@ -83,7 +75,7 @@ cnn.dense(nb_neurons=256, activation="RELU", drop_rate=0.5)
 cnn.dense(nb_neurons=128, activation="RELU", drop_rate=0.2)
 cnn.dense(nb_neurons=10, activation="SOFTMAX")
 ```
-**Warning**: This network can already be quite long to train on light systems without a GPU. In such a case, it can be lightened by using half the convolutional filters and half the number of neurons on each layer, still achieving ~98.5% accuracy in 10 epochs.
+**Warning**: This network can already be quite long to train on light systems without a GPU. In such a case, it can be lightened by using half the convolutional filters and half the number of neurons on each layer, still achieving ~99.3% accuracy in 20 epochs.  
 
 When loading a saved network, this step should be removed as it will automatically re-construct the saved network architecture.
 
@@ -100,14 +92,13 @@ else:
 
 ### Training the network
 
-While it is possible to construct advanced training schemes with CIANNA, most of the time a simple call to the train function should be enough:
+While it is possible to construct advanced training schemes with CIANNA, most of the time, a simple call to the train function should be enough:
 ```Python
-cnn.train(nb_epoch=10, learning_rate=0.0004, momentum=0.9, confmat=1, save_every=0)
+cnn.train(nb_iter=10, learning_rate=0.0004, momentum=0.9, confmat=1, save_every=0)
 ```
-The only mandatory parameters are the number of epochs and the learning rate.  
-For this classification example the *momentum=0.9* parameter is very useful (default value to 0.0). The confmat parameter allows showing the confusion matrix (used for classification only) on the valid dataset at each control step (by default after each epoch). Finally, the *save_every* parameter defines how regularly (frequency in number of epochs) the network weights are saved into the *./net_save* directory.
-  
-**Warning**: _In its present state, CIANNA sums the batch gradient contributions instead of averaging them. The consequence is that the weight updates scale with the batch size and the overall training dataset size. This is a deliberate design choice that does not have any consequence on training since it only corresponds to a linear scaling compared to an averaging. Still, users must be informed that they might have to adapt their learning rate if coming from other frameworks._
+The only mandatory parameters are the number of iterations to perform over the current "TRAIN" dataset and the learning rate.  
+For this classification example, the *momentum=0.9* parameter is very useful (default value to 0.0). The confmat parameter allows showing the confusion matrix (used for classification only) on the valid dataset at each control step (by default after each iteration over the training dataset). Finally, the *save_every* parameter defines how regularly (frequency in number of epochs) the network weights are saved into the *./net_save* directory.
+
 
 &nbsp;
 
