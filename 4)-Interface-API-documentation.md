@@ -502,15 +502,15 @@ The number of additional regression parameters for each detection. Can be 0.
   >*See note A*
 * **max_nb_obj_per_image: int, optional**  
 The maximum number of objects per image in the training sample. Should not be 0.  
-  >*See note A. This parameter has no impact on the number of boxes that can be predicted in a given image.*
+  >*See note A. This parameter does not impact the number of boxes that can be predicted in a given image.*
 * **prior_w: array of float32, optional**  
-The width prior for each box. The array must contain nb_box elements.  
-  >*Note: If this is the only prior array provided, the other prior arrays are considered identical for the identified number of input dimensions. This would automatically result in square/cubic priors. Internally, any prior that is not set for a given dimension is in fact considered to be equal to one (up to 3D for now). This means that when training a 2D YOLO network the target should account for the third dimension with z_min = 0 and z_max = 1 for a target size of 1 in the third dimensions. If not set, some computations on the target size (IoU, length, surface, volume) will produce a 0 output, preventing the network to learn anything!  
+The width prior for each box as a fraction of the input size in the corresponding dimension. The array must contain nb_box elements.  
+  >*Note: If this is the only prior array provided, the other prior arrays are considered identical for the identified number of input dimensions. This would automatically result in square/cubic priors. Internally, any prior that is not set for a given dimension is, in fact, considered to be equal to 1 pixel (up to 3D for now). This means that when training a 2D YOLO network, the target should account for the third dimension with z_min = 0 and z_max = 1 for a target size of 1 pixel in the third dimension. If not set, some computations on the target size (IoU, length, surface, volume) will produce a 0 output, preventing the network from learning anything!  
 See note A*
 * **prior_h: array of float32, optional**  
-The height prior for each box. The array must contain nb_box elements.
+The height prior for each box as a fraction of the input size in the corresponding dimension. The array must contain nb_box elements.
 * **prior_d: array of float32, optional**  
-The depth prior for each box. The array must contain nb_box elements.
+The depth prior for each box as a fraction of the input size in the corresponding dimension. The array must contain nb_box elements.
 * **prior_noobj_prob: array of float32, optional**  
 The scaling of the objectness error if no object is detected for each box prior. The array must contain nb_box elements. Default 0.2 for each box prior.  
   >*Note: This scaling should be inversely proportional to the density of objects of a given size regarding their distribution over the various size priors. The aim of this parameter is to balance the many updates toward an objectness target of 0 with the few informative updates toward a positive objectness target.*
