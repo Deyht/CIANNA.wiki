@@ -8,7 +8,7 @@ All these functions are declared in the [src/python_module.c](https://github.com
 
 ```Python3
 CIANNA.init(in_dim, in_nb_ch, out_dim, bias=0.1, b_size=8, comp_meth="C_CUDA", network=nb_networks-1,
-            dynamic_load=0, mixed_precision="off", inference_only=0, no_logo=0, adv_size=48)
+            dynamic_load=0, mixed_precision="off", inference_only=0, no_logo=0, adv_size=35)
 ```
 Create and initialize a network object with all the parameters that must be set before using any other function. The various dimensional parameters (input, in_nb_ch, out_dim, b_size) must be set in advance so CIANNA can construct properly sized arrays when calling dataset or layer construction functions.
 
