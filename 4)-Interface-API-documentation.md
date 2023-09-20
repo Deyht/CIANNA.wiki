@@ -255,7 +255,7 @@ CIANNA.save(file, network=nb_networks-1, bin=0)
 ```
 
 Save the network model in its current state in a file using customized ASCII or binary formats.  
-> *Note: The save file contains all the architectural information required to reload the network without any configuration file. The only exception is for YOLO networks, for which some dimensions and priors are not saved and need to be passed along with the network saving file.*
+> *Note: The save file contains all the architectural information required to reload the network without any configuration file.*
 
 * **file: str**  
 A path (with filename) to where to save the file. This function has no default path, in contrast with the saving scheme in CIANNA.train().
@@ -272,7 +272,7 @@ CIANNA.load(file, iteration, network=nb_networks-1, nb_layers=0, bin=0)
 ```
 
 Load a network model from a file using customized ASCII or binary formats.  
-> *Note: The save file contains all the architectural information required to load the network without any configuration file. The only exception is for YOLO networks, for which some dimensions and priors are not saved and need to be passed along with the network saving file.*
+> *Note: The save file contains all the architectural information required to load the network without any configuration file.*
 
 * **file: str**  
 A path to the location of the save file.
@@ -479,8 +479,8 @@ Create a string always equal to "YOLO".
 ***
 
 ```Python3 
-CIANNA.set_yolo_params(nb_box=0, nb_class=0, nb_param=0, max_nb_obj_per_image=0, prior_w=[...], prior_h=[...],
-                       prior_d=[...], prior_noobj_prob=[...], error_scales=[...], slopes_and_maxes=[...],
+CIANNA.set_yolo_params(nb_box=0, nb_class=0, nb_param=0, max_nb_obj_per_image=0, prior_size=[...],
+                       prior_noobj_prob=[...], error_scales=[...], slopes_and_maxes=[...],
                        param_ind_scales=[...], IoU_limits=[...], fit_parts=[...], IoU_type="GIoU",
                        strict_box_size=0, prior_dist_type="SIZE", fit_dim=0, rand_startup=0, rand_prob_best_box_assoc=None,
                        min_prior_forced_scaling=None, class_softmax=0, diff_flag=0, error_type="natural",
@@ -507,7 +507,7 @@ The number of additional regression parameters for each detection. Can be 0.
 The maximum number of objects per image in the training sample. Should not be 0.  
   >*See note A. This parameter does not impact the number of boxes predicted in a given image.*
 * **prior_size: N-D array of float32, optional**  
-The prior sizes in each dimension for each box as a fraction of the input size in the corresponding dimension. The array must contain nb_box elements. The array can be 1D, 2D, or 3D, and the missing dimensions will be filled automatically. The size definition as a fraction allows for easier conversion/use of a detection network trained on a given resolution to another.  
+The prior sizes in each dimension for each box in pixels in the corresponding dimension. The array must contain nb_box elements. The array can be 1D, 2D, or 3D, and the missing dimensions will be filled automatically.
   >*Note: If the dimensionality of this array is smaller than the input dimensionality, the priors are considered equal in all the dimensions. This would automatically result in square/cubic priors. Internally, any prior not set for a given dimension is set to 1 pixel (up to 3D for now). When training a 2D YOLO network, the target should account for the third dimension with z_min = 0 and z_max = 1 for a target size of 1 pixel in the third dimension. If not set, some computations on the target size (IoU, length, surface, volume) will produce a 0 output, preventing the network from learning anything!  
 See note A*
 * **prior_noobj_prob: array of float32, optional**  
