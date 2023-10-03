@@ -481,9 +481,10 @@ Create a string always equal to "YOLO".
 ```Python3 
 CIANNA.set_yolo_params(nb_box=0, nb_class=0, nb_param=0, max_nb_obj_per_image=0, prior_size=[...],
                        prior_noobj_prob=[...], error_scales=[...], slopes_and_maxes=[...],
-                       param_ind_scales=[...], IoU_limits=[...], fit_parts=[...], IoU_type="GIoU",
-                       strict_box_size=0, prior_dist_type="SIZE", fit_dim=0, rand_startup=0, rand_prob_best_box_assoc=None,
-                       min_prior_forced_scaling=None, class_softmax=0, diff_flag=0, error_type="natural",
+                       param_ind_scales=[...], IoU_limits=[...], fit_parts=[...], 
+                       IoU_type="GIoU", strict_box_size=0, prior_dist_type="SIZE", fit_dim=0, 
+                       rand_startup=0, rand_prob_best_box_assoc=0.0, rand_prob = 0.0,
+                       min_prior_forced_scaling=0.0, class_softmax=0, diff_flag=0, error_type="natural",
                        no_override=0, raw_output=0, network=nb_networks-1)
 ```
 
@@ -545,6 +546,9 @@ Set the number of iterations for which random association should be used.
 See note B*
 * **rand_prob_best_box_assoc: float, optional**  
 Set the proportions of targets to be randomly selected to ignore the closest prediction and get associated with the box with the best theoretical prior instead (based on box-size distance).  
+  >*See note B*
+* **rand_prob: float, optional**  
+Set the proportions of targets to be randomly selected to ignore the closest prediction and get associated with a random prior instead. This is equivalent to the "rand_startup" behavior, but only at a small rate during regular training.
   >*See note B*
 * **min_prior_forced_scaling: float, optional**  
 Set a scaling on the smallest prior size/surface/volume under which the target must be associated to the smallest prior.  
