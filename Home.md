@@ -13,6 +13,4 @@ Welcome to the CIANNA wiki!
 ### 5) [Performance benchmarks](https://github.com/Deyht/CIANNA/wiki/5\)-Performance-benchmarks)
 
 
-### [F.A.Q](https://github.com/Deyht/CIANNA/wiki/F.A.Q)
-
 ### [Publications](https://github.com/Deyht/CIANNA/wiki/Related-publications)
