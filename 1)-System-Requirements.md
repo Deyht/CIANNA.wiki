@@ -1,8 +1,10 @@
-[Updated for CIANNA_dev branch] System Requirements depend on the compute method in use:
+[Updated for pre-release beta V-0.9.3.4]  
+
+System Requirements depend on the compute method in use:
 
 ### C_NAIV
 Should work on any system compatible with a C compiler. Worked on every system we tried.  
-Despite the high portability of this method, it is very slow and should only be used for very light network architecture or for pedagogical purposes. Most of the NAIV functions support multi-threading using OpenMP.
+Despite the high portability of this method, it is very slow and should only be used for very light network architecture or pedagogical purposes. Most of the NAIV functions support multi-threading using OpenMP.
 
 
 &nbsp;
@@ -11,9 +13,9 @@ Despite the high portability of this method, it is very slow and should only be 
 ###  C_BLAS
 Rely on the OpenBLAS library, hence sharing the same requirements (check it [here](https://github.com/xianyi/OpenBLAS/)). Most of the non-BLAS functions support multi-threading using OpenMP. We recommend compiling OpenBLAS with the USE_OPENMP=1 flag for the best performance in CIANNA.
 
-Recent versions of OpenBLAS should support both the most recent Intel and AMD (including Zen) CPUs and also have support for ARM-based CPUs. Worked flawlessly on every system we tried:
+Recent versions of OpenBLAS should support both the most recent Intel and AMD (including Zen) CPUs and also have support for ARM-based CPUs. Worked flawlessly on every system we tried (non exhaustive list):
 - Consumer-grade: i7-3770k, i5-8500, Ryzen9 5900x (Zen 3), ... several dual and quad-core light Intel desktop CPUs 
-- Laptop consumer and pro-grade: i7-4700HQ, Xeon E-2176m, ...
+- Laptop consumer and pro-grade: i9-12900H, i7-4700HQ, Xeon E-2176m, ...
 - Workstation and server-grade (Mono and Bi-socket): Xeon (E-2620V2, 4110, 4116, 4214, 6130, ...)
 - Portable device: ARM Snapdragon 888, ...
 
@@ -22,19 +24,18 @@ Recent versions of OpenBLAS should support both the most recent Intel and AMD (i
 
 
 ### C_CUDA
-Presently, CIANNA only supports Nvidia GPUs exclusively through CUDA (an OpenACC and/or OpenCL support might come at some point, with no ETA). It also only uses a single GPU at a time, multi-GPU support will come in a near future (no ETA). 
+Presently, CIANNA only supports Nvidia GPUs exclusively through CUDA (we plan on adding a HIP version with no ETA). It also only uses a single GPU at a time, multi-GPU support might come at some point. However, note that for training, multiple GPUs can be used independently to explore the hyper-parameter space; and for inference, the predictions being independent, they can be split on any number of GPU in parallel. 
 
-The minimum CUDA version is set to 9.0 (Strongly recommend 10+, and the latest 12.0 is the best) since this is the first version to support the cuBLAS GemmEX operations (which is the same reason why Kepler GPU (sm_30 and sm_35) are not supported). The two main reasons for no older versions are:
+The minimum CUDA version is set to 9.0 since this is the first version to support the cuBLAS GemmEX operations (which is the same reason why Kepler GPU (sm_30 and sm_35) are not supported). We strongly recommend 10+, and the latest 12.2 is the best. The two main reasons for no older versions are:
 - Supporting both Tensor Cores capabilities AND older CUDA versions would require subsequent version-aware programming (already a substantial amount in the CUDA part of CIANNA) due to no guaranteed backward/forward compatibility in CUDA itself and between GPU generations.
-- Versions >= 10.0 have been strongly optimized for Deep Learning (CIANNA compiled with CUDA 9.2 is half the speed of 10.1 on a V100 GPU), and it would be even worse with older versions.
+- Versions >= 10.0 have been strongly optimized for Deep Learning (CIANNA compiled with CUDA 9.2 is half the speed of 10.1 on a V100 GPU), and it is even worse with older versions.
 
-We emphasize that this is solely a software version requirement and that CIANNA can run on a broad variety of Nvidia GPUs (Maxwell, Volta, Pascal, Turing, Ampere).  
+We emphasize that this is solely a software version requirement and that CIANNA can run on a broad variety of Nvidia GPUs (Maxwell, Volta, Pascal, Turing, Ampere, Ada Lovelace, Hopper (untested)).  
 We successfully used CIANNA on a wide variety of GPUs (almost-exhaustive list):  
-Quadro M1200, Quadro P2000m, Quadro P40, Quadro RTX 5000, Tesla T4, Tesla P100, Tesla V100, RTX A6000, RTX A5000, Titan X, Titan Xp, Titan RTX, RTX 2080, RTX 3090, RTX 4090, ...  
-(If you tested CIANNA on other GPUs, we would be happy to get feedback)
+Quadro M1200, Quadro P2000m, Quadro P40, Quadro RTX 5000, Tesla T4, Tesla P100, Tesla V100, RTX A6000, RTX A5000, RTX 6000 Ada, Titan X, Titan Xp, Titan RTX, RTX 2080, RTX 3090, RTX 4090, ...  
+(If you tested CIANNA on other GPUs, we would happily get feedback).
 
-We also observed that CIANNA can be strongly sensitive to the used CUDA version on more recent GPUs. See the example of CUDA 10.1 vs 11.1 on a Tesla V100 [here](https://github.com/Deyht/CIANNA/wiki/4\)-Performance-benchmarks). 
-If needed, be aware that several versions of CUDA can be installed on the same system as long as the most recent Nvidia driver is installed, recommended for experienced users only (e.g Driver 450.80 [Linux] can support up to CUDA 11.6 Update 1).
+*If needed, be aware that several versions of CUDA can be installed on the same system as long as the most recent Nvidia driver is installed. Recommended for experienced users only.*
 
 
 &nbsp;
