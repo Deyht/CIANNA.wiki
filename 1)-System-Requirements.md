@@ -41,42 +41,34 @@ Quadro M1200, Quadro P2000m, Quadro P40, Quadro RTX 5000, Tesla T4, Tesla P100, 
 &nbsp;
 
 
-**Mixed Precision / Tensor core support**
-[will be moved to a dedicated Wiki page]
+## Mixed Precision / Tensor core support
 
-Mixed precision is an approach to Neural Network training where most of the network data are stored in a low bit count data format [TF32 (19-bit), FP16 (16-bit), BF16 (16-bit)] with all computations made in this format but with a higher bit count [usually FP32 (32-bit)] accumulators. Master weights are usually kept as high precision, but a smaller precision version is used for computation (detailed information on [Nvidia website](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html). 
+Mixed precision is an approach to Neural Network training where most of the network data are stored in a low bit count data format [TF32 (19-bit), FP16 (16-bit), BF16 (16-bit)] with all computations made in this format but with a higher bit count accumulator [usually FP32 (32-bit)]. Master weights are usually kept as high precision with a high bit count, but a smaller precision version is used for computation (detailed information on [Nvidia website](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html)). 
 
-This allows to strongly **improve the memory bandwidth**, **reduce/halve VRAM usage**, **speed up computations** and use dedicated hardware **Tensor-cores (TC)** for low precision matrix multiplications. There are presently three types of Mixed-precision support depending on the GPU architecture generation:
-- **Old GPUs:** (Maxwell, and older) do not support anything other than FP32 compute. Maxwell is still compatible with CIANNA but without mixed precision.
+This allows to strongly **improve the memory bandwidth**, **reduce/halve VRAM usage**, **speed up computations**, and use dedicated hardware **Tensor-cores (TC)** for low precision matrix multiplications. There are presently three types of Mixed-precision support depending on the GPU architecture generation:
+- **Old GPUs:** (Maxwell, and older) do not support anything besides FP32 compute. Maxwell is still compatible with CIANNA but without mixed precision.
 - **Middle age GPUs:** (Pascal and some Maxwell Pro grade): do support FP16 compute but with very low computing performance (usually 1:64 of FP32 TFLOPS). (*Note 1*)
-- **GPUs with AI accelerators:** (Volta, Turing, Ampere) Those have been specialized for Deep Learning and Mixed precision with the addition of dedicated **Tensor Cores**. The gain of using CIANNA Mixed Precision with them will often be huge, but it will depend on the GPU Generation (also very sensitive to the CUDA version). (*Note 2*)
+- **GPUs with AI accelerators:** (Volta, Turing, Ampere, Ada Lovelace, Hopper) Those have been specialized for Deep Learning and Mixed precision with the addition of dedicated **Tensor Cores**. The gain of using CIANNA Mixed Precision with them will often be huge, but it will depend on the GPU Generation (also very sensitive to the CUDA version). (*Note 2*)
 
 Detailed CIANNA data type support per generation:
-   - Maxwell (no TC): FP32
-   - Pascal  (no TC): FP32, FP16.
-   - Volta   (TC-v1): FP32, FP16 with FP16 or FP32 acc.
-   - Turing  (TC-v2): FP32, FP16 with FP16 or FP32 acc.
-   - Ampere  (TC-v3): FP32, FP16 with FP16 or FP32 acc, BF16 with FP32 acc, TF32 with FP32 acc.
+   - Maxwell    (no TC): FP32
+   - Pascal     (no TC): FP32, FP16.
+   - Volta      (TC-v1): FP32, FP16 with FP16 or FP32 acc.
+   - Turing     (TC-v2): FP32, FP16 with FP16 or FP32 acc.
+   - Ampere     (TC-v3): FP32, FP16 with FP16 or FP32 acc, BF16 with FP32 acc, TF32 with FP32 ACC.
+   - Ada/Hopper (TC-v4): FP32, FP16 with FP16 or FP32 acc, BF16 with FP32 acc, TF32 with FP32 ACC (available FP8 but unsuported in CIANNA).
+
 
 CIANNA syntax detail in function *init_network* for argument *mixed_precision*: "*StoreComputeType*C_*AccumulatorType*A".
 For the sake of simplicity, two modes are overloaded with "off" and "on" corresponding to "FP32C_FP32A" and "FP16C_FP32A" respectively.  
-**Example:** "FP16C_FP32A" to store data in FP16 format and perform FP16 computation with FP32 accumulator.
+**Example:** "FP16C_FP32A" to store data in FP16 format and perform FP16 computation with FP32 accumulator. Classical FP32 inference can be performed on a network trained with Mixed-Precision since master weights are stored in FP32. (For best results, it is recommended to train with a low bit type that has the same numerical range as FP32, namely TF32 and BF16).
 
 &nbsp;
 
-*Note 1: Depending on what is limiting your neural network throughput, it might be possible that the gain in memory bandwidth is stronger and that CIANNA FP16 Mixed Precision is faster (for example, it is the case on a P2000 Mobile). Also, since it uses *roughly* half the GPU memory, some problems become easier to solve on light systems.*
+*Note 1: Depending on what is limiting your neural network throughput, it might be possible that the gain in memory bandwidth is stronger and that CIANNA FP16 Mixed Precision is faster (for example, it is the case on a P2000 Mobile). Also, since it uses *roughly* half the GPU memory, some problems become easier to solve on light systems.*  
 
-*Note 2: When using a recent version of CUDA (>=11.2) and an Ampere GPU, the default math computation for matrix operation will be the automated conversion to TF32 accelerated by the dedicated TC. Using CIANNA the default CUDA compute is an explicit pedantic FP32, and automated TF32 with TC acceleration is opt-in.*
+*Note 2: When using a recent version of CUDA (>=11.2) and an Ampere GPU, the default math computation for matrix operation will be the automated conversion to TF32 accelerated by the dedicated TC. Using CIANNA, the default CUDA compute is an explicit pedantic FP32, and automated TF32 with TC acceleration is opt-in.*  
 
-*Note 3: Turing generation introduces quantized data types (int8, int4, ...) for TC acceleration, but none of them is supported by CIANNA.*
+*Note 3: Turing generation introduces quantized data types (int8, int4, ...) for TC acceleration, but none of them is supported by CIANNA.*  
 
-&nbsp;
-
-
-**Last thoughts**
-
-Training Deep Neural Networks is a computationally heavy task due to the numerous examples and epochs that are usually required.  
-**But** the Neural Network architecture itself is very computationally efficient, meaning that the performance prediction using a trained network can be really fast. A typical workflow could be to train on server-grade systems but then perform the prediction on a local system where managing the data might be much easier.  
-
-Note that classical FP32 inference can be performed on a network trained with Mixed-Precision since master weights are stored in FP32. (For best results, it is recommended to train with a low bit type that has the same numerical range as FP32, namely TF32 and BF16).
-Also, GPU performances are strongly affected by the batch size parameter. While the exact value of this parameter can have substantial effects during the training process, it is very unlikely to change the result when performing prediction. Consequently, one can increase the batch size much higher when performing prediction on lighter systems to gain a significant speed-up.
+*Note 4: Hopper generation introduces the FP8 data type with TC acceleration, which can be used with FP16 or FP32 accumulators. This data type is also available for Ada Lovelace cards using a CUDA version 12.1 Update 1 or later. Unfortunatly, they require the use of the cuBLASLt API (CUDA >= 10.1, but still critical update in 12.2 Update 2) and are not available with the regular cuBLASXt API currently used in CIANNA.*
