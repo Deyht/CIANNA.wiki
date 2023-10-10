@@ -1,54 +1,53 @@
-[Updated for CIANNA_dev branch] 
+[Updated for pre-release beta V-0.9.3.4] 
 
-A full step-by-step installation guide of CIANNA and its dependencies from a fresh Ubuntu 20.04 is accessible here.
+A complete **step-by-step installation guide** of CIANNA and its dependencies from a fresh Ubuntu 20.04 is accessible [here](https://github.com/Deyht/CIANNA/wiki/Step-by-step-installation-guide-\(Ubuntu-20.04\)).
 
 #### Dependencies
 
 CIANNA is codded in C99 and requires at least a C compiler. Additionally, it supports several compute methods:
-- **C_NAIV**: No dependency, very simple CPU implementation (mainly for pedagogical purposes). Support basic multi-CPU with OpenMP.
+- **C_NAIV**: No dependency, straightforward CPU implementation (mainly for pedagogical purposes). Support basic multi-CPU with OpenMP.
 - **C_BLAS**: Require [OpenBLAS](https://github.com/xianyi/OpenBLAS), much more optimized multi-CPU implementation. Non-matrix operations can also be multi-threaded with OpenMP. An OpenMP installation for OpenBLAS is advised, **compilation with the USE_OPENMP=1 option**.
-- **C_CUDA**: (Recommended) Most efficient implementation relying on Nvidia GPUs. It should work on GPUs from Maxwell to Ampere architecture and can be compiled using CUDA 9.0 to [CUDA 12.0](https://developer.nvidia.com/cuda-downloads), the most recent being recommended.
+- **C_CUDA**: (Recommended) Most efficient implementation relying on Nvidia GPUs. It should work on GPUs from Maxwell to Ada Lovelace / Hopper architecture and can be compiled using CUDA 9.0 to [CUDA 12.0](https://developer.nvidia.com/cuda-downloads), the most recent being recommended.
 
 More details are provided on the [System Requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) wiki page.
 
-*Note: Please verify that you updated your PATH and LD\_LIBRARY\_PATH with the appropriate elements for OpenBLAS and CUDA before compiling CIANNA.*
+*Note: verify that you updated your PATH and LD\_LIBRARY\_PATH with the appropriate elements for OpenBLAS and CUDA before compiling CIANNA.*
 
 #### How to install and compile
 
 1. Clone the git repository
 
-2. Edit the shell script *compile.cp* to update the few paths regarding your own system
+2. Edit the shell script *compile.cp* to update the few paths regarding your system environment
    - Check the various paths (GCC, OpenBLAS, CUDA, ...)
 
    CUDA Only:
-   - Check all the references to cublas and nvcc
-
+   - Check all the references to **cublas** and **nvcc**
      Edit cuda_arg="...":
      - Update the -arch parameter to fit your GPU architecture (sm_35 and bellow are not supported)
      - Add -D CUDA_OLD if using CUDA < 11.1
-     - Add -D GEN_VOLTA (some Pascal cards, Volta and Turing) or -D GEN_AMPERE (Ampere only) for various mixed-precision type support
+     - Add -D GEN_VOLTA (some Pascal cards, Volta and Turing) or -D GEN_AMPERE (Ampere, Ada Lovelace and Hopper) for various mixed-precision type support
 
-3. Execute *compile.cp* to compile the source code.
+3. Use the *compile.cp* command with the appropriate arguments to compile the source code.
 Each of the following optional arguments adds support for a given compute method
-   - CUDA 	   : compile additional cuda files
+   - CUDA 	   : compile additional CUDA files
    - OPEN_MP   : add multi-thread for some operations (for C_NAIV and C_BLAS)
-   - BLAS 	   : add OpenBLAS gemm (mutli-threaded) operations
-   - PY_INTERF : build the Python interface at the end
+   - BLAS 	   : add OpenBLAS gemm (multi-threaded) operations
+   - PY_INTERF : build the Python interface at the end (need modifications described in step 5)
 
-   Multiple parameters can be used at the same time:
+   Multiple arguments can be used simultaneously:
    ```
    ./compile.cp CUDA OPEN_MP BLAS PY_INTERF
    ```
-   NB: These parameters ***allow*** the use of specific features; they do not ***enable*** it. For example, one can compile with all the parameters and choose to use CUDA or BLAS at execution time.
+   NB: These parameters ***allow*** the use of specific features; they do not ***enable*** it. For example, one can compile using all the arguments and choose to use CUDA or BLAS at execution time.
 
-4. The previous compilation script creates a *main* executable which is a simple example performing MNIST classification by default.
-The C interface works by editing *src/main.c* and recompiling with *compile.cp*.
+4. The previous compilation script creates a *main* executable, which is a simple example performing MNIST classification by default.
+The C interface works by editing *src/main.c* and re-compiling with *compile.cp*.
 
 #### Optional step
 
 5. Build the Python interface
 
-    **Python dependencies:** building the python interface requires to have *distutils* and *distutils-extra* packages installed. It also requires the NumPy library.
+	**Python dependencies:** building the python interface requires to have *distutils* and *distutils-extra* packages installed. It also requires the Numpy library.
 
     First, check if any **path or compile option** needs to be adapted for your need in *src/python_module_setup.py* (GCC, CUDA, OpenBLAS, ...).
 Then, the interface can be built automatically by adding the PY_INTERF argument to the *compile.cp* command (re-compile with all arguments), or manually by going into the *src* directory and executing:
@@ -62,7 +61,8 @@ Then, the interface can be built automatically by adding the PY_INTERF argument 
    sudo python3 python_module_setup.py install
    ```
 
-   The created Python interface module has no dependency with *main.c*. Any Python code invoking CIANNA can be written without requiring a new compilation.
+   The Python interface module has no dependency on *main.c*. Any Python code invoking CIANNA can be written without the need of a new compilation.  
 
+   To remove a system-wide install of CIANNA (e.g., to update to a new version), go to */usr/local/lib/pythonX.X/dist-packages/* (or the corresponding setuptools / distutils path for your distro), and delete any CIANNA related files/directories.
 
-
+&nbsp;
