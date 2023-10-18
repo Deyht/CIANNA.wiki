@@ -1,7 +1,15 @@
 
+The results on this page are significantly outdated. We plan on defining an explicit benchmark process based on the example scripts and providing a table of observed performance for a subset of systems.  
+
+The main performance-related ideas for CIANNA are:
+- On par with other widely adopted ANN frameworks for raw compute performances.
+- Takes a significant lead in cases where latency dominates the compute time (very small networks)
+- Scale well with batch size on small systems or CPU applications but can be slower than other frameworks for low batch size in training for this type of system.
+- Perfectly usable for real-time applications on light systems (e.g YOLO detection plugged on a camera feed at high framerate)
+
+
 ### Light individual system performance:
 
-In construction ...
 Some values are given in the [Step by step installation guide](https://github.com/Deyht/CIANNA/wiki/Step-by-step-installation-guide-\(Ubuntu-20.04\)).
 
 ### Heavy compute cluster node performance:
