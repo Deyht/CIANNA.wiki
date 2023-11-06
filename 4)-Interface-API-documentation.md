@@ -1,4 +1,4 @@
-[Page under construction] This page lists all the functions available in the CIANNA Python interface. Up to date for V-0.9.3.4  
+This page lists all the functions available in the CIANNA Python interface. Up to date for V-0.9.3.4  
 
 All these functions are declared in the [src/python_module.c](https://github.com/Deyht/CIANNA/blob/CIANNA_dev/src/python_module.c) file, which should always be the ultimate reference for each sub-version of CIANNA. Default values specified in the API documentation are either set in the Python interface or in the corresponding low-level C function.
 
