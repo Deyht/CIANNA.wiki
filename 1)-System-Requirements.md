@@ -71,4 +71,4 @@ For the sake of simplicity, two modes are overloaded with "off" and "on" corresp
 
 *Note 3: Turing generation introduces quantized data types (int8, int4, ...) for TC acceleration, but none of them is supported by CIANNA.*  
 
-*Note 4: Hopper generation introduces the FP8 data type with TC acceleration, which can be used with FP16 or FP32 accumulators. This data type is also available for Ada Lovelace cards using a CUDA version 12.1 Update 1 or later. Unfortunatly, they require the use of the cuBLASLt API (CUDA >= 10.1, but still critical update in 12.2 Update 2) and are not available with the regular cuBLASXt API currently used in CIANNA.*
+*Note 4: Hopper generation introduces the FP8 data type with TC acceleration, which can be used with FP16 or FP32 accumulators. This data type is also available for Ada Lovelace cards using a CUDA version 12.1 Update 1 or later. Unfortunatly, they require the use of the cuBLASLt API (CUDA >= 10.1, but still critical update in 12.2 Update 2) and are not available with the regular cuBLAS API currently used in CIANNA.*
