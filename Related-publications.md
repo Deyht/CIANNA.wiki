@@ -3,16 +3,16 @@ List of (known) papers that make use or directly refer to the CIANNA framework:
 
 &nbsp;
 
-- Kessler et al. (in prep.)
-SF2A-proceeding 2023 and paper in preparation.
-
 - Cornu et al. (in prep.)
-Adapting modern Deep Learning object detectors for large radio-astronomical datasets. II. MINERVA: Winning the SKA SDC2 using a generalized 3D-YOLO network.
+Galaxy detection with deep learning for radio-astronomical data. II. MINERVA: Winning the SKAO SDC2 using a 3D-YOLO-inspired source detection method.
 For submission to A&A, ...
 
 - Cornu et al. (in prep.)
-Adapting modern Deep Learning object detectors for large radio-astronomical datasets. I. An enhanced 2D-YOLO Network for SKA SDC1 data.
+Galaxy detection with deep learning for radio-astronomical data - I. A YOLO-inspired source detection method applied to SKAO SDC1
 For submission to A&A, ...
+
+- Kessler et al. (2023)
+SF2A-proceeding 2023, [2023sf2a.conf..303K](https://ui.adsabs.harvard.edu/abs/2023sf2a.conf..303K/abstract), and paper in preparation.
 
 - Hartley et al. (2023)
 SKA Science Data Challenge 2: analysis and results.
