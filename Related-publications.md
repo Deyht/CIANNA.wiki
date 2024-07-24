@@ -1,3 +1,5 @@
+[Up to date with V-1.0.0.0 release]
+
 List of (known) papers that make use or directly refer to the CIANNA framework:  
 (for suggestions regarding this list, contact me directly at david.cornu@observatoiredeparis.psl.eu)
 
@@ -7,9 +9,9 @@ List of (known) papers that make use or directly refer to the CIANNA framework:
 Galaxy detection with deep learning for radio-astronomical data. II. MINERVA: Winning the SKAO SDC2 using a 3D-YOLO-inspired source detection method.
 For submission to A&A, ...
 
-- Cornu et al. (in prep.)
-Galaxy detection with deep learning for radio-astronomical data - I. A YOLO-inspired source detection method applied to SKAO SDC1
-For submission to A&A, ...
+- Cornu et al. (2024)
+Galaxy detection with deep learning for radio-astronomical data - I. A new YOLO-inspired source detection method applied to the SKAO SDC1.
+Submitted to A&A, [arxiv:2402.05925](https://ui.adsabs.harvard.edu/link_gateway/2024arXiv240205925C/arxiv:2402.05925), **associated to CIANNA release 1.0.**
 
 - Kessler et al. (2023)
 SF2A-proceeding 2023, [2023sf2a.conf..303K](https://ui.adsabs.harvard.edu/abs/2023sf2a.conf..303K/abstract), and paper in preparation.
