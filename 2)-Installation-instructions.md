@@ -1,4 +1,4 @@
-[Updated for pre-release beta V-0.9.3.4] 
+[Up to date with V-1.0.0.0 release] 
 
 A complete **step-by-step installation guide** of CIANNA and its dependencies from a fresh Ubuntu 20.04 is accessible [here](https://github.com/Deyht/CIANNA/wiki/Step-by-step-installation-guide-\(Ubuntu-20.04\)).
 
@@ -29,25 +29,25 @@ More details are provided on the [System Requirements](https://github.com/Deyht/
 
 3. Use the *compile.cp* command with the appropriate arguments to compile the source code.
 Each of the following optional arguments adds support for a given compute method
-   - CUDA 	   : compile additional CUDA files
-   - OPEN_MP   : add multi-thread for some operations (for C_NAIV and C_BLAS)
-   - BLAS 	   : add OpenBLAS gemm (multi-threaded) operations
-   - PY_INTERF : build the Python interface at the end (need modifications described in step 5)
+   - CUDA: compile additional CUDA files
+   - OPEN_MP: add multi-thread for some operations (for C_NAIV and C_BLAS)
+   - BLAS: add OpenBLAS gemm (multi-threaded) operations
+   - PY_INTERF: build the Python interface at the end (need modifications described in step 5)
 
    Multiple arguments can be used simultaneously:
    ```
    ./compile.cp CUDA OPEN_MP BLAS PY_INTERF
    ```
-   NB: These parameters ***allow*** the use of specific features; they do not ***enable*** it. For example, one can compile using all the arguments and choose to use CUDA or BLAS at execution time.
+   NB: These parameters ***allow*** the use of specific features; they do not ***enable*** them. For example, one can compile using all the arguments and choose to use CUDA or BLAS at execution time.
 
-4. The previous compilation script creates a *main* executable, which is a simple example performing MNIST classification by default.
+4. The previous compilation script creates a *main* executable that trains a simple network to perform MNIST classification (note that it relies on data downloaded by the MNIST python example script).
 The C interface works by editing *src/main.c* and re-compiling with *compile.cp*.
 
 #### Optional step
 
 5. Build the Python interface
 
-	**Python dependencies:** building the python interface requires to have *distutils* and *distutils-extra* packages installed. It also requires the Numpy library.
+	**Python dependencies:** building the python interface requires to have the *setuptools* package installed. It also requires the Numpy library.
 
     First, check if any **path or compile option** needs to be adapted for your need in *src/python_module_setup.py* (GCC, CUDA, OpenBLAS, ...).
 Then, the interface can be built automatically by adding the PY_INTERF argument to the *compile.cp* command (re-compile with all arguments), or manually by going into the *src* directory and executing:
@@ -61,8 +61,8 @@ Then, the interface can be built automatically by adding the PY_INTERF argument 
    sudo python3 python_module_setup.py install
    ```
 
-   The Python interface module has no dependency on *main.c*. Any Python code invoking CIANNA can be written without the need of a new compilation.  
+   The Python interface module has no dependency on *main.c*. Any Python code invoking CIANNA can be written without a new compilation.  
 
-   To remove a system-wide install of CIANNA (e.g., to update to a new version), go to */usr/local/lib/pythonX.X/dist-packages/* (or the corresponding setuptools / distutils path for your distro), and delete any CIANNA related files/directories.
+   To remove a system-wide install of CIANNA (e.g., to update to a new version), go to */usr/local/lib/pythonX.X/dist-packages/* (or the corresponding setuptools path for your distro), and delete any CIANNA related files/directories.
 
 &nbsp;
