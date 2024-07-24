@@ -1,5 +1,6 @@
+[Up to date with V-1.0.0.0 release]
 
-The results on this page are significantly outdated. We plan on defining an explicit benchmark process based on the example scripts and providing a table of observed performance for a subset of systems.  
+
 
 The main performance-related ideas for CIANNA are:
 - On par with other widely adopted ANN frameworks for raw compute performances.
@@ -7,6 +8,8 @@ The main performance-related ideas for CIANNA are:
 - Scale well with batch size on small systems or CPU applications but can be slower than other frameworks for low batch size in training for this type of system.
 - Perfectly usable for real-time applications on light systems (e.g YOLO detection plugged on a camera feed at high framerate)
 
+
+*The following results are significantly outdated. We plan on defining an explicit benchmark process based on the example scripts that will be used to provide a table of observed performance for a subset of systems.*  
 
 ### Light individual system performance:
 
