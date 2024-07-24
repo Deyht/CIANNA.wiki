@@ -1,6 +1,6 @@
-[Updated for pre-release beta V-0.9.3.4]
+[Up to date with V-1.0.0.0 release]
 
-This page provides basic instructions on the use of the CIANNA Python interface.  
+This page provides basic instructions on how to use the CIANNA Python interface.  
 _Please note that this does not represent the full capabilities of CIANNA._  
 For a full list and description of CIANNA high-level functions, go to [Interface API document](https://github.com/Deyht/CIANNA/wiki/4\)-Interface-API-documentation)
 
@@ -38,8 +38,8 @@ Detailed information about the other parameters is accessible on the [API docume
 
 ### Data format
 
-**The Python interface makes use of NumPy arrays. To be interpreted properly, they need to be explicitly defined as dtype="float32" or dtype="int" depending on the parameter** (specified for each parameter in the API documentation).
-Simple conversion functions (*f_ar*, *i_ar*) are used in the example script to improve code readability.
+**The Python interface requires data to be handled as NumPy arrays. To be interpreted properly, they need to be explicitly defined as dtype="float32" or dtype="int" depending on the parameter** (specified for each parameter in the API documentation).
+The example script uses simple conversion functions (*f_ar*, *i_ar*) to improve code readability.
 The dataset arrays must be flattened as a single line per object using the C data ordering, and channels must be dissociated (e.g., for a single RGB image, the input vector must be made of all the R pixels flattened, then all the G pixels, and finally all the B pixels). For images, the dimensions should be ordered as [depth][height][width] with continuous memory on the right index. No bias is required as it is automatically added by the framework based on the configuration specified in the *init_network* function.
 
 For the example, we provide properly formatted files in a binary format corresponding to MNIST (an example image is 28x28 pixels), but ASCII-text data files would work as well:
@@ -57,7 +57,7 @@ cnn.create_dataset("TRAIN", size=60000, input=data_train, target=target_train)
 cnn.create_dataset("VALID", size=10000, input=data_valid, target=target_valid)
 cnn.create_dataset("TEST" , size=10000, input=data_test, target=target_test)
 ```
-The NumPy arrays can be deleted after this point if they are not required anymore in order to save some RAM.  
+After this point, the NumPy arrays can be deleted if they are no longer required to save some RAM.  
 **Warning:** The CIANNA framework must have been initialized before any call to *create_dataset*!
 
 &nbsp;
@@ -65,8 +65,8 @@ The NumPy arrays can be deleted after this point if they are not required anymor
 
 ### Network architecture
 
-The appropriate input layer is automatically constructed from the dataset creation using the parameters provided in the *init_network* function. Successive layers can then be added in a sequential way (layers can be added in a loop if needed).
-The following code example constructs an enhanced version of a LeNet-5, which should be self-explanatory:
+The appropriate input layer is automatically constructed from the dataset creation using the parameters provided in the *init_network* function. Successive layers can then be added sequentially.
+The following code example constructs an enhanced version of a LeNet-5 and parameters should be self-explanatory:
 ```Python
 cnn.conv(f_size=i_ar([5,5]), nb_filters=8 , padding=i_ar([2,2]), activation="RELU")
 cnn.pool(p_size=i_ar([2,2]), p_type="MAX")
@@ -89,7 +89,7 @@ else:
     [...]
 ```
 
-*After the network declaration or loading, the function *print_arch_tex* can be used to save a summary of the network architecture. The function produces a LaTex table (saved in a .tex file) and automatically compiles it into a pdf file (using pdflatex).*
+*After the network declaration or loading, the *print_arch_tex* function can be used to save a summary of the network architecture. The function produces a LaTex table (saved in a .tex file) and automatically compiles it into a pdf file (using pdflatex).*
 
 &nbsp;
 
@@ -99,8 +99,8 @@ While it is possible to construct advanced training schemes with CIANNA, a simpl
 ```Python
 cnn.train(nb_iter=20, learning_rate=0.004, momentum=0.8, confmat=1, save_every=0)
 ```
-The only mandatory parameters are the number of iterations to perform over the current "TRAIN" dataset and the learning rate. Detailed information about the other parameters is accessible on the [API documentation](https://github.com/Deyht/CIANNA/wiki/4\)-Interface-API-documentation) Wiki page.  
-For this classification example, the *momentum=0.9* parameter is very useful (default value to 0.0). The confmat parameter states that the confusion matrix (used for classification only) on the valid dataset must be displayed at each control step (by default after each iteration over the training dataset). Finally, the *save_every* parameter defines how regularly (frequency in number of iterations) the network weights are saved into the *./net_save* directory.
+The only mandatory parameters are the number of iterations over the current "TRAIN" dataset and the learning rate. Detailed information about the other parameters is accessible on the [API documentation](https://github.com/Deyht/CIANNA/wiki/4\)-Interface-API-documentation) Wiki page.  
+For this classification example, the *momentum=0.8* parameter is very useful (default value to 0.0). The confmat parameter states that the confusion matrix (used for classification only) on the valid dataset must be displayed at each control step (by default after each iteration over the training dataset). Finally, the *save_every* parameter defines how regularly (frequency in number of iterations) the network weights are saved into the *./net_save* directory.
 
 
 &nbsp;
@@ -111,7 +111,7 @@ Once the network is trained, a forward function can be called to perform predict
 ```Python
 cnn.forward()
 ```
-Usually, this function does not require any parameter as it uses what was constructed as the "TEST" dataset. In order to perform prediction on unlabelled data, they must be stored in the "TEST" dataset object and associated with a target NumPy array (that can be only zeros). In this context, the displayed "test set error" is irrelevant and does not impact the network inference.
+Usually, this function does not require any parameter as it uses what was constructed as the "TEST" dataset. To perform prediction on unlabelled data, they must be stored in the "TEST" dataset object and still associated with a target NumPy array (that can be only zeros). In this context, the displayed "test set error" is irrelevant and does not impact the network inference.
 The forward function saves its prediction in the *fwd_res/* directory.
 
 &nbsp;
@@ -123,7 +123,7 @@ Dynamic data loading serves different purposes:
 * Performing on-the-fly data augmentation (without saving all the resulting examples)
 * Concurrently training the network on a batch of data while loading/augmenting the next one
 
-This type of behavior can be achieved using the CIANNA interface through batch dataset buffers that can then "swap" roles with the working batch dataset (no memory movement, just pointer updates). An easy way to do so is to define an augmentation/loading function that generates the data and updates the buffer dataset:
+This behavior can be achieved using the CIANNA interface through batch dataset buffers that can then "swap" roles with the working batch dataset (no memory movement, just pointer updates). An easy way to do so is to define an augmentation/loading function that generates the data and updates the buffer dataset:
 
 ```Python
 def data_augm():
@@ -133,7 +133,7 @@ def data_augm():
     return
 ```
 
-In practice, this function could be any process (data loading, data modification, call to any advanced library, etc.) in order to construct new data to train on. A concurrent Python thread can then be executed while the network trains on the previous batch of data: 
+In practice, this function could be any process (data loading, data modification, call to any advanced library, etc.) that constructs new data to train on. A concurrent Python thread can then be executed while the network trains on the previous batch of data: 
 
 ```Python
 for k in range(0,40):
@@ -141,15 +141,15 @@ for k in range(0,40):
     t.start()
     
     cnn.train(nb_iter=1, learning_rate=0.004, momentum=0.8, control_interv=5 , confmat=1, shuffle_every=0, save_every=0)
-    #No shuffle needed when using dynamic loading that include a random selection
+    #No shuffle is needed when using dynamic loading that includes a random selection
     
     t.join()
     cnn.swap_data_buffers("TRAIN")
 ```
 
-After both the training and the data generation are finished, the batch dataset can be swapped. This process can be looped in order to achieve complete dynamic data loading. Depending on which process is the slowest, it can be useful to train the network on the working batch dataset more than once (but not too much in order to avoid local over-training).
+After training on one iteration and data generation of the next iteration are finished, the batch dataset can be swapped. This process can be looped to achieve complete dynamic data loading. Depending on which process is the slowest, it can be useful to train the network on the working batch dataset more than once (but not too much in order to avoid local over-training).
 
-*We plan to add home-brewed augmentation routines in CIANNA at some point that could facilitate this concurrent training and augmentation principle by using either the host CPU or a secondary GPU (for large images).*
+*In the future, we plan to add home-brewed augmentation routines in CIANNA that could facilitate this concurrent training and augmentation principle by using either the host CPU or a secondary GPU (for large images).*
 
 &nbsp;
 
