@@ -1,4 +1,7 @@
-This page lists all the functions available in the CIANNA Python interface. Up to date for V-0.9.3.4  
+[Up to date with V-1.0.0.0 release]
+
+**This page lists all the functions available in the CIANNA Python interface.**  
+As version updates go, we will provide direct links to versions of this page that correspond to the different version releases.
 
 All these functions are declared in the [src/python_module.c](https://github.com/Deyht/CIANNA/blob/CIANNA_dev/src/python_module.c) file, which should always be the ultimate reference for each sub-version of CIANNA. Default values specified in the API documentation are either set in the Python interface or in the corresponding low-level C function.
 
@@ -86,7 +89,7 @@ Flag for silent mode (default 0). When set to 1, disable all terminal outputs fo
 ***
 
 ```Python3 
-CIANNA.swap_data_buffers(dataset, nb_networks-1)
+CIANNA.swap_data_buffers(dataset, network=nb_networks-1)
 ```
 Swap the dataset properties and low-level array pointers between a dataset and its "buffer" version.  
 > *Note: The "DATA_buf" versions of the different datasets are used for parallelizing data loading or augmentation process and network training on a previously loaded dataset. Data are not moved; only the pointed location to "DATA" and "DATA_buf" are exchanged.* <pre>
