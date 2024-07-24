@@ -376,7 +376,7 @@ The frequency in number of iterations at which the training dataset should be sh
 The scaling to be applied to the loss when using mixed precision training with a datatype that has a smaller numerical range than FP32 (for now, only required for FP16C in CIANNA), default 1.0. See the dedicated Mixed Precision / Tensor core support in [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements).  
   >*Note: The scaling is applied to the output layer loss, the scaled gradient is propagated through the network, and the weight update correction is downscaled accordingly. This allows propagation in a larger numerical range to prevent numerical overflow while still performing updates of the proper scale. A too-low scaling will lose information, but a high scaling has no negative impact on information propagation unless an upper overflow occurs. This scaling is set in the training function to be refined/scheduled through multiple calls.*
 * **silent: int, optional**  
-Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.
+Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function. When set to 2, only the control steps produce outputs.
 
 ***
 
