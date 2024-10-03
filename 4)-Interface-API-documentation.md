@@ -486,7 +486,7 @@ CIANNA.set_yolo_params(nb_box=0, nb_class=0, nb_param=0, max_nb_obj_per_image=0,
                        prior_noobj_prob=[...], error_scales=[...], slopes_and_maxes=[...],
                        param_ind_scales=[...], IoU_limits=[...], fit_parts=[...], 
                        IoU_type="GIoU", strict_box_size=0, prior_dist_type="SIZE", fit_dim=0, 
-                       rand_startup=0, rand_prob_best_box_assoc=0.0, rand_prob = 0.0,
+                       rand_startup=64000, rand_prob_best_box_assoc=0.0, rand_prob = 0.0,
                        min_prior_forced_scaling=0.0, class_softmax=0, diff_flag=0, error_type="natural",
                        no_override=0, raw_output=0, network=nb_networks-1)
 ```
@@ -541,10 +541,10 @@ Set the strict box size association range in number of closest priors. The defau
 Defines how the target boxes should be compared to the prior values to identify the closest prior(s). If set to "SIZE" (default), it uses a 3D norm between the pixel sizes. If set to "IoU", it uses a zero-centered IoU between the boxes. If set to "OFFSET", it uses a 3D norm between the sizes in the offset space.
   >*Note: This parameter affects box comparison for strict_box_size and rand_prob_best_box_assoc.*
 * **fit_dim: int, optional**  
-Manually set the number of dimensions to fit. Most of the time, fit_dim is computed automatically given the provided priors.  
+Manually set the number of dimensions to fit. Most of the time, fit_dim is computed automatically based on the provided priors.  
   >*Note: This parameter can be useful in cases where the objects always span over a full axis of the input but for which some class or regression parameter information lies in this dimension. Other situations might require a manual setup of fit dim (pretraining, etc.)*
 * **rand_startup: int, optional**  
-Set the number of iterations for which random association should be used.  
+Set the number of iterations for which random association should be used. The default value is set to 64000.
   >*Note: This parameter helps to get all the boxes in a regime where they can detect something.  
 See note B*
 * **rand_prob_best_box_assoc: float, optional**  
