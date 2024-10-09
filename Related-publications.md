@@ -10,8 +10,8 @@ Galaxy detection with deep learning for radio-astronomical data. II. MINERVA: Wi
 For submission to A&A, ...
 
 - Cornu et al. (2024)
-Galaxy detection with deep learning for radio-astronomical data - I. A new YOLO-inspired source detection method applied to the SKAO SDC1.
-Submitted to A&A, [arxiv:2402.05925](https://ui.adsabs.harvard.edu/link_gateway/2024arXiv240205925C/arxiv:2402.05925), **associated to CIANNA release 1.0.**
+Galaxy detection with deep learning for radio-astronomical data - I. A new YOLO-inspired source detection method applied to the SKAO SDC1,
+[A&A, 690, A21](https://ui.adsabs.harvard.edu/link_gateway/2024arXiv240205925C/arxiv:2402.05925), **associated to CIANNA release 1.0.**
 
 - Kessler et al. (2023)
 SF2A-proceeding 2023, [2023sf2a.conf..303K](https://ui.adsabs.harvard.edu/abs/2023sf2a.conf..303K/abstract), and paper in preparation.
