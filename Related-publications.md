@@ -11,7 +11,7 @@ For submission to A&A, ...
 
 - Cornu et al. (2024)
 Galaxy detection with deep learning for radio-astronomical data - I. A new YOLO-inspired source detection method applied to the SKAO SDC1,
-[A&A, 690, A21](https://ui.adsabs.harvard.edu/link_gateway/2024arXiv240205925C/arxiv:2402.05925), **associated to CIANNA release 1.0.**
+[A&A, 690, A211](https://ui.adsabs.harvard.edu/abs/2024A%26A...690A.211C/abstract), **associated to CIANNA release 1.0.**
 
 - Kessler et al. (2023)
 SF2A-proceeding 2023, [2023sf2a.conf..303K](https://ui.adsabs.harvard.edu/abs/2023sf2a.conf..303K/abstract), and paper in preparation.
@@ -20,13 +20,13 @@ SF2A-proceeding 2023, [2023sf2a.conf..303K](https://ui.adsabs.harvard.edu/abs/20
 SKA Science Data Challenge 2: analysis and results.
 MNRAS, Volume 523, Issue 2, [10.1093/mnras/stad1375](https://ui.adsabs.harvard.edu/link_gateway/2023MNRAS.523.1967H/doi:10.1093/mnras/stad1375)
 
-- Cornu et al. (submitted, 2023)
+- Cornu et al. (2022)
 3D extinction mapping of the Milky Way using Convolutional Neural Networks: Presentation of the method and demonstration in the Carina Arm region.
-Submitted to A&A, [arXiv:2201.05571](https://ui.adsabs.harvard.edu/link_gateway/2022arXiv220105571C/arxiv:2201.05571)
+[arXiv:2201.05571](https://ui.adsabs.harvard.edu/link_gateway/2022arXiv220105571C/arxiv:2201.05571)
 
 - Cornu et al. (2021)
 A neural network-based methodology to select young stellar object candidates from IR surveys.
-[A&A, V.647, id.A116](https://ui.adsabs.harvard.edu/abs/2021A%26A...647A.116C/abstract)
+[A&A, 647, A116](https://ui.adsabs.harvard.edu/abs/2021A%26A...647A.116C/abstract)
 
 - Cornu et al. (2020)
 PhD Thesis: Modeling the 3D Milky Way using Machine Learning with Gaia and infrared surveys.
