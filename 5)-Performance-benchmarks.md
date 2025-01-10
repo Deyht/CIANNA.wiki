@@ -1,37 +1,95 @@
 [Up to date with V-1.0.0.0 release]
 
-
-
-The main performance-related ideas for CIANNA are:
+## Main performance-related observations regarding CIANNA:
 - On par with other widely adopted ANN frameworks for raw compute performances.
-- Takes a significant lead in cases where latency dominates the compute time (very small networks)
-- Scale well with batch size on small systems or CPU applications but can be slower than other frameworks for low batch size in training for this type of system.
-- Perfectly usable for real-time applications on light systems (e.g YOLO detection plugged on a camera feed at high framerate)
+- Takes a significant lead in latency-dominated workload (small networks)
+- Scale well with the batch size on small systems or when using the CPU compute method.
+- Perfectly usable for real-time applications on light systems (e.g YOLO detection plugged to a camera feed at a high framerate)
 
 
 *The following results are significantly outdated. We plan on defining an explicit benchmark process based on the example scripts that will be used to provide a table of observed performance for a subset of systems.*  
 
-### Light individual system performance:
+## Light individual system performance:
 
 Some values are given in the [Step by step installation guide](https://github.com/Deyht/CIANNA/wiki/Step-by-step-installation-guide-\(Ubuntu-20.04\)).
 
-### Heavy compute cluster node performance:
-**[WARNING: Old master branch values - end of 2020]**
+## Inference performance benchmarks (11/2024)
 
-**Node configuration:** bi-Xeon Silver 4214 CPU (2.2GHz) (total 24C/48T), 192 Go RAM, 3 x Tesla V100 (PCIe-32GB).  
-**Warning:** CIANNA presently supports solely mono-GPU acceleration.
+**Configuration:** Free Google Colab environment from November 2024, using an Nvidia T4 GPU (Turing, 2560 Cuda cores, 16 GB ram, estimated peak FP32:8.141 TFLOPS, and FP16: 65.13 TFLOPS). Run with CIANNA 1.0 and TensorFlow 2.71 using CUDA 12.2. All networks are evaluated for inference only, but most observations remain valid for training. Network architectures are provided at the end of the page. 
 
-The following benchmark was made using one Tesla V100 GPU, with a batch size of 256, using the following network architectures:
-- **LeNet-5+:** [I-28.28, C-8.5, C-16.5, P-2, D-1024d0.5, D-256d0.2, D-10]
-- **VGG16 light:** [I-28.28, C-64.5, C-128.3, P-2, C-128.1, C-256.3, C-256.1, C-512.3, P-2, 3x[C-256.1, C-512.3], C-256.1, D-4096d0.5, D-10]
-- **Dense MLP:** [I-28.28, 3x[4096d0.4], D-10]
+*Note: This environment is far from optimal for benchmarking as performance can vary significantly with rerun or as a function of the time of the day. It still offers a relatively reproducible configuration that is easily accessible for anyone to reproduce the benchmark. Each measure corresponds to the median of multiple runs to account for warmup and variability, and all tests have been done in a relatively short time window to minimize the variability of global load on Colab servers.*  
 
+![image](https://github.com/user-attachments/assets/a5e3b0d1-710f-405d-ab6a-eefbea555ae3)
 
-<img src="images/minerva_bench_lenet5.png" width="420">
+**Observations:**
+- CIANNA outperforms TF for small networks and small batch sizes (latency dominated), up to 3 times faster.
+- CIANNA is behind TF by 20% for larger networks with FP32 compute, but faster by 17% with FP16 compute.
+- CIANNA and TF scale similarly with input size
 
-<img src="images/minerva_bench_vgg16.png" width="420">
+## Architectures and data specifications
+**LeNet-5 like**  
+Run on MNIST with input size of 28x28
+```python
+cnn.conv(f_size=i_ar([5,5]), nb_filters=8 , padding=i_ar([2,2]), activation="RELU")
+cnn.pool(p_size=i_ar([2,2]), p_type="MAX")
+cnn.conv(f_size=i_ar([5,5]), nb_filters=16, padding=i_ar([2,2]), activation="RELU")
+cnn.pool(p_size=i_ar([2,2]), p_type="MAX")
+cnn.dense(nb_neurons=256, activation="RELU", drop_rate=0.5)
+cnn.dense(nb_neurons=128, activation="RELU", drop_rate=0.2)
+cnn.dense(nb_neurons=10, strict_size=1, activation="SMAX")
+```
 
-<img src="images/minerva_bench_dense_mlp.png" width="420">
+**Darknet-19 like**  
+Run on ImageNet with input size of 224x224 or 448x448.
+```python
+cnn.conv(f_size=i_ar([3,3]), nb_filters=32  , padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=4)
+cnn.pool(p_size=i_ar([2,2]), p_type="MAX")
 
+cnn.conv(f_size=i_ar([3,3]), nb_filters=64  , padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=8)
+cnn.pool(p_size=i_ar([2,2]), p_type="MAX")
+	
+cnn.conv(f_size=i_ar([3,3]), nb_filters=128 , padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=8)
+cnn.conv(f_size=i_ar([1,1]), nb_filters=64  , padding=i_ar([0,0]), activation="RELU")
+cnn.norm(group_size=8)
+cnn.conv(f_size=i_ar([3,3]), nb_filters=128 , padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=8)
+cnn.pool(p_size=i_ar([2,2]), p_type="MAX")
+	
+cnn.conv(f_size=i_ar([3,3]), nb_filters=256 , padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=16)
+cnn.conv(f_size=i_ar([1,1]), nb_filters=128 , padding=i_ar([0,0]), activation="RELU")
+cnn.norm(group_size=16)
+cnn.conv(f_size=i_ar([3,3]), nb_filters=256 , padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=16)
+cnn.pool(p_size=i_ar([2,2]), p_type="MAX")
+	
+cnn.conv(f_size=i_ar([3,3]), nb_filters=512 , padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=16)
+cnn.conv(f_size=i_ar([1,1]), nb_filters=256 , padding=i_ar([0,0]), activation="RELU")
+cnn.norm(group_size=16)
+cnn.conv(f_size=i_ar([3,3]), nb_filters=512 , padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=16)
+cnn.conv(f_size=i_ar([1,1]), nb_filters=256 , padding=i_ar([0,0]), activation="RELU")
+cnn.norm(group_size=16)
+cnn.conv(f_size=i_ar([3,3]), nb_filters=512 , padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=16)
+cnn.pool(p_size=i_ar([2,2]), p_type="MAX")
+	
+cnn.conv(f_size=i_ar([3,3]), nb_filters=1024, padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=32)
+cnn.conv(f_size=i_ar([1,1]), nb_filters=512 , padding=i_ar([0,0]), activation="RELU")
+cnn.norm(group_size=16)
+cnn.conv(f_size=i_ar([3,3]), nb_filters=1024, padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=32)
+cnn.conv(f_size=i_ar([1,1]), nb_filters=512 , padding=i_ar([0,0]), activation="RELU")
+cnn.norm(group_size=16)
+cnn.conv(f_size=i_ar([3,3]), nb_filters=1024, padding=i_ar([1,1]), activation="RELU")
+cnn.norm(group_size=32)
+cnn.conv(f_size=i_ar([1,1]), nb_filters=nb_class , padding=i_ar([0,0]), activation="LIN")
+cnn.pool(p_size=i_ar([1,1]), p_type="AVG", p_global=1, activation="SMAX")
+```
 
 
