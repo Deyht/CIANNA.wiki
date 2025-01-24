@@ -1,5 +1,7 @@
 [Up to date with V-1.0.0.0 release] 
 
+## Manual installation
+
 A complete **step-by-step installation guide** of CIANNA and its dependencies from a fresh Ubuntu 20.04 is accessible [here](https://github.com/Deyht/CIANNA/wiki/Step-by-step-installation-guide-\(Ubuntu-20.04\)).
 
 #### Dependencies
@@ -66,3 +68,25 @@ Then, the interface can be built automatically by adding the PY_INTERF argument 
    To remove a system-wide install of CIANNA (e.g., to update to a new version), go to */usr/local/lib/pythonX.X/dist-packages/* (or the corresponding setuptools path for your distro), and delete any CIANNA related files/directories.
 
 &nbsp;
+
+## Dockerfile installer
+
+We provide different Dockerfiles corresponding to the available compute methods (see [Dependencies](#dependencies)).  
+
+- CPU compute with pre-compiled OpenBLAS (lightest): [cianna-cpu.Dockerfile](https://github.com/Deyht/CIANNA/blob/CIANNA/cianna-cpu.Dockerfile)
+- CPU compute with locally-compiled OpenBLAS (medium): soon to come
+- GPU compute with CUDA (heavy): soon to come
+
+
+To use these file you first need Docker itselft. See [Docker installation](https://docs.docker.com/engine/install/).
+
+To start the installation through one of the dockerfile, use:
+
+```shell
+docker build -f cianna-cpu.Dockerfile -t cianna-cpu:1.0
+```
+
+To run the installed docker, use:
+```shell
+docker run -it --init cianna-cpu:1.0
+```
