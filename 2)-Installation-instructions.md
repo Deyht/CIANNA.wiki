@@ -74,7 +74,7 @@ Then, the interface can be built automatically by adding the PY_INTERF argument 
 We provide different Dockerfiles corresponding to the available compute methods (see [Dependencies](#dependencies)).  
 
 - CPU compute with pre-compiled OpenBLAS (lightest): [cianna-cpu-precompiled-openblas.Dockerfile](https://github.com/Deyht/CIANNA/blob/CIANNA/cianna-cpu-precompiled-openblas.Dockerfile)
-- CPU compute with locally-compiled OpenBLAS (medium): soon to come
+- CPU compute with locally-compiled OpenBLAS (medium): [cianna-cpu-local-openblas.Dockerfile](https://github.com/Deyht/CIANNA/blob/CIANNA/cianna-cpu-local-openblas.Dockerfile)
 - GPU compute with CUDA (heavy): soon to come
 
 
