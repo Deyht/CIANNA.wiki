@@ -28,7 +28,7 @@ Recent OpenBLAS versions should support the most recent Intel, AMD (including Ze
 ### C_CUDA
 Presently, CIANNA only supports Nvidia GPUs exclusively through CUDA (we plan on adding a HIP version with no ETA). It also only uses one GPU at a time; multi-GPU support might come at some point (again, no ETA). However, for training, multiple GPUs can be used independently to explore the hyper-parameter space. For inference, the predictions being independent, items can be split on any number of GPUs in parallel. 
 
-The minimum CUDA version is set to 9.0 since this is the first version to support the cuBLAS GemmEX operations (which also explains why Kepler GPU (sm_30 and sm_35) are not supported). We strongly recommend 10+, and the latest is usually the best (currently 12.5). The two main reasons for no older versions are:
+The minimum CUDA version is set to 9.0 since this is the first version to support the cuBLAS GemmEX operations (which also explains why Kepler GPU (sm_30 and sm_35) are not supported). We strongly recommend 10+, and the latest is usually the best (currently 12.8). The two main reasons for no older versions are:
 - Supporting both Tensor Cores capabilities AND older CUDA versions would require subsequent version-aware programming (already a substantial amount in the CUDA part of CIANNA) due to no guaranteed backward/forward compatibility in CUDA itself and between GPU generations.
 - Versions >= 10.0 have been strongly optimized for Deep Learning (CIANNA compiled with CUDA 9.2 is half the speed of 10.1 on a V100 GPU), and it is even worse with older versions.
 
