@@ -7,8 +7,6 @@
 - Perfectly usable for real-time applications on light systems (e.g YOLO detection plugged to a camera feed at a high framerate)
 
 
-*The following results are significantly outdated. We plan on defining an explicit benchmark process based on the example scripts that will be used to provide a table of observed performance for a subset of systems.*  
-
 ## Light individual system performance:
 
 Some values are given in the [Step by step installation guide](https://github.com/Deyht/CIANNA/wiki/Step-by-step-installation-guide-\(Ubuntu-20.04\)).
