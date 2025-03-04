@@ -5,10 +5,46 @@ As version updates go, we will provide direct links to versions of this page tha
 
 All these functions are declared in the [src/python_module.c](https://github.com/Deyht/CIANNA/blob/CIANNA_dev/src/python_module.c) file, which should always be the ultimate reference for each sub-version of CIANNA. Default values specified in the API documentation are either set in the Python interface or in the corresponding low-level C function.
 
+## Table of content
+* [Initialization](#initialization)  
+  * [init()](#fct_init)
+* [Dataset management](#dataset-management)
+  * [create_dataset()](#fct_create_dataset)
+  * [delete_dataset()](#fct_delete_dataset)
+  * [swap_data_buffers()](#fct_swap_data_buffers)
+* [Layers creation](#layers-creation)
+  * [dense()](#fct_dense)
+  * [conv()](#fct_conv)
+  * [pool()](#fct_pool)
+  * [norm()](#fct_norm)
+* [Model saving/loading](#model-savingloading)
+  * [save()](#fct_save)
+  * [load()](#fct_load)
+  * [print_arch_tex()](#fct_print_arch_tex)
+* [Network training/inference](#network-traininginference)
+  * [train()](#fct_train)
+  * [forward()](#fct_forward)
+  * [perf_eval()](#fct_perf_eval)
+* [Fine-tuned activation functions](#fine-tuned-activation-functions)
+  * [linear()](#fct_linear)
+  * [relu()](#fct_relu)
+  * [logistic()](#fct_logistic)
+  * [softmax()](#fct_softmax)
+  * [YOLO()](#fct_yolo)
+* [YOLO-related functions](#yolo-related-functions)
+  * [set_yolo_params()](#fct_set_yolo_params)
+  * [set_fit_parts()](#fct_set_fit_parts)
+  * [set_error_scales()](#fct_set_error_scales)
+  * [set_IoU_limits()](#fct_set_IoU_limits)
+  * [set_sm_single()](#fct_set_sm_single)
+  * [set_slopes_and_maxes](#fct_set_slopes_and_maxes)
+
 ***
 ## Initialization
-***
 
+
+<a name="fct_init"></a>
+***
 ```Python3
 CIANNA.init(in_dim, in_nb_ch, out_dim, bias=0.1, b_size=8, comp_meth="C_CUDA", network=nb_networks-1,
             dynamic_load=0, mixed_precision="off", inference_only=0, no_logo=0, adv_size=35)
@@ -50,8 +86,9 @@ Set the width of the iter advance monitoring in the terminal (number of characte
 
 ***
 ## Dataset management
-***
 
+<a name="fct_create_dataset"></a>
+***
 ```Python3 
 CIANNA.create_dataset(dataset, size, input, target, network=nb_networks-1, silent=0)
 ```
@@ -73,8 +110,8 @@ A network id that starts from 0 (see init for details).
 * **silent: int, optional**  
 Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.
 
+<a name="fct_delete_dataset"></a>
 ***
-
 ```Python3 
 CIANNA.delete_dataset(dataset, network=nb_networks-1, silent=0)
 ```
@@ -88,8 +125,9 @@ A network id that starts from 0 (see init for details).
 * **silent: int, optional**  
 Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.
 
-***
 
+<a name="fct_swap_data_buffers"></a>
+***
 ```Python3 
 CIANNA.swap_data_buffers(dataset, network=nb_networks-1)
 ```
@@ -111,6 +149,8 @@ A network id that starts from 0 (see init for details).
 ***
 
 ## Layers creation
+
+<a name="fct_dense"></a>
 ***
 ```Python3 
 CIANNA.dense(nb_neurons, activation="RELU", bias=None, prev_layer=nb_layers-1, drop_rate=0.0, 
@@ -148,8 +188,8 @@ A scaling factor, only used if the init_fct has been set to "normal" or "uniform
 * **network: int, optional**  
 A network id that starts from 0 (see init for details).
 
+<a name="fct_conv"></a>
 ***
-
 ```Python3 
 CIANNA.conv(f_size=[...], nb_filters, stride=[...], padding=[...], int_padding=[...], activation="RELU", 
             bias=None, prev_layer=nb_layers-1, input_shape=[...], drop_rate=0.0, init_fct="xavier", 
@@ -191,8 +231,8 @@ A scaling factor, only used if the init_fct has been set to "normal" or "uniform
 A network id that starts from 0 (see init for details).
 
 
+<a name="fct_pool"></a>
 ***
-
 ```Python3 
 CIANNA.pool(p_size=[...], stride=[...], padding=[...], prev_layer=nb_layers-1, drop_rate=0.0,
             p_type="MAX", activation="LIN", p_global=0, network=nb_networks-1)
@@ -223,8 +263,8 @@ A flag to set up global pooling. When set to 1, override p_size, stride, and pad
 * **network: int, optional**  
 A network id that starts from 0 (see init for details).
 
+<a name="fct_norm"></a>
 ***
-
 ```Python3 
 CIANNA.norm(normalization, activation="LIN", prev_layer=nb_layers-1, group_size=8, set_off=0, network=nb_networks-1)
 ```
@@ -249,12 +289,12 @@ A network id that starts from 0 (see init for details).
 
 ***
 
-
 ## Model saving/loading
-***
 
 > *Note: The save format is subject to changes to accommodate new functionalities and performance issues. There is no guaranteed forward or backward compatibility. The patch note specifies if the save format was changed for each version. Specifically, save files from V-0.9.3.4 and after are incompatible with previous versions. Some format conversion tools might be provided at some point for major version changes to avoid retraining networks that would benefit from performance updates with the latest versions.*
 
+***
+<a name="fct_save"></a>
 ```Python3 
 CIANNA.save(file, network=nb_networks-1, bin=0)
 ```
@@ -270,8 +310,8 @@ A network id that starts from 0 (see init for details).
 A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format.  
   >*Note: The binary format should be preferred in most cases since the resulting files are smaller and faster to load. However, both formats are subject to changes regarding the version of CIANNA. Having a save file in ASCII would allow manual conversion of the file to account for format version updates. The ASCII format can also be useful to perform on-the-fly light changes (e.g. activation limits, drop_rate, etc.) to a saved model without retraining it from scratch. For a given version of CIANNA, it should always be possible to convert from one format to the other by chaining a CIANNA.read() and a CIANNA.save() function with different format flags.*
 
+<a name="fct_load"></a>
 ***
-
 ```Python3 
 CIANNA.load(file, iteration, network=nb_networks-1, nb_layers=0, bin=0)
 ```
@@ -292,8 +332,8 @@ The number of layers to load from the saved model. When set to 0 (default), nega
 * **bin: int, optional**  
 A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format. See CIANNA.load() for more details.
 
+<a name="fct_print_arch_tex"></a>
 ***
-
 ```Python3 
 CIANNA.print_arch_tex(path, file_name, size=1, in_size=1, f_size=1, out_size=1, stride=1, padding=1, 
                       in_padding=0, activation=0, bias=0, dropout=0, param_count=0, network=nb_networks-1)
@@ -334,8 +374,9 @@ A network id that starts from 0 (see init for details).
 
 
 ## Network training/inference
-***
 
+<a name="fct_train"></a>
+***
 ```Python3 
 CIANNA.train(nb_iter, learning_rate, end_learning_rate=0.0, control_interv=1, momentum=0.0, lr_decay=0.0,
              weight_decay=0.0, confmat=0, save_every=0, save_bin=0, network=nb_networks-1, shuffle_gpu=0,
@@ -380,8 +421,8 @@ The scaling to be applied to the loss when using mixed precision training with a
 * **silent: int, optional**  
 Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function. When set to 2, only the control steps produce outputs.
 
+<a name="fct_forward"></a>
 ***
-
 ```Python3
 CIANNA.forward(saving=1, drop_mode="AVG_MODEL", no_error=0, repeat=1, network=nb_networks-1, silent=0)
 ```
@@ -406,8 +447,8 @@ A network id that starts from 0 (see init for details).
 Flag for silent mode (default 0). When set to 1, disable all terminal outputs for this function.  
   >*Note: This flag is especially useful when deploying a trained network to perform real-time inference, which requires frequent calls to the present function.*
 
+<a name="fct_perf_eval"></a>
 ***
-
 ```Python3
 CIANNA.perf_eval(network=nb_networks-1)
 ```
@@ -422,8 +463,9 @@ A network id that starts from 0 (see init for details).
 ***
 
 ## Fine-tuned activation functions
-***
 
+<a name="fct_linear"></a>
+***
 ```Python3 
 CIANNA.linear(None)
 ```
@@ -432,8 +474,8 @@ Create a string always equal to "LIN".
 
 * **Return:** A formatted string corresponding to a linear activation that can be used in various layer definition functions.
 
+<a name="fct_relu"></a>
 ***
-
 ```Python3 
 CIANNA.relu(saturation=800.0, leaking=0.05)
 ```
@@ -446,8 +488,8 @@ The saturation limit, default 800.0
 The leaking factor, default 0.05
 * **Return:** A formatted string corresponding to a customized leaky-rely activation that can be used in various layer definition functions.
 
+<a name="fct_logistic"></a>
 ***
-
 ```Python3 
 CIANNA.logistic(saturation=6.0, beta=1.0)
 ```
@@ -460,8 +502,8 @@ The saturation limit, default 6.0
 The beta parameter (slope of the sigmoid), default 1.0
 * **Return:** A formatted string corresponding to a logistic activation that can be used in various layer definition functions.
 
+<a name="fct_softmax"></a>
 ***
-
 ```Python3 
 CIANNA.softmax(None)
 ```
@@ -469,8 +511,8 @@ CIANNA.softmax(None)
 Create a string always equal to "SMAX".  
 * **Return:** A formatted string corresponding to a softmax activation that can be used in various layer definition functions.
 
+<a name="fct_yolo"></a>
 ***
-
 ```Python3 
 CIANNA.YOLO(None)
 ```
@@ -481,8 +523,9 @@ Create a string always equal to "YOLO".
 ***
 
 ## YOLO-related functions
-***
 
+<a name="fct_set_yolo_params"></a>
+***
 ```Python3 
 CIANNA.set_yolo_params(nb_box=0, nb_class=0, nb_param=0, max_nb_obj_per_image=0, prior_size=[...],
                        prior_noobj_prob=[...], error_scales=[...], slopes_and_maxes=[...],
@@ -582,8 +625,8 @@ A flag to specify if the network output should be saved in the "computed" (0, de
 A network id that starts from 0 (see init for details).
 * **Return:** An integer value corresponding to the required number of filters for the YOLO convolutional layer regarding the provided parameters (non-spatial dimension of the YOLO output).  
 
+<a name="fct_set_fit_parts"></a>
 ***
-
 ```Python3
 CIANNA.set_fit_parts(position=1, size=1, probability=1, objectness=1, classes=1, parameters=1)
 ```
@@ -605,8 +648,8 @@ A flag to specify how the classification part of the YOLO loss should be compute
 * **parameters: int, optional**  
 A flag to specify how the parameters regression part of the YOLO loss should be computed (default 1).
 
+<a name="fct_set_error_scales"></a>
 ***
-
 ```Python3
 CIANNA.set_error_scales(position=2.0, size=2.0, probability=1.0, objectness=2.0, classes=1.0, parameters=1.0)
 ```
@@ -626,8 +669,8 @@ The scaling for the classification part of the YOLO loss (default 1.0).
 * **parameters: float, optional**  
 The scaling for the parameters regression part of the YOLO loss (default 1.0).
 
+<a name="fct_set_IoU_limits"></a>
 ***
-
 ```Python3
 CIANNA.set_IoU_limits(good_IoU_lim, low_IoU_best_box_assoc, min_prob_IoU_lim, min_obj_IoU_lim,
                       min_class_IoU_lim, min_param_IoU_lim, diff_IoU_lim, diff_obj_lim)
@@ -657,8 +700,8 @@ IoU limit under which a prediction cannot be considered a match with a difficult
 Objectness under which a prediction cannot be considered a match with a difficult object (default: 0.5, 0.4, 0.3, 0.3)
 >*Note: for "difficult" objects, the IoU and Objectness conditions are combined. Meaning that it must be both properly detected and confident enough in its own prediction. Still, the "good but not best" condition can apply to a "difficult" object, for example, a good prediction but with low confidence, or if multiple box priors properly detect the "difficult" object.*
 
+<a name="fct_set_sm_single"></a>
 ***
-
 ```Python3
 CIANNA.set_sm_single(slope=1.0f, fmin, fmax)
 ```
@@ -672,8 +715,8 @@ The minimum value of the network output times the slope, before activation. This
 * **fmax: float, optional**  
 The maximum value of the network output times the slope, before activation. This limit is also used to cap the corresponding target to reachable values. 
 
+<a name="fct_set_slopes_and_maxes"></a>
 ***
-
 ```Python3
 CIANNA.set_slopes_and_maxes(position=[...], size=[...], probability=[...], 
                             objectness=[...], classes=[...], parameters=[...])
@@ -702,3 +745,5 @@ An array of one slope and two extremum values for the parameters regression acti
 
 
 ***
+
+
