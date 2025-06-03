@@ -1,6 +1,15 @@
 [Up to date with V-1.0.0.0 release] 
 
-## Manual installation
+* [Manual installation (recommended)](#manual-installation-recommended)  
+  * [Dependencies](#Dependencies)
+  * [How to install and compile](#How-to-install-and-compile)
+  * [Python interface (optional)](#Python-interface-optional)
+* [Dockerfile installer](#Dockerfile-installer)
+* [APT install](#APT-install)
+
+&nbsp;
+
+## Manual installation (recommended)
 
 A complete **step-by-step installation guide** of CIANNA and its dependencies from a fresh Ubuntu 20.04 is accessible [here](https://github.com/Deyht/CIANNA/wiki/Step-by-step-installation-guide-\(Ubuntu-20.04\)).
 
@@ -45,7 +54,7 @@ Each of the following optional arguments adds support for a given compute method
 4. The previous compilation script creates a *main* executable that trains a simple network to perform MNIST classification (note that it relies on data downloaded by the MNIST python example script).
 The C interface works by editing *src/main.c* and re-compiling with *compile.cp*.
 
-#### Optional step
+#### Python interface (optional)
 
 5. Build the Python interface
 
@@ -90,3 +99,7 @@ To run the installed docker, use:
 ```shell
 docker run -it --init cianna-cpu:1.0
 ```
+
+&nbsp;
+
+## APT install
