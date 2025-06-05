@@ -1,30 +1,34 @@
 [Up to date with V-1.0.0.0 release]
 
 ## Main performance-related observations regarding CIANNA:
-- On par with other widely adopted ANN frameworks for raw compute performances.
+- On par with other widely adopted ANN frameworks for raw compute performance.
 - Takes a significant lead in latency-dominated workload (small networks)
 - Scale well with the batch size on small systems or when using the CPU compute method.
-- Perfectly usable for real-time applications on light systems (e.g YOLO detection plugged to a camera feed at a high framerate)
+- Perfectly usable for real-time applications on light systems (e.g., YOLO detection plugged to a camera feed at a high framerate)
 
 
 ## Light individual system performance:
 
 Some values are given in the [Step by step installation guide](https://github.com/Deyht/CIANNA/wiki/Step-by-step-installation-guide-\(Ubuntu-20.04\)).
 
-## Inference performance benchmarks (11/2024)
+## Inference performance benchmarks (06/2025)
 
-**Configuration:** Free Google Colab environment from November 2024, using an Nvidia T4 GPU (Turing, 2560 Cuda cores, 16 GB ram, estimated peak FP32:8.141 TFLOPS, and FP16: 65.13 TFLOPS). Run with CIANNA 1.0 and TensorFlow 2.71 using CUDA 12.2. All networks are evaluated for inference only, but most observations remain valid for training. Network architectures are provided at the end of the page. 
+**Configuration:** Free Google Colab environment from June 2025, using an Nvidia T4 GPU (Turing, 2560 Cuda cores, 16 GB RAM, estimated peak FP32: 8.141 TFLOPS, and FP16: 65.13 TFLOPS). The used versions of each framework are: CIANNA 1.0 (Cuda 12.5), TensorFlow 2.71 (Cuda 12.5), PyTorch 2.6.0 (Cuda 12.4). All networks are evaluated for inference only, but most observations remain valid for training. Network architectures are provided at the end of the page. 
 
-*Note: This environment is far from optimal for benchmarking as performance can vary significantly with rerun or as a function of the time of the day. It still offers a relatively reproducible configuration that is easily accessible for anyone to reproduce the benchmark. Each measure corresponds to the median of multiple runs to account for warmup and variability, and all tests have been done in a relatively short time window to minimize the variability of global load on Colab servers.*  
+*Note1: We acknowledge that the Google Colab environment is far from optimal for benchmarking, as performance can vary significantly with reruns or depending on the time of day. It still offers a relatively reproducible configuration that is easily accessible for anyone to reproduce the benchmark. Each measure corresponds to the maximum performance achieved over multiple runs, accounting for warm-up and variability. All tests were conducted within a relatively short time window to minimize the variability of global load on Colab servers.*  
+
+*Note2:.*
+
 
 ![image](https://github.com/user-attachments/assets/a5e3b0d1-710f-405d-ab6a-eefbea555ae3)
 
 **Observations:**
-- CIANNA outperforms TF for small networks and small batch sizes (latency dominated), up to 3 times faster.
-- CIANNA is behind TF by 20% for larger networks with FP32 compute, but faster by 17% with FP16 compute.
-- CIANNA and TF scale similarly with input size
+- CIANNA strongly outperforms both TF and Torch for small networks and small batch sizes (where latency dominates).
+- For large batch sizes, CIANNA with FP32 compute is behind both TF and Torch, but it remains the fastest with FP16 compute up to a batch size of 2048, where it matches TF FP16 performances.
+- All frameworks scale similarly with the input size.
 
-## Architectures and data specifications
+
+## Architectures, data specifications, and benchmarking scripts
 **LeNet-5 like**  
 Run on MNIST with input size of 28x28
 ```python
