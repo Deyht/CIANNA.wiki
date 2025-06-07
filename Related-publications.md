@@ -1,7 +1,12 @@
 [Up to date with V-1.0.0.0 release]
 
+List of talks from CIANNA lead developer that almost all reference the framework: [list of conferences](https://vm-weblerma.obspm.fr/dcornu/conferences-workshops/)  
+Seminar at the LAB (Laboratoire d'Astrophysique de Bordeaux) presenting the framework itself: [slides](https://share.obspm.fr/s/yDWdXEkRgCg3RP7)
+
+&nbsp;
+
 List of (known) papers that make use of or directly refer to the CIANNA framework:  
-(For suggestions regarding this list, contact me directly at david.cornu@observatoiredeparis.psl.eu)
+(For suggestions regarding this list, contact me directly at david.cornu@observatoiredeparis.psl.eu)  
 
 &nbsp;
 
