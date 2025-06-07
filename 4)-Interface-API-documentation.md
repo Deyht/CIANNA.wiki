@@ -5,7 +5,7 @@ As version updates go, we will provide direct links to versions of this page tha
 
 All these functions are declared in the [src/python_module.c](https://github.com/Deyht/CIANNA/blob/CIANNA_dev/src/python_module.c) file, which should always be the ultimate reference for each sub-version of CIANNA. Default values specified in the API documentation are either set in the Python interface or in the corresponding low-level C function.
 
-## Table of content
+## Table of contents
 * [Initialization](#initialization)  
   * [init()](#fct_init)
 * [Dataset management](#dataset-management)
