@@ -15,10 +15,10 @@ A complete **step-by-step installation guide** of CIANNA and its dependencies fr
 
 #### Dependencies
 
-CIANNA is codded in C99 and requires at least a C compiler. Additionally, it supports several compute methods:
+CIANNA is coded in C99 and requires at least a C compiler. Additionally, it supports several computing methods:
 - **C_NAIV**: No dependency, straightforward CPU implementation (mainly for pedagogical purposes). Support basic multi-CPU with OpenMP.
 - **C_BLAS**: Require [OpenBLAS](https://github.com/xianyi/OpenBLAS), much more optimized multi-CPU implementation. Non-matrix operations can also be multi-threaded with OpenMP. An OpenMP installation for OpenBLAS is advised, **compilation with the USE_OPENMP=1 option**.
-- **C_CUDA**: (Recommended) Most efficient implementation relying on Nvidia GPUs. It should work on GPUs from Maxwell to Ada Lovelace / Hopper architecture and can be compiled using CUDA 9.0 to [CUDA 12.8](https://developer.nvidia.com/cuda-downloads), the most recent being recommended.
+- **C_CUDA**: (Recommended) Most efficient implementation relying on Nvidia GPUs. It should work on GPUs from Maxwell to Ada Lovelace / Hopper architecture and can be compiled using CUDA 9.0 to [CUDA 12.9](https://developer.nvidia.com/cuda-downloads), the most recent being recommended.
 
 More details are provided on the [System Requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) wiki page.
 
@@ -34,9 +34,9 @@ More details are provided on the [System Requirements](https://github.com/Deyht/
    CUDA Only:
    - Check all the references to **cublas** and **nvcc**
      Edit cuda_arg="...":
-     - Update the -arch parameter to fit your GPU architecture (sm_35 and bellow are not supported)
+     - Update the -arch parameter to fit your GPU architecture (sm_35 and below are not supported)
      - Add -D CUDA_OLD if using CUDA < 11.1
-     - Add -D GEN_VOLTA (some Pascal cards, Volta and Turing) or -D GEN_AMPERE (Ampere, Ada Lovelace and Hopper) for various mixed-precision type support
+     - Add -D GEN_VOLTA (some Pascal cards, Volta and Turing) or -D GEN_AMPERE (Ampere, Ada Lovelace, and Hopper) for various mixed-precision type support
 
 3. Use the *compile.cp* command with the appropriate arguments to compile the source code.
 Each of the following optional arguments adds support for a given compute method
@@ -51,7 +51,7 @@ Each of the following optional arguments adds support for a given compute method
    ```
    NB: These parameters ***allow*** the use of specific features; they do not ***enable*** them. For example, one can compile using all the arguments and choose to use CUDA or BLAS at execution time.
 
-4. The previous compilation script creates a *main* executable that trains a simple network to perform MNIST classification (note that it relies on data downloaded by the MNIST python example script).
+4. The previous compilation script creates a *main* executable that trains a simple network to perform MNIST classification (note that it relies on data downloaded by the MNIST Python example script).
 The C interface works by editing *src/main.c* and re-compiling with *compile.cp*.
 
 #### Python interface (optional)
@@ -74,7 +74,7 @@ Then, the interface can be built automatically by adding the PY_INTERF argument 
 
    The Python interface module has no dependency on *main.c*. Any Python code invoking CIANNA can be written without a new compilation.  
 
-   To remove a system-wide install of CIANNA (e.g., to update to a new version), go to */usr/local/lib/pythonX.X/dist-packages/* (or the corresponding setuptools path for your distro), and delete any CIANNA related files/directories.
+   To remove a system-wide install of CIANNA (e.g., to update to a new version), go to */usr/local/lib/pythonX.X/dist-packages/* (or the corresponding setuptools path for your distro), and delete any CIANNA-related files/directories.
 
 &nbsp;
 
@@ -87,9 +87,9 @@ We provide different Dockerfiles corresponding to the available compute methods 
 - GPU compute with CUDA (heavy): soon to come
 
 
-To use these file you first need Docker itselft. See [Docker installation](https://docs.docker.com/engine/install/).
+To use these files, you first need to install Docker. See [Docker installation](https://docs.docker.com/engine/install/).
 
-To start the installation through one of the dockerfile, use:
+To start the installation through one of the Dockerfile, use:
 
 ```shell
 docker build -f cianna-cpu.Dockerfile -t cianna-cpu-precompiled-openblas:1.0 .
@@ -103,3 +103,13 @@ docker run -it --init cianna-cpu:1.0
 &nbsp;
 
 ## APT install
+
+We recently added the option to install cianna through APT. It should work for Ubuntu from 20.04 to 24.04, although only minimal testing has been carried out so far. Note that this installation will allow access to CPU NAIV and CPU BLAS compute methods but it does not allow GPU CUDA at the moment.
+
+```shell
+sudo add-apt-repository ppa:dcornu/cianna
+sudo apt update
+sudo apt install cianna-cpu-blas
+```
+
+Once installed, you should be able to call "import CIANNA" in your Python scripts.
