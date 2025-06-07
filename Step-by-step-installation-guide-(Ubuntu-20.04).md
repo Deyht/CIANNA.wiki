@@ -1,5 +1,5 @@
 
-The objective of this guide is to thoroughly describe all the steps required to install CIANNA with all the computing methods over a fresh Ubuntu 20.04 LTS install.
+The objective of this guide is to thoroughly describe all the steps required to install CIANNA for all computing methods over a fresh Ubuntu 20.04 LTS install. **While depicted for 20.04, the steps are identical for a wide range of versions (confirmed with at least 22.04 and 24.04)**.
 
 *This guide is not a replacement for the [Installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) wiki page, which contains more details on some points and presents the installation process in a more generic way. Please read it first or have it along while following this guide.*
 
@@ -7,12 +7,12 @@ The objective of this guide is to thoroughly describe all the steps required to 
 
 ## System info
 
-For this guide we used a desktop workstation equipped with the following hardware:
+For this guide, we used a desktop workstation equipped with the following hardware:
 * An [AMD Ryzen 9 5900X](https://www.techpowerup.com/cpu-specs/ryzen-9-5900x.c2363) CPU (a 12-core/24-thread)
 * An [NVIDIA RTX 3090 FE](https://www.techpowerup.com/gpu-specs/geforce-rtx-3090.c3622) GPU (with 24 GB of GDDR6X-VRAM, gen. Ampere)
 * 128 GB of system memory (DDR4 3600 MT/s - CL16)
 
-*We acknowledge that it is already a high-end system that might not represent the usual astrophysicist workstation. It is also still far off a large compute GPU server. Therefore, some information in this guide will likely not match your system, but it should still represent the installation process relatively well.* 
+*We acknowledge that it is already a high-end system, which may not represent the typical astrophysicist workstation. It is also far from a large compute GPU server. While some parts of this guide may not directly apply to your system, it should still accurately represent the installation process.* 
 
 &nbsp;
 
@@ -25,7 +25,7 @@ During the installation process, we advise checking the "update during install" 
 
 <img src="https://user-images.githubusercontent.com/21009408/159964238-564af9f1-e4c6-411c-840a-dd953381d2fa.png" alt="ubuntu_install" width="60%"/>
 
-At the first system startup (after 1 or 2 min), the Software Updater will prompt to update the system and restart, which is strongly advised.
+At the first system startup, the Software Updater will prompt to update the system and restart, which is strongly advised.
 
 
 <img src="https://user-images.githubusercontent.com/21009408/159966363-a9223a49-3ece-40a5-a075-62a980d6b477.png" alt="ubuntu_update" width="50%"/>
@@ -36,26 +36,27 @@ After restarting the system, we manually check that everything is up to date thr
 sudo apt update
 sudo apt upgrade
 ```
-*It might require another reboot if the commands updated some packages.*
+*It may require another reboot if the commands update some packages.**
 
 &nbsp;
 
 ## Cloning CIANNA and C_NAIV installation
 
-To clone CIANNA we first need to install git and then use the clone command:
+To clone CIANNA, we first need to install git and then use the clone command:
 
 ```
 sudo apt install git
 git clone https://github.com/Deyht/CIANNA
 ```
 
-The minimum dependency for CIANNA using the C_NAIV compute method is a C compiler (we only tested with gcc, but it would work with other compilers after changing some command parameters in the *compile.cp* script):
+The minimum dependency for CIANNA using the C_NAIV compute method is a C compiler:
 
 ```
 sudo apt install gcc
 ```
+*While the install script was designed with GCC in mind, other compilers should work just fine. Note that it might require a few changes in the compile.cp script.*
 
-Before compiling CIANNA using the *compile.cp* script we verify that it is set up with the appropriate path for gcc (here it is the default path, but your mileage may vary, especially if you have several versions of gcc installed). The other paths can be ignored for now as they are not used for the C_NAIV only compilation.
+Before compiling CIANNA using the *compile.cp* script, we verify that it is set up with the appropriate path for gcc (here it is the default path, but your mileage may vary). The other paths can be ignored for now, as they are not used for the C_NAIV only compilation.
 
 <img src="https://user-images.githubusercontent.com/21009408/159974344-91c34d18-4ac8-4ee8-bcf5-1d59eee3975d.png" alt="compile_gcc" width="60%"/>
 
@@ -65,13 +66,13 @@ Now we can attempt a first simple compilation of CIANNA.
 ./compile.cp
 ```
 
-This will build an executable called *main*, but it will not work as it is. First, we would need to modify the src/main.c source file, replace the C_CUDA compute method in the init function with C_NAIV, and then recompile CIANNA. It is also dependant in data files that are downloaded by the MNIST Python example.
+This will build an executable called *main*, but it will not work as it is. First, we would need to modify the src/main.c source file, replace the C_CUDA compute method in the init function with C_NAIV, and then recompile CIANNA. It is also dependent on data files that are downloaded by the MNIST Python example.
 
 &nbsp;
 
 ## Python interface compilation
 
-While it is possible to use CIANNA in pure C, using the Python interface is strongly advised. The interface takes the form of a library (similar to Keras) that allows the construction and training of custom network architectures by calling CIANNA high-level generic functions. Python can also be very practical for handling datasets in various formats and then handing them to the CIANNA interface.
+While it is possible to use CIANNA in pure C, using the Python interface is strongly advised. The interface takes the form of a library (similar to Keras) that allows the construction and training of custom network architectures by calling CIANNA's high-level generic functions. Python can also be very practical for handling datasets in various formats and then handing them to the CIANNA interface.
 
 The Python interface depends on the following packages:
 ```
@@ -82,7 +83,7 @@ sudo apt install python3-setuptools
 
 *While it is usually easier and safer to install Python packages using pip, the library compilation requires that NumPy is installed at the system level.*
 
-Now, to compile the interface, we just need to add the PY_INTERF parameter to the compile command. Also, because even the NAIV compute method supports CPU parallelization through OpenMP (that comes with GCC), we can add the corresponding parameter to the compile command (optional).
+To compile the interface, we need to add the PY_INTERF parameter to the compile command. Additionally, since the NAIV compute method supports CPU parallelization through OpenMP (which is included with GCC), we can include the corresponding parameter in the compile command (optional).
 
 ```
 ./compile.cp OPEN_MP PY_INTERF
@@ -119,7 +120,7 @@ python3 ex_script.py
 
 <img src="https://user-images.githubusercontent.com/21009408/159981488-8f8681ed-eb44-4400-bf1a-a5196d255b25.png" alt="naiv_result" width="90%"/>
 
-*Note: The exact results provided by the confusion matrix are of relatively low importance here. Just 10 to 20 epochs are not enough to guarantee that this network converges, and the actual results can vary significantly from one training to another. There is no relation between the compute method in use and the obtained accuracy (at least for the examples presented in this guide). The output result is presented here to compare the raw compute performance between the different compute methods. The interesting "compute performance" metrics are "Net. training perf", "Net forward perf", and the detailed performance analysis shown in the last table.*
+*Note: The exact results provided by the confusion matrix are of relatively low importance here. Only 10 to 20 epochs are insufficient to guarantee convergence, and the actual results can vary significantly from one training to another. There is no relation between the computing method in use and the obtained accuracy (at least for the examples presented in this guide). The output result is presented here to compare the raw compute performance between the different computing methods. The interesting numerical performance metrics are "Net. training perf" and "Net forward perf", as well as the detailed performance analysis shown in the last table.*
 
 &nbsp;
 
@@ -127,7 +128,7 @@ python3 ex_script.py
 
 The C_NAIV compute method is mainly maintained for pedagogical reasons. In contrast, the C_BLAS compute method aims to provide decent real-world performance on multi-core CPUs by using matrix formalism. For this, it relies on combining the OpenBLAS library for the supported operations and OpenMP directives for the rest. 
 
-While there is an OpenBLAS package manager installation (*libopenblas* and *libopenblas-dev*) that would work with CIANNA, this library strongly benefits from a local compilation to add several CPU-specific optimizations. Also, we advise forcing it to use OpenMP (instead of pthreads) so the number of execution threads can be controlled over a single environment variable (it also reduces latency in some cases).
+While there is an OpenBLAS package manager installation (*libopenblas* and *libopenblas-dev*) that would work with CIANNA, OpenBLAS strongly benefits from local compilation, allowing CPU-specific optimizations to be enabled. Also, we advise forcing it to use OpenMP (instead of pthreads) so the number of execution threads used by OpenBLAS and CIANNA can be controlled over a single environment variable (it also reduces latency in some cases).
 
 We start by cloning the latest version of OpenBLAS:
 
@@ -193,7 +194,7 @@ The C_BLAS compute method is then to specify in *ex_script.py* in place of C_NAI
 
 <img src="https://user-images.githubusercontent.com/21009408/160172686-b64acf46-30ff-4d47-a955-3897aeb8d64f.png" alt="ex_script_blas" width="60%"/>
 
-As before, the number of threads has to be specified by the environment variable OMP_NUM_THREADS, which will be used by both OpenMP and OpenBLAS. (If you used the package manager installation of OpenBLAS or have a classic non-OpenMP installation, you have to also set the OPENBLAS_NUM_THREADS environment variable.)
+As before, the number of threads has to be specified by the environment variable OMP_NUM_THREADS, which will be used by both OpenMP and OpenBLAS. (If you used the package manager installation of OpenBLAS or have a classic non-OpenMP installation, you also have to set the OPENBLAS_NUM_THREADS environment variable.)
 
 ```
 export OMP_NUM_THREADS=12
@@ -202,33 +203,30 @@ python3 ex_script.py
 
 <img src="https://user-images.githubusercontent.com/21009408/160173876-db04ed26-91d4-40ee-8211-1e5d7f62cbb0.png" alt="blas_result" width="90%"/>
 
-We observe that, on this specific architecture, CIANNA is more than 2x faster with the multi-threaded C_BLAS compute method than with the multi-threaded C_NAIV one. The detailed performance table also shows that the relative time spent for the 2nd convolutional layer is significantly lower than with C_NAIV, confirming that the OpenBLAS library scales better on larger matrix computation.
+We observe that, on this specific architecture, CIANNA is more than 2x faster with the multi-threaded C_BLAS compute method than with the multi-threaded C_NAIV one. The detailed performance table also shows that the relative time spent for the 2nd convolutional layer is significantly lower than with C_NAIV, confirming that the OpenBLAS library scales better on larger matrix computations.
 
 &nbsp;
 
 ## CUDA installation and C_CUDA compilation
 
-While decent CPU performance can be obtained using CIANNA, only minor optimization investments were made to get the performances on par with widely adopted frameworks. Still, when matrix operations dominate the execution time, which is the case for most large networks, and when used with a relatively large batch size, the CPU version's performances are very similar to that of other frameworks.  
+While decent CPU performance can be obtained using CIANNA, only minor optimization investments were made to get the performance on par with widely adopted frameworks. Still, when matrix operations dominate the execution time, which is the case for most large networks, and when used with a relatively large batch size, the CPU version's performance is very similar to that of other frameworks.  
 
 In contrast, the development of CIANNA is strongly focused on the GPU version's performance using CUDA, including the latest machine learning and deep learning optimizations, as well as dedicated hardware functionalities.
 
-For this reason, we strongly recommend using CIANNA on a GPU-equipped workstation or server. In such a context, the performances are very similar to those of other well-known frameworks (and even higher for some specific architectures). Note that CIANNA only supports NVIDIA GPUs at the moment.
+For this reason, we strongly recommend using CIANNA on a workstation or server equipped with a GPU. In such a context, the performances are very similar to those of other well-known frameworks (and even higher for some specific architectures). Note that CIANNA currently only supports NVIDIA GPUs.
 
-**WARNING:** This guide presents one possible approach for a CUDA installation on a desktop system with a single GPU that is also responsible for display. The installation process might differ significantly for systems equipped with both an iGPU and a dGPU (laptops) or for servers with multiple GPUs but not responsible for display.  
-**PROCEED WITH THIS GUIDE AT YOUR OWN RISK**, knowing that incorrect actions might result in a non-functioning video driver and, therefore, no graphical environment available to correct it. We strongly recommend a full data backup if you plan on installing all of the following on your daily system. Plenty of other documentation on properly installing CUDA that might be closer to your hardware and software environment can be found online.
+**WARNING:** This guide presents one possible approach for installing CUDA on a desktop system with a single GPU that also handles display. The installation process might differ significantly for systems equipped with both an iGPU and a dGPU (laptops) or for servers with multiple GPUs but not responsible for display.  
+**PROCEED WITH THIS GUIDE AT YOUR OWN RISK**, knowing that incorrect actions might result in a non-functioning video driver and, therefore, no graphical environment available to correct it. We strongly recommend a full data backup if you plan on installing all of the following on your daily system. Plenty of documentation on how to properly install CUDA can be found online; we recommend searching for one that matches your system.
 
 &nbsp;
 
-To proceed, one must identify which CUDA version is compatible with its configuration - check it on the [CUDA installation guide](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html) and [CUDA compatibility page](https://docs.nvidia.com/deploy/cuda-compatibility/index.html). Various parameters can impact the maximum version you can target, especially if you want to do a local install of CIANNA on a system without admin rights (Linux kernel / OS version, dependency versions, and the latest Nvidia driver available for your system).
+To proceed, one must identify which CUDA version is compatible with its configuration - check it on the [CUDA installation guide](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html) and [CUDA compatibility page](https://docs.nvidia.com/deploy/cuda-compatibility/index.html). Various parameters can impact the maximum version you can target, especially if you want to perform a local installation of CIANNA on a system without admin rights (Linux kernel/OS version, dependency versions, and the latest Nvidia driver available for your system).
 
-At the time of writing this guide, the latest version of CUDA is 11.6, for which the recommended Linux NVIDIA drivers are 450.80 and later. In our case, we will use the latest 510.54 driver. With this install, CIANNA will be able to make use of GPUs of several generations as indicated on the [System Requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) wiki page.
-While it would be possible to use older Kepler GPUs with older versions of CUDA (CIANNA supports as old as 9.0), we do not provide support for Kepler GPUs in CIANNA. Note that the support for Maxwell GPUs will be dropped in future CUDA versions (but it will still be usable with CIANNA using older versions of CUDA).
-
-The first step is to install the most up-to-date compatible driver for your configuration, which is 510.54 in our case (if your driver is already compatible and you have a working system, it might not be necessary to update the Nvidia driver, but you might leave some performance on the table). We recommend using Ubuntu's Software & Updates tool to avoid conflict and allow automatic driver updates in the future.
+The first step is to install the most up-to-date compatible driver for your configuration, which is 510.54 in our case (if your driver is already compatible with the aimed version of CUDA and you have a working system, it might not be necessary to update the Nvidia driver, but you might leave some performance on the table). We recommend using Ubuntu's Software & Updates tool to avoid conflict and allow automatic driver updates in the future.
 
 <img src="https://user-images.githubusercontent.com/21009408/160180419-94083d29-be55-41f6-b8aa-a3f1f042a69e.png" alt="driver_470" width="60%"/>
 
-In our case, the software indicates that we have already manually installed a driver (namely the 470 driver), which is certainly due to our choice to install it during the Ubuntu installation. Still, we can force the change through the package manager and obtain the same result. After installing a graphical driver, it is strongly recommended that the system be rebooted.
+In our case, the software indicates that we have already manually installed a driver (specifically the 470 driver), which is due to our decision to install third-party software during the Ubuntu installation process. Still, we can force the change through the package manager and obtain the same result. After installing a graphical driver, it is strongly recommended that the system be rebooted.
 
 ```
 sudo apt install nvidia-driver-510
@@ -239,7 +237,7 @@ We then verify that the change is operational in the Software & Updates utility.
 
 <img src="https://user-images.githubusercontent.com/21009408/160181243-2af2db3d-4037-4032-8ff2-0848589d3a16.png" alt="driver_510" width="60%"/>
 
-It might also be helpful to check that everything is running fine on the GPU level by using the nvidia-smi command that should have been installed with the driver (in the NVML package).
+It may also be helpful to verify that everything is running smoothly at the GPU level by using the nvidia-smi command, which should have been installed with the driver (in the NVML package).
 
 <img src="https://user-images.githubusercontent.com/21009408/160181881-47437112-6c43-4d7e-b86f-dc95522fc6dc.png" alt="nvidia-smi" width="50%"/>
 
@@ -247,7 +245,7 @@ It might also be helpful to check that everything is running fine on the GPU lev
 
 The next step is to install CUDA itself. While there are some package manager versions for Ubuntu, we do not recommend this approach. Instead, we use the runfile install directly downloaded from the NVIDIA website. We found this type of installation to be more stable in time, and it has the advantage of allowing multiple CUDA installations with different versions on the same system more easily. This is also a suitable way of installing CUDA locally without needing admin rights on the system (only if a compatible NVIDIA driver is already installed).
 
-The runtime installer for CUDA 11.6 can be downloaded from [this page](https://developer.nvidia.com/cuda-downloads).
+The runtime installer for the latest CUDA version can be downloaded from [this page](https://developer.nvidia.com/cuda-downloads).
 
 <img src="https://user-images.githubusercontent.com/21009408/160183360-a5cfdae2-58a9-4bd6-85cc-a4119855d61b.png" alt="cuda_download" width="70%"/>
 
@@ -260,7 +258,7 @@ chmod u+x cuda_11.6.1_510.47.03_linux.run
 sudo ./cuda_11.6.1_510.47.03_linux.run
 ```
 
-**Warning**: the script takes a long time before giving any feedback, it is perfectly normal.  
+**Warning**: The script may take some time to provide feedback; this is perfectly normal.  
 
 One of the first messages from the install runtime will certainly be a warning about a package manager NVIDIA driver installation being found. This warning can be ignored, as this is deliberate in our case, and we will prevent the attached driver installation from happening.
 
@@ -270,15 +268,15 @@ The next **important step is to deselect the driver installation** when prompted
 
 <img src="https://user-images.githubusercontent.com/21009408/160184759-04bb9e13-5bef-4dd6-b100-33f567060a68.png" alt="cuda_install_prompt" width="50%"/>
 
-As the successful installation message will specify, you must update both PATH and LD_LIBRARY_PATH for your new CUDA install, like we did for OpenBLAS, by updating the corresponding lines at the end of the *~/.bashrc* file.
+As the successful installation message will specify, you must update both PATH and LD_LIBRARY_PATH for your new CUDA installation, just as we did for OpenBLAS, by updating the corresponding lines at the end of the *~/.bashrc* file.
 
 ```Shell
 export PATH=/usr/local/cuda-11.6/bin:/opt/OpenBLAS/include${PATH:+:${PATH}}
 export LD_LIBRARY_PATH=/usr/local/cuda-11.6/lib64:/opt/OpenBLAS/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
 
-The terminal must be closed, and a new one opened for the changes to take effect.
-One can then check its CUDA install by checking if the NVIDIA CUDA compiler is found : 
+The terminal must be closed, and a new one opened for the changes to take effect.  
+One can then check if the NVIDIA CUDA compiler is found : 
 ```
 nvcc --version
 ```
@@ -292,12 +290,10 @@ cd CIANNA
 gedit compile.cp src/python_module_setup.py &
 ```
 
-The path for the CUDA lib64 location must be specified at l.38. In addition, it is necessary to adapt the global variable CUDA\_THREADS\_PER\_BLOCKS at l.29 to your GPU: the larger the GPU (in terms of available CUDA cores) the highest the value should be, but it should also be low enough to ensure good GPU occupancy for a wider variety of cases. In practice, this variable can be set empirically to maximize performance for your specific GPU / workflow. We found that a value of 256 works well for most of our workflows on this GPU.
-Also, at l.48, it is necessary to adapt the *arch\_sm* value to fit your specific GPU. Correspondence tables are available online, but the *arch\_sm* value should always be equivalent to the "compute capability" of your specific GPU, which is easier to find. For the RTX 3090 Ampere, the compute capability is 8.6, corresponding to *-arch=sm\_86*. The other global variable set at compile-time specifies the generation of the GPU in terms of support for Tensor Core usage. Details are provided on the [Installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) and [System requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) pages. For this system, the appropriate keyword is GEN\_AMPERE.
+The paths for the CUDA lib64 and NVCC compiler must be specified. In addition, it is necessary to adapt the global variable CUDA\_THREADS\_PER\_BLOCKS to your GPU: the larger the GPU (in terms of available CUDA cores), the higher the value should be, but it should also be low enough to ensure good GPU occupancy for a wider variety of cases. In practice, this variable can be set empirically to maximize performance for your specific GPU / workflow. We found that a value of 256 works well for most of our workflows on this GPU.
+Additionally, it is necessary to adjust the *arch_sm* value to match your specific GPU. Correspondence tables are available online, but the *arch\_sm* value should always be equivalent to the "compute capability" of your specific GPU, which is easier to find. For the RTX 3090 Ampere, the compute capability is 8.6, corresponding to *-arch=sm\_86*. The other global variable set at compile-time specifies the generation of the GPU in terms of support for Tensor Core usage. Details are provided on the [Installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) and [System requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) pages. For this system, the appropriate keyword is GEN\_AMPERE.
 
 <img src="https://user-images.githubusercontent.com/21009408/160189734-b5a429a6-4f58-4497-8a51-16459a1e2c56.png" alt="compile_cuda1" width="80%"/>
-
-The last modification to perform is at l.94, where the NVIDIA CUDA compiler is called. This might require specifying the path (especially if you have multiple versions of CUDA installed). In the present case, it could be replaced by a direct call to nvcc, as it is recognized system-wide.
 
 <img src="https://user-images.githubusercontent.com/21009408/160192358-f99fe07c-842f-4152-b938-54bd63dc3b9e.png" alt="compile_cuda2" width="70%"/>
 
@@ -323,7 +319,7 @@ cd ..
 ```
 
 It means that, in *ex\_script.py*, we can now comment out lines 4 and 5 as the *import CIANNA* command will work from everywhere as a regular library.  
-To use the C_CUDA compute method, we also need to specify it in the init function in the Python example script in replacement of C_BLAS or C_NAIV.
+To use the C_CUDA compute method, we also need to specify it in the init function of the Python example script, replacing C_BLAS or C_NAIV.
 
 <img src="https://user-images.githubusercontent.com/21009408/160195026-683dcb31-62a3-4dce-b225-849a18dbfcb3.png" alt="ex_script_cuda" width="60%"/>
 
@@ -335,12 +331,12 @@ python3 ex_script.py
 
 <img src="https://user-images.githubusercontent.com/21009408/160195269-b6fe8673-2f20-4006-a8b2-67d420b58561.png" alt="cuda_result" width="90%"/>
 
-We observe that, on this specific architecture, CIANNA is more than 5x faster with the GPU compute method than with the multi-threaded C_BLAS one. However, we are comparing two different hardware this time, which is quite unfair. Still, it would require an already large computing server to catch up with the performance of a single RTX 3090.
+We observe that, on this specific architecture, CIANNA is more than 5x faster with the GPU compute method than with the multi-threaded C_BLAS one. However, we are comparing two different hardware this time, which is quite unfair. Still, it would require an already large computing server to match the performance of a single RTX 3090.
 
 
 &nbsp;
 
-Finally, since we are using an Ampere GPU, we can test the performance gain using Mixed Precision with Tensor Core acceleration by specifying it in the init function. In practice, the gain will depend on the actual bottleneck of the network (network architecture, programming, memory speed, compute speed, etc ...). On the default ex_scrip architecture, there is almost no gain in using mixed precision with a lower bit count datatype since it is mainly latency-dominated at this point. To observe a speedup, we change it for a thicker one :
+Finally, since we are using an Ampere GPU, we can test the performance gain using Mixed Precision with Tensor Core acceleration by specifying it in the init function. In practice, the gain will depend on the actual bottleneck of the network (network architecture, programming, memory speed, compute speed, etc). On the default ex_scrip architecture, there is almost no gain in using mixed precision with a lower bit count datatype since it is mainly latency-dominated at this point. To observe a speedup, we change it to a bigger one :
 
 ```Python
 cnn.conv(f_size=i_ar([5,5]), nb_filters=32, padding=i_ar([2,2]), activation="RELU")
@@ -360,4 +356,4 @@ against BF16C_FP32A :
 
 <img src="https://user-images.githubusercontent.com/21009408/160196475-65d8f14d-4096-43ff-b41c-c62aca1c2de3.png" alt="cuda_result3" width="90%"/>
 
-With this architecture, the Mixed Precision with Tensor Cores activated provides a 60% performance improvement with identical prediction accuracy. This is already very significant, but depending on the workflow, the gain might be much better, up to 3-4 times the training speed.
+With this architecture, the Mixed Precision with Tensor Cores activated provides a 60% performance improvement with identical prediction accuracy. This is already significant, but depending on the workflow, the gain could be even better, up to 3-4 times the training speed.
