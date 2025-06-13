@@ -11,7 +11,7 @@
 
 ## Manual installation (recommended)
 
-A complete **step-by-step installation guide** of CIANNA and its dependencies from a fresh Ubuntu 20.04 is accessible [here](https://github.com/Deyht/CIANNA/wiki/Step-by-step-installation-guide-\(Ubuntu-20.04\)).
+A complete **step-by-step installation guide** for CIANNA and its dependencies on a fresh Ubuntu 20.04 is available [here](https://github.com/Deyht/CIANNA/wiki/Step-by-step-installation-guide-\(Ubuntu-20.04\)).
 
 #### Dependencies
 
@@ -87,7 +87,7 @@ We provide different Dockerfiles corresponding to the available compute methods 
 - GPU compute with CUDA (heavy): soon to come
 
 
-To use these files, you first need to install Docker. See [Docker installation](https://docs.docker.com/engine/install/).
+To use these files, you must first install Docker. See [Docker installation](https://docs.docker.com/engine/install/).
 
 To start the installation through one of the Dockerfile, use:
 
