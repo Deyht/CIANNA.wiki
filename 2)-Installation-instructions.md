@@ -18,7 +18,7 @@ A complete **step-by-step installation guide** for CIANNA and its dependencies o
 CIANNA is coded in C99 and requires at least a C compiler. Additionally, it supports several computing methods:
 - **C_NAIV**: No dependency, straightforward CPU implementation (mainly for pedagogical purposes). Support basic multi-CPU with OpenMP.
 - **C_BLAS**: Require [OpenBLAS](https://github.com/xianyi/OpenBLAS), much more optimized multi-CPU implementation. Non-matrix operations can also be multi-threaded with OpenMP. An OpenMP installation for OpenBLAS is advised, **compilation with the USE_OPENMP=1 option**.
-- **C_CUDA**: (Recommended) Most efficient implementation relying on Nvidia GPUs. It should work on GPUs from Maxwell to Ada Lovelace / Hopper architecture and can be compiled using CUDA 9.0 to [CUDA 12.9](https://developer.nvidia.com/cuda-downloads), the most recent being recommended.
+- **C_CUDA**: (Recommended) Most efficient implementation relying on Nvidia GPUs. It should work on GPUs from Maxwell to Ada Lovelace / Hopper architecture and can be compiled using CUDA 9.0 to [CUDA 13.0](https://developer.nvidia.com/cuda-downloads), the most recent being recommended.
 
 More details are provided on the [System Requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) wiki page.
 
