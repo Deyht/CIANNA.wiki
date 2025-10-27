@@ -6,7 +6,7 @@ System Requirements depend on the computing method to be used:
 
 ### C_NAIV
 This computing method should work on any system compatible with a C compiler. Worked on every system we tried.  
-Despite its high portability, this method is very slow and should only be used for very light network architecture or pedagogical purposes. Most of the NAIV functions support multi-threading using OpenMP.
+Despite its high portability, this method is very slow and should only be used for very light network architectures or pedagogical purposes. Most of the NAIV functions support multi-threading using OpenMP.
 
 
 &nbsp;
@@ -32,9 +32,9 @@ The minimum CUDA version is set to 9.0 since this is the first version to suppor
 - Supporting both Tensor Cores capabilities and older CUDA versions would require subsequent version-aware programming (already a substantial amount in the CUDA part of CIANNA), due to the lack of guaranteed backward and forward compatibility in CUDA itself and between GPU generations.
 - Versions >= 10.0 have been strongly optimized for Deep Learning (CIANNA compiled with CUDA 9.2 is half the speed of 10.1 on a V100 GPU), and performances drop even further with older versions.
 
-We emphasize that this is solely a software version requirement. In practice, CIANNA can run on a broad range of Nvidia GPU generations: Maxwell, Volta, Pascal, Turing, Ampere, Ada Lovelace, Hopper (untested), Blackwell (untested).  
+We emphasize that this is solely a software version requirement. In practice, CIANNA can run on a broad range of Nvidia GPU generations: Maxwell, Volta, Pascal, Turing, Ampere, Ada Lovelace, Hopper, and Blackwell.  
 We successfully used CIANNA on a wide variety of GPUs (almost-exhaustive list):  
-Quadro M1200, Quadro P2000m, Quadro P40, Quadro RTX 5000, Tesla T4, Tesla P100, Tesla V100, RTX A6000, RTX A5000, RTX 6000 Ada, Titan X, Titan Xp, Titan RTX, RTX 2080, RTX 3090, RTX 4090, ...  
+Quadro M1200, Quadro P2000m, Quadro P40, Quadro RTX 5000, Tesla T4, Tesla P100, Tesla V100, RTX A6000, RTX A5000, RTX 6000 Ada, Titan X, Titan Xp, Titan RTX, RTX 2080, RTX 3090, RTX 4090, H100, RTX 5090, ...  
 (If you tested CIANNA on other GPUs, please send us some feedback.)
 
 *Note that several versions of CUDA can be installed on the same system as long as the most recent Nvidia driver is installed.*
