@@ -47,7 +47,7 @@ All these functions are declared in the [src/python_module.c](https://github.com
 ***
 ```Python3
 CIANNA.init(in_dim, in_nb_ch, out_dim, bias=0.1, b_size=8, comp_meth="C_CUDA", network=nb_networks-1,
-            dynamic_load=0, mixed_precision="off", inference_only=0, no_logo=0, adv_size=35)
+            dynamic_load=1, mixed_precision="off", inference_only=0, no_logo=0, adv_size=30)
 ```
 Create and initialize a network object with all the parameters that must be set before using any other function. The various dimensional parameters (input, in_nb_ch, out_dim, b_size) must be set in advance so CIANNA can construct properly sized arrays when calling dataset or layer construction functions.
 
@@ -56,7 +56,7 @@ The "spatial" size of an input channel. Take a Numpy array of dtype integer with
 * **in_nb_ch: int**  
 The number of input channels (e.g., 3 for an RGB image).
 * **out_dim: int**  
-The dimension of the target for each object (flatten if needed).  
+The dimension of the target for each object (flattened if needed).  
   >*Note: Most of the time, the number of neurons/filters in the last layer must be set to the same value, but there are cases where the target size is different from the output size, for example, when using a YOLO output.*
 * **bias: float, optional**  
 The input bias value (default 0.1), added automatically depending on the input format.  
@@ -65,7 +65,7 @@ The input bias value (default 0.1), added automatically depending on the input f
 The network batch size (default 8).  
   >*Note: The batch size is not an architectural parameter and can be changed at will for a given network. For example, a network trained with a batch size of 64 can be used in inference with a batch size of 8 to reduce the network memory footprint.*
 * **comp_meth: str, optional**  
-A formatted string that matches one of the available computing methods available: "C_NAIV", "C_BLAS", or "C_CUDA" (default).  
+A formatted string that matches one of the available computing methods: "C_NAIV", "C_BLAS", or "C_CUDA" (default).  
 See [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) and [installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) for more details.
 * **network: int, optional**  
 A network id that starts from 0. Every time CIANNA.init is called, the number of networks is raised by 1. Any function for which the network is not specified is automatically applied to the last declared network using nb_networks-1 as the default value.  
@@ -76,13 +76,13 @@ A network id that starts from 0. Every time CIANNA.init is called, the number of
 Flag for GPU dynamic data loading. Only used if compute_method is set to "C_CUDA". When set to 0 (off), all the elements from the declared datasets are transferred to the GPU memory once, and all data movements (e.g., shuffle) are made on the GPU. When set to 1 (default), the declared datasets remain on the host memory, and all data movements are made on the host. In this case, only one batch at a time is transferred to the GPU for training/inference.  
   >*Note: In practice, dynamic loading decorrelates the dataset size from the available GPU memory. It is also more suited for dynamic augmentation with frequent changes in the training dataset. The latency added by the frequent movement of batches from the host to the GPU memory is usually negligible. In edge cases of fixed small datasets and very fast (latency-dominated) networks, setting dynamic load to off might improve the overall performance.*
 * **mixed_precision: str, optional**  
-A formatted string that matches one of the available mixed precision available: "off", "on", "FP32C_FP32A", "FP16C_FP32A", "FP16C_FP16A", "TF32C_FP32A", "BF16C_FP32A". See the dedicated Mixed Precision / Tensor core support in [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements).
+A formatted string that matches one of the available mixed precision: "off", "on", "FP32C_FP32A", "FP16C_FP32A", "FP16C_FP16A", "TF32C_FP32A", "BF16C_FP32A". See the dedicated Mixed Precision / Tensor core support in [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements).
 * **inference_only: int, optional**  
 Flag for inference-only mode. The default is 0. When set to 1, all the variables and arrays only useful for training are not allocated. This is useful for the deployment of trained networks on lighter systems.
 * **no_logo: int, optional**  
 Flag to show/hide the CIANNA logo in the terminal (default 0, show). 
 * **adv_size: int, optional**  
-Set the width of the iter advance monitoring in the terminal (number of characters, default 48).
+Set the width of the iter advance monitoring in the terminal (number of characters, default 30).
 
 ***
 ## Dataset management
@@ -158,8 +158,8 @@ CIANNA.dense(nb_neurons, activation="RELU", bias=None, prev_layer=nb_layers-1, d
 ```
 
 Create and initialize a layer object of type "dense". Most of the layer properties are set automatically regarding the position in the network and the surrounding layers, but some parameters can be customized at the function call.  
-> *Note: The layers are sequentially added to the network. If it is the first layer, it assumes to be connected to the input, and if it is declared after another layer, it will take this previous layer as its input. This process also takes into account the type of successive layers. For example, setting a "dense" layer after a "conv" or a "pool" layer will automatically flatten the previous output to be used as input for the present "dense" layer. The last layer to be declared (or highest layer id) is assumed to be the output layer of the network.*  
-* **nb_neurons: str**  
+> *Note: The layers are sequentially added to the network. If it is the first layer, it is assumed to be connected to the input, and if it is declared after another layer, it will take the previous layer as its input. This process also takes into account the type of successive layers. For example, setting a "dense" layer after a "conv" or a "pool" layer will automatically flatten the previous output to be used as input for the present "dense" layer. The last layer to be declared (or the highest layer id) is assumed to be the output layer of the network.*  
+* **nb_neurons: int**  
 The number of neurons in the layer.
 * **activation: str, optional**  
 A formatted string that matches one of the supported activation types: "LIN", "RELU" (default), "LOGI", or "SMAX".
