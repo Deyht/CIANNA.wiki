@@ -1,7 +1,8 @@
 [Up to date with V-1.0.0.0 release]
 
-List of talks from CIANNA lead developer that almost all reference the framework: [list of conferences](https://vm-weblerma.obspm.fr/dcornu/conferences-workshops/)  
+List of talks from CIANNA's lead developer that almost all reference the framework: [list of conferences](https://vm-weblerma.obspm.fr/dcornu/conferences-workshops/)  
 Seminar at the LAB (Laboratoire d'Astrophysique de Bordeaux) presenting the framework itself: [slides](https://share.obspm.fr/s/yDWdXEkRgCg3RP7)
+Presentations from the 2025 CIANNA Workshop are available on the [website](https://ciannadays.sciencesconf.org/program/details).
 
 &nbsp;
 
@@ -10,13 +11,17 @@ List of (known) papers that make use of or directly refer to the CIANNA framewor
 
 &nbsp;
 
-- Cornu et al. (in prep.)
-Galaxy detection with deep learning for radio-astronomical data. II. MINERVA: Winning the SKAO SDC2 using a 3D-YOLO-inspired source detection method.
-For submission to A&A, ...
+- Poitevineau et al. (submitted)
+A Guided Unconditional Diffusion Model to Synthesize and Inpaint Radio Galaxies from FIRST, MGCLS and Radio Zoo.
+[Preprint](https://ui.adsabs.harvard.edu/abs/2026arXiv260107485P/abstract)
 
-- Kessler et al. (submitted)
+- Cornu et al. (2026)
+Galaxy detection with deep learning for radio-astronomical data. II. MINERVA: Winning the SKAO SDC2 using a 3D-YOLO-inspired source detection method.
+Accepted in A&A, [preprint](https://arxiv.org/abs/2509.12082)
+
+- Kessler et al. (2025)
 Identification of molecular line emission using Convolutional Neural Networks. Investigating molecular complexity
-Submitted to A&A, ...
+[A&A, 704, A324](https://ui.adsabs.harvard.edu/abs/2025A%26A...704A.324K/abstract)
 
 - Cornu et al. (2024)
 Galaxy detection with deep learning for radio-astronomical data - I. A new YOLO-inspired source detection method applied to the SKAO SDC1,
