@@ -17,7 +17,7 @@ A Guided Unconditional Diffusion Model to Synthesize and Inpaint Radio Galaxies 
 
 - Cornu et al. (2026)
 Galaxy detection with deep learning for radio-astronomical data. II. MINERVA: Winning the SKAO SDC2 using a 3D-YOLO-inspired source detection method.
-Accepted in A&A, [preprint](https://arxiv.org/abs/2509.12082)
+[A&A forthcoming](https://doi.org/10.1051/0004-6361/202557257), [arxiv preprint](https://arxiv.org/abs/2509.12082)
 
 - Kessler et al. (2025)
 Identification of molecular line emission using Convolutional Neural Networks. Investigating molecular complexity
