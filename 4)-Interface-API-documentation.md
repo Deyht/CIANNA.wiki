@@ -1,4 +1,4 @@
-[Up to date with V-1.0.0.0 release]
+[Up to date with V-1.0.1+ stable]
 
 **This page lists all the functions available in the CIANNA Python interface.**  
 As version updates go, we will provide direct links to versions of this page that correspond to the different version releases.
@@ -8,6 +8,7 @@ All these functions are declared in the [src/python_module.c](https://github.com
 ## Table of contents
 * [Initialization](#initialization)  
   * [init()](#fct_init)
+  * [free_network()](#fct_free_network)
 * [Dataset management](#dataset-management)
   * [create_dataset()](#fct_create_dataset)
   * [delete_dataset()](#fct_delete_dataset)
@@ -68,7 +69,7 @@ The network batch size (default 8).
 A formatted string that matches one of the available computing methods: "C_NAIV", "C_BLAS", or "C_CUDA" (default).  
 See [system requirements](https://github.com/Deyht/CIANNA/wiki/1\)-System-Requirements) and [installation instructions](https://github.com/Deyht/CIANNA/wiki/2\)-Installation-instructions) for more details.
 * **network: int, optional**  
-A network id that starts from 0. Every time CIANNA.init is called, the number of networks is raised by 1. Any function for which the network is not specified is automatically applied to the last declared network using nb_networks-1 as the default value.  
+A network id that starts from 0. Every time CIANNA.init is called, the number of networks is raised by 1. Any function for which the network is not specified is automatically applied to the last declared network using nb_networks-1 as the default value. **[V-1.0.1+]** After this version, the network id is always 0 unless manually specified. Calling init using the id of an already initialized network will call the [free_network()](#fct_free_network) function before initializing a new network with the same id.   
   >*Note: For workflows where multiple networks must be used, the network id value is used to identify on which one the function is applied.*
   >
   >*Note: Networks declared within the same script must be initialized using the same compute method and mixed precision type.*
@@ -83,6 +84,16 @@ Flag for inference-only mode. The default is 0. When set to 1, all the variables
 Flag to show/hide the CIANNA logo in the terminal (default 0, show). 
 * **adv_size: int, optional**  
 Set the width of the iter advance monitoring in the terminal (number of characters, default 30).
+
+<a name="fct_free_network"></a>
+***
+```Python3
+CIANNA.free_network(network=0)
+```
+**[V-1.0.1+]** Free all network components, including all individual layers.
+> *Note: Individual layer destruction is not supported at the API level.*  
+* **network: int, optional**  
+A network id that starts from 0 (see init for details).
 
 ***
 ## Dataset management
@@ -313,10 +324,10 @@ A flag to specify the format of the save file. When set to 0 (default), the save
 <a name="fct_load"></a>
 ***
 ```Python3 
-CIANNA.load(file, iteration, network=nb_networks-1, nb_layers=0, bin=0)
+CIANNA.load(file, iteration, network=nb_networks-1, nb_layers=0, nb_skip_layers=0, bin=0)
 ```
 
-Load a network model from a file using customized ASCII or binary formats.  
+Load a network model from a file using a custom ASCII or binary format.  
 > *Note: The save file contains all the architectural information required to load the network without any configuration file.*
 
 * **file: str**  
@@ -328,7 +339,10 @@ Set the network iteration value for use in CIANNA.train(). This is used to resta
 A network id that starts from 0 (see init for details).
 * **nb_layers: int, optional**  
 The number of layers to load from the saved model. When set to 0 (default), negative, or a value larger than the available number of layers, all the layers are loaded.  
-  >*Note: This parameter allows loading only the first part of a network model. For example, the first layers from a network trained on a given task (e.g., classification) can be used in a new task (e.g., detection). New layers can be added after calling the CIANNA.load() function, which means they are added sequentially at the end of the network structure using random weight initialization. We plan on adding more loading functionalities, for example, loading a given subset of layers, which should allow more flexibility (remove layers, aggregate complex networks, extract subpart of network models, etc.). These operations can already be done manually by editing ASCII formatted save files.*
+  >*Note: This parameter allows loading only the first part of a network model. For example, the first layers from a network trained on a given task (e.g., classification) can be used in a new task (e.g., detection). New layers can be added after calling the CIANNA.load() function, which means they are added sequentially at the end of the network structure using random weight initialization. We plan on adding more loading functionalities, for example, loading a given subset of layers, which should allow more flexibility (remove layers, aggregate complex networks, extract a subpart of network models, etc.). These operations can already be done manually by editing ASCII-formatted save files.*
+* **nb_skip_layers: int, optional**
+**[V-1.0.1+]** Specify a number of layers to skip before loading subsequent layers. 
+  >*Note: The shape of the first loaded layer is compared to either the network input or the last existing layer in the architecture before appending the rest of the save file. Combined with the nb_layers argument, only subparts of saved models can be loaded. Multiple save files can be loaded successively to aggregate model subparts.*
 * **bin: int, optional**  
 A flag to specify the format of the save file. When set to 0 (default), the save file is in a clear ASCII format. When set to 1, the save file is in a custom binary format. See CIANNA.load() for more details.
 
