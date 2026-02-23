@@ -227,7 +227,7 @@ A formatted string that matches one of the supported activation types: "LIN", "R
   >*Note: The "SMAX" activation is only supported if the spatial size has been reduced to 1, then the normalization is made on the channels.*
 * **bias: float, optional**
 Set the bias value to be added to the previous layer output. If not set, the default value depends on the selected activation function. 
-* **prev_layers: int, optional** 
+* **prev_layer: int, optional** 
 A layer id that starts from 0. Defines which layer output should be considered as input for the current layer. Any function for which the layer_id is not specified uses the last declared layer using nb_layers-1 as the default value. 
 * **input_shape: array of int, optional**  
 Only used if the previous layer is of type dense. This parameter specifies how to reshape the previous output spatially and the number of channels. Take a Numpy array of dtype integer with 4 elements, the first three for spatial dimensions and the last for the number of channels.  
