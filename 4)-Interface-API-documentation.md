@@ -500,7 +500,7 @@ Create a string of the following format "RELU_S[saturation]_L[leaking]"
 The saturation limit, default 800.0
 * **leaking: float, optional**  
 The leaking factor, default 0.05
-* **Return:** A formatted string corresponding to a customized leaky-rely activation that can be used in various layer definition functions.
+* **Return:** A formatted string corresponding to a customized leaky-relu activation that can be used in various layer definition functions.
 
 <a name="fct_logistic"></a>
 ***
