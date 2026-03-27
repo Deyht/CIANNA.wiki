@@ -1,6 +1,6 @@
 # <p align="center"> [<img width="30%" height="30%" alt="Cianna-wiki" src="https://github.com/user-attachments/assets/44d59f15-f884-4e9a-8096-ce94f940fbb9" />](https://github.com/Deyht/CIANNA/wiki/Home) </p>
 
-**_ All pages from the wiki have been moved to the new cianna [website](https://cianna.obspm.fr). All new functionalities will be documented there. This wiki page is kept as an archive of CIANNA V-1.0.0 documentation. _**
+**All pages from the wiki have been moved to the new cianna [website](https://cianna.obspm.fr). All new functionalities will be documented there. This wiki page is kept as an archive of CIANNA V-1.0.0 documentation.**
 
 <!-- Welcome to the CIANNA wiki! -->
 
