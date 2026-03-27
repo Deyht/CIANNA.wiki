@@ -1,3 +1,4 @@
+**All pages from the wiki have been moved to the new cianna [website](https://cianna.obspm.fr). All new functionalities will be documented there. This wiki page is kept as an archive of CIANNA V-1.0.0 documentation.**
 
 The objective of this guide is to thoroughly describe all the steps required to install CIANNA for all computing methods over a fresh Ubuntu 20.04 LTS install. **While depicted for 20.04, the steps are identical for a wide range of versions (confirmed with at least 22.04 and 24.04)**.
 
