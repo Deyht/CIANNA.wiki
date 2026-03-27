@@ -1,4 +1,4 @@
-[Up to date with V-1.0.0.0 release]
+**All pages from the wiki have been moved to the new cianna [website](https://cianna.obspm.fr). All new functionalities will be documented there. This wiki page is kept as an archive of CIANNA V-1.0.0 documentation.**
 
 List of talks from CIANNA's lead developer that almost all reference the framework: [list of conferences](https://vm-weblerma.obspm.fr/dcornu/conferences-workshops/)  
 Seminar at the LAB (Laboratoire d'Astrophysique de Bordeaux) presenting the framework itself: [slides](https://share.obspm.fr/s/yDWdXEkRgCg3RP7)
