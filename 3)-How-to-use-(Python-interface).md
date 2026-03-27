@@ -1,4 +1,4 @@
-[Up to date with V-1.0.0.0 release]
+**All pages from the wiki have been moved to the new cianna [website](https://cianna.obspm.fr). All new functionalities will be documented there. This wiki page is kept as an archive of CIANNA V-1.0.0 documentation.**
 
 This page provides basic instructions on how to use the CIANNA Python interface.  
 _Please note that this does not represent the full capabilities of CIANNA._  
